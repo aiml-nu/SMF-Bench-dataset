@@ -39,6 +39,7 @@ one process). The values are in the `process` field.
 | `data/L1_open.jsonl` | open (no-options) variant of L1 |
 | `data/sources.csv` | the 546 sources: `source_id`, type, title, venue, year |
 | `data/ERRATA_v1.0.json` | known issues found after the freeze (to be fixed in v1.1) |
+| `writing_spec/PROMPT_v3.md` | the full writing specification given to the item-writing agents |
 | `okf/` | the knowledge base in Open Knowledge Format (OKF): linked concept pages (see `okf/README.md`) |
 | `okf_build/` | scripts that built the OKF pages |
 | `rag/` | RAG recipe: passage list (no text) and scripts to rebuild the index (see `rag/README.md`) |
