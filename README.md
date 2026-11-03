@@ -34,8 +34,8 @@ sustainability 111, safety 97.
 | `data/L1_open.jsonl` | open (no-options) variant of L1 |
 | `data/sources.csv` | the 546 sources: `source_id`, type, title, venue, year |
 | `data/ERRATA_v1.0.json` | known issues found after the freeze (to be fixed in v1.1) |
-| `okf/` | the OKF concept wiki used as a knowledge base (see `okf/README.md`) |
-| `okf_build/` | scripts that built the OKF wiki |
+| `okf/` | the knowledge base in Open Knowledge Format (OKF): linked concept pages (see `okf/README.md`) |
+| `okf_build/` | scripts that built the OKF pages |
 | `rag/` | RAG recipe: passage list (no text) and scripts to rebuild the index (see `rag/README.md`) |
 | `SHA256SUMS` | checksums of the data files |
 

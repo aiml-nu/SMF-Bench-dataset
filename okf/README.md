@@ -1,4 +1,4 @@
-# OKF concept wiki
+# OKF knowledge base
 
 `bundle/` is the sheet-metal-forming knowledge base in Google's
 [Open Knowledge Format](https://github.com/GoogleCloudPlatform/open-knowledge-format) (OKF v0.2), used as the "OKF"
