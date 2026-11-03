@@ -6,7 +6,7 @@ SMF-Bench v1.0 contains **2,839 questions** on sheet metal forming, written from
 conference papers, books, theses, technical reports, lecture notes, manuals). Every question carries a page-cited
 evidence quote from its source.
 
-Paper: *SMF-Bench: A source-grounded benchmark of large language model knowledge in sheet metal forming*,
+Paper: *SMF-Bench: Shaping General Foundation Models into Sheet Metal Forming Experts*,
 Zahra Sadeghi and Ping Guo, Northwestern University (under review).
 
 ## Levels
@@ -73,7 +73,7 @@ MIT License, see [LICENSE](LICENSE).
 
 ```bibtex
 @article{sadeghi2026smfbench,
-  title  = {{SMF-Bench}: A source-grounded benchmark of large language model knowledge in sheet metal forming},
+  title  = {{SMF-Bench}: Shaping General Foundation Models into Sheet Metal Forming Experts},
   author = {Sadeghi, Zahra and Guo, Ping},
   year   = {2026},
   note   = {Under review}
