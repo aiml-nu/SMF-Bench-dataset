@@ -64,7 +64,7 @@ only short quotations for verification.
 
 ## License
 
-To be added. <!-- TODO: choose a license, e.g. CC BY 4.0 for the data -->
+MIT License, see [LICENSE](LICENSE).
 
 ## Citation
 
