@@ -1,0 +1,547 @@
+source_id,type,title,venue,year
+R0001,lecture_notes,"Plasticity of Metals and Intermetallics (Plasticity Lecture, Introduction)",Karlsruhe Institute of Technology (KIT),2024
+R0002,journal_article,Microstructural Inelastic Fingerprints and Data-Rich Predictions of Plasticity and Damage in Solids,Computational Mechanics (likely),2020
+R0003,thesis,Developing a physics-based model within a crystal plasticity finite element framework to analyze texture evolution and deformation heterogeneity in dual-phase steel materials,Sabanci University (PhD),2023
+R0004,conference_paper,Modeling Near-Crack-Tip Plasticity From Nano- to Micro-Scales,"51st AIAA/ASME/ASCE/AHS/ASC Structures, Structural Dynamics, and Materials Conference (NASA LaRC)",2010
+R0005,preprint,On the Origin of Plasticity-Induced Microstructure Change under Sliding Contacts,arXiv (2203.08886),2022
+R0006,journal_article,Microstructure Clones,Experimental Mechanics,2025
+R0007,journal_article,Some elements of microstructural mechanics,Computational Materials Science,2003
+R0008,journal_article,Microstructure in plasticity without nonconvexity,Computational Mechanics (likely),2016
+R0009,conference_paper,Microstructure-texture-micro-strain evolution during tensile deformation of alpha+beta titanium alloy using in-situ Synchrotron X-ray diffraction and CPFEM simulation,Journal of Physics: Conference Series 2380,2022
+R0010,journal_article,Intermittent microplasticity in the presence of a complex microstructure,Physical Review Materials,2022
+R0011,thesis,Intermittent Plasticity in the Presence of Complex Microstructures,University of Illinois Urbana-Champaign (PhD),2022
+R0012,other,Experimentally Validated Numerical Framework for Understanding and Predicting Microstructural Effects on Environment-Induced Cracking of Al-Mg Alloys,"CAStLE/TCC Annual Review, Georgia Tech",2020
+R0013,preprint,"Microstructure-informed, predictive crystal plasticity finite element model of fatigue-dwells",UKAEA preprint UKAEA-CCFE-PR(20)14 (submitted to Computational Materials Science),2020
+R0014,other,"Plasticity and Beyond: Microstructures, Crystal-Plasticity and Phase Transitions (CISM course flyer)",CISM International Centre for Mechanical Sciences,2011
+R0016,other,Microstructural-informed plasticity with reinforcement learning guided data exploration,"Columbia University (S. WaiChing Sun), iCSE seminar",2021
+R0017,thesis,Microstructural Modelling of Dual-Phase Steels through Polycrystalline Plasticity at RVE Level,Middle East Technical University (MSc),2019
+R0018,journal_article,Modeling and simulation of microstructure in metallic systems based on multi-physics approaches,npj Computational Materials,2022
+R0019,other,"Friction, Fretting and Wear: Emerging Materials and Technologies - Foreword",Sadhana (Indian Academy of Sciences) special issue (likely),2008
+R0020,journal_article,Empirical relationship between interfacial shear stress and contact pressure in micro- and macro-scale friction,Tribology International (likely),2021
+R0021,journal_article,Slip and wear at a corner with Coulomb friction and an interfacial strength,Wear,2015
+R0022,technical_report,Friction and Wear Interdisciplinary Workshop,NASA Lewis Research Center (NASA TM X),1968
+R0023,journal_article,Wear modeling and friction-induced noise: A review,Friction,2026
+R0024,journal_article,A variational method to wear with embedded roughness,Tribology International,2025
+R0025,thesis,Measuring Friction at an Interface Using Nonlinear Ultrasonic Response,University of Sheffield (PhD),2018
+R0026,journal_article,Wear Patterns and Laws of Wear - A Review,Journal of Theoretical and Applied Mechanics,2006
+R0027,conference_paper,Characterization and Modeling of Engineering Friction and Wear with LS-DYNA,"11th European LS-DYNA Conference, Salzburg",2017
+R0028,journal_article,Characterization and Modeling of Friction and Wear: An Overview,"Sustainable Construction and Design (Laboratory Soete, Ghent)",2011
+R0029,thesis,Interface modeling: friction and wear,KTH Royal Institute of Technology (PhD),2009
+R0030,journal_article,Comments on Anisotropic Yield Criteria,International Journal of Mechanical Sciences,1985
+R0031,lecture_notes,"Manufacturing Science-I, Unit-3: Metal Forming Process",,2020
+R0032,technical_report,Yield criteria for anisotropic elasto-plastic metals,Technische Universiteit Eindhoven (Internal Report WFW 95.152),1995
+R0033,journal_article,Frequently used Anisotropic Yield Criteria for Sheet Metal Applications: A Review,Indian Journal of Science and Technology,2016
+R0034,conference_paper,Influences of Yield Criteria on Stress Based Forming Limit Diagram of DP980 Steel,COMPLAS XIII,2015
+R0035,journal_article,An anisotropic yield criterion for sheet metals,Journal of Materials Processing Technology,2004
+R0036,lecture_notes,Lecture 4 - Yield Criteria,,
+R0037,lecture_notes,Yield Surface (Metal Plasticity - Lesson 2),Ansys Innovation Courses (likely),2019
+R0038,lecture_notes,Slides on Yield Criteria,,2018
+R0039,journal_article,Approximate yield criteria for anisotropic metals with prolate or oblate voids,Comptes Rendus Mecanique,2006
+R0040,journal_article,Parameter Estimation and Application of Anisotropic Yield Criteria for Cylindrical Aluminum Extrusions: Theoretical Developments and Stereo DIC Measurements,Applied Sciences,2021
+R0041,journal_article,Recent Anisotropic Yield Criteria for Sheet Metals,"Proceedings of the Romanian Academy, Series A",2002
+R0042,conference_paper,A New Yield Criterion for Orthotropic Sheet Metals under Plane-Stress Conditions,"7th Cold Metal Forming Conference (TPR 2000), Cluj-Napoca",2000
+R0043,technical_report,"Development of a Generalized Yield Surface for Isotropic, Pressure-Insensitive Metal Plasticity With Differing Tension, Compression, and Shear Yield Strengths",FAA William J. Hughes Technical Center (DOT/FAA/TC-19/42),2020
+R0045,journal_article,Study of Anisotropic Behavior in Sheet Metal Forming,Materials (MDPI),2024
+R0046,journal_article,An Evolutionary Yield Function Model Based on Plastic Work and Non-Associated Flow Rule,Metals (MDPI),2019
+R0047,journal_article,Stress-Invariants-Based Anisotropic Yield Functions and Its Application to Sheet Metal Plasticity,Metals (MDPI),2023
+R0048,journal_article,A non-associated constitutive model based on yld2004-18p yield criterion and its applications on sheet metal forming analysis,Scientific Reports,2025
+R0049,journal_article,Some applications of Burzynski yield condition in metal plasticity,Materials & Design,2011
+R0050,journal_article,Failure of Metals I: Brittle and Ductile Fracture,Acta Materialia,2016
+R0051,thesis,Limit state analysis: Adaptive finite element upper and lower bound approach to the evaluation of the limit load of a Von Mises rigid-plastic material body in plane stress,Swansea University (PhD),2005
+R0052,journal_article,Unsupervised Deep Learning for Advanced Forming Limit Analysis in Sheet Metal: A Tensile Test-Based Approach,Materials (MDPI),2023
+R0053,conference_paper,Finite Element and Analytical Study of Plane Strain Draw-Bend Failure of Advanced High Strength Steels,Int J Mater Form 3 Suppl 1 (ESAFORM 2010),2010
+R0054,journal_article,Failure analysis based on microvoid growth for sheet metal during uniaxial and biaxial tensile tests,Materials & Design,2013
+R0055,conference_paper,Advanced Failure Prediction Methods in Sheet Metal Forming - 5th Forming Technology Forum Zurich 2012 Proceedings,"ETH Zurich, Institute of Virtual Manufacturing",2012
+R0056,conference_paper,Fracture mechanics based modelling of failure in advanced high strength steels,Hot Sheet Metal Forming of High-Performance Steel (CHS2) conference (likely),2017
+R0057,conference_paper,"Analysis of formability of advanced high strength steel sheets with phenomenologically based failure criteria with separate treatment of instability, shear and normal fracture","8th European LS-DYNA Users Conference, Strasbourg",2011
+R0058,journal_article,Numerical analysis of failure in sheet metal forming with experimental validation,Revue Europeenne des Elements Finis,2001
+R0059,journal_article,Prediction of forming limit diagrams for steel sheets with an artificial neural network and comparison with empirical and theoretical models,Research on Engineering Structures and Materials,2024
+R0060,conference_paper,Sheet failure prediction during forming of advanced high strength steels,"Forming Technology Forum 2012, ETH Zurich",2012
+R0061,preprint,Analysis Tool of Failure Criteria Validation Using Experimental Data in Engineering Material Safety Assessment,Research Square,2025
+R0062,journal_article,A numerical study of the influence of crystal plasticity modeling parameters on the plastic anisotropy of rolled aluminum sheet,Modelling and Simulation in Materials Science and Engineering,2020
+R0063,journal_article,Another perspective on elastic and plastic anisotropy of textured metals,Proceedings of the Royal Society A,2021
+R0064,lecture_notes,Deformation and Fracture Lab Course: Anisotropic and heterogeneous behaviour during plastic deformation,EPFL (likely),2013
+R0065,journal_article,Effect of Texture Components on the Lankford Parameters in Ferritic Stainless Steel Sheets,ISIJ International,2012
+R0066,lecture_notes,Equivalent Stress (Solid Mechanics I - Understanding the Physics),Ansys Innovation Courses (likely),2019
+R0067,journal_article,Bauschinger effect during alternating deformation,Izvestiya. Ferrous Metallurgy,2022
+R0068,book_chapter,Springback,"ASM Handbook (Vol. 14B Metalworking: Sheet Forming), ASM International",2006
+R0069,conference_paper,A Comprehensive Benchmark Dataset for Sheet Metal Forming: Advancing Machine Learning and Surrogate Modelling in Process Simulations,MATEC Web of Conferences 408 (IDDRG 2025),2025
+R0070,journal_article,Analytical prediction of springback based on residual differential strain during sheet metal bending,Proc. IMechE Part C: J. Mechanical Engineering Science,2008
+R0071,lecture_notes,Strain Transformation equations,"NPTEL (IITs/IISc), Mechanical Engineering - Forming",
+R0072,other,Supplemental Material: Extraction of Equivalent Stress Versus Equivalent Plastic Strain Curve of Necking Material in Tensile Test Without Assuming Constitutive Model,Journal of Engineering Materials and Technology (ASME),2024
+R0073,lecture_notes,"ANSYS Mechanical Advanced Connections, Module 02: Interface Treatment (Release 17.0)","ANSYS, Inc.",2016
+R0074,journal_article,On the Interface Stiffness in Rough Contacts Using Ultrasonic Waves,Ingeniería Mecánica. Tecnología y Desarrollo,2008
+R0075,journal_article,Interface models coupling adhesion and friction,Comptes Rendus Mecanique,2011
+R0076,journal_article,Analytical solution of the tooling/workpiece contact interface shape during a flow forming operation,Journal of Materials Processing Technology,2010
+R0077,manual_catalog,Structural Mechanics Module User's Guide,COMSOL,2017
+R0078,journal_article,Continuum framework for multiscale contact mechanics of elastic-plastic fractal interfaces with intervening boundary film,Journal of the Mechanics and Physics of Solids,2026
+R0079,journal_article,In-situ springback compensation in incremental sheet forming,CIRP Annals - Manufacturing Technology,2019
+R0080,conference_paper,Advanced Springback Compensation Strategy through elimination of avoidable elastic strain energy,IOP Conf. Ser.: Mater. Sci. Eng. 1238 (IDDRG 2022),2022
+R0081,journal_article,Die Surface Compensation Based on the Springback,Journal of Theoretical and Applied Information Technology,2012
+R0082,conference_paper,The Stamping Springback Compensation Technology Study for An Auto B Pillar,ICIMM 2018 (SciTePress),2018
+R0083,conference_paper,Springback Compensation: Fundamental Topics and Practical Application,ESAFORM 2006,2006
+R0084,conference_paper,Springback and compensation in sheet metal forming reconsidered as an ill-posed problem,IOP Conf. Ser.: Mater. Sci. Eng. 1157 (IDDRG 2021),2021
+R0085,journal_article,"Numerical Product Design: Springback Prediction, Compensation and Optimization",International Journal of Machine Tools and Manufacture,2008
+R0086,web_article,Improving Springback Compensation for High-Strength Steels (virtual springback compensation),STAMPING Journal (trade magazine),2008
+R0087,conference_paper,A One-step Analytical Approach for Springback Compensation in Channel Forming Process,Proceedings of the World Congress on Engineering (WCE 2009),2009
+R0088,conference_paper,A method for modifying the forming tool geometry in order to compensate for springback effects,4th European LS-DYNA Users Conference,2003
+R0089,other,Optimization strategies and statistical analysis for springback compensation in sheet metal forming,,2015
+R0090,journal_article,Compensation of Springback Deformation in Sheet Metal Forming Analysis,Journal of KONES Powertrain and Transport,2012
+R0091,journal_article,The development of a finite elements based springback compensation tool for sheet metal products,Journal of Materials Processing Technology,2005
+R0092,conference_paper,Springback compensation for spring steels,15th Forming Technology Forum (TUM),2024
+R0093,conference_paper,Springback compensation of symmetrical and quasi-symmetrical sheet metal car body parts,MATEC Web of Conferences (IDDRG 2025),2025
+R0094,journal_article,Microstructure-based Description of the Deformation of Metals: Theory and Application,JOM,2011
+R0095,conference_paper,On the distortion of yield surface under complex loading paths in sheet metal forming,"IDDRG 2014 Conference, Paris",2014
+R0096,journal_article,Prediction of the yield surface evolution and some apparent non-normality effects after abrupt strain-path change using classical plasticity,International Journal of Plasticity,2019
+R0097,journal_article,A plasticity model with yield surface distortion for non proportional loading,International Journal of Plasticity,2001
+R0098,journal_article,Experimental identification of CP-Cu yield surface and its evolution due to complex loading pre-deformation,Journal of Theoretical and Applied Mechanics,2025
+R0100,thesis,Yield Surface Identification of Functional Materials and Its Evolution Reflecting Deformation History under Complex Loadings,"Institute of Fundamental Technological Research, Polish Academy of Sciences (PhD)",2025
+R0101,journal_article,Influence of yield surface curvature on flow localization in dilatant plasticity,Mechanics of Materials,1985
+R0102,journal_article,Capturing yield surface evolution with a multilinear anisotropic kinematic hardening model,International Journal of Solids and Structures,2016
+R0103,conference_paper,An adapted yield criterion for the evolution of subsequent yield surfaces,J. Phys.: Conf. Ser. 896 (36th IDDRG Conference),2017
+R0104,book_chapter,Mechanics of Materials: Plasticity,Elsevier Reference Module in Materials Science and Materials Engineering,2016
+R0105,preprint,"Development, Implementation, and Assessment of a Continuum Model of Anisotropic Behavior of Polycrystalline Materials Due to Texture using a Second Order Structure Tensor",UCLA Computational and Applied Mathematics report (CAM 22-21),2022
+R0106,journal_article,A Method for Direct Measurement of Multiaxial Stress-Strain Curves in Sheet Metal,Metallurgical and Materials Transactions A,2007
+R0107,other,Modeling anisotropic yield surface evolution,,2021
+R0108,journal_article,On the thermodynamically consistent modeling of distortional hardening: A novel generalized framework,International Journal of Plasticity,2014
+R0109,journal_article,Strengthening nanostructured metals through dynamic recovery,Journal of Materials Research and Technology,2025
+R0110,thesis,Static Recovery of a Clad Aluminum Alloy After Cold Rolling,Queen's University (MASc),2011
+R0111,book_chapter,Deformation Microstructure and Recovery,"Recrystallization: Types, Techniques and Applications (Nova Science Publishers)",2020
+R0112,book_chapter,Introduction (Chapter 1),"Recrystallization and Related Annealing Phenomena (Humphreys & Hatherly, Elsevier)",2004
+R0113,thesis,Phase field modeling of the defect evolution and failure,Purdue University (PhD dissertation),2016
+R0114,conference_paper,Inspection of surface defects in metal processing industry using UNet-based architectures,ECCOMAS SMART 2023 (Eccomas Proceedia),2023
+R0116,journal_article,Plane-strain compression of aluminum crystals,Acta Metallurgica,1966
+R0117,journal_article,Plane strain slip line theory for anisotropic rigid/plastic materials,Journal of the Mechanics and Physics of Solids,1973
+R0118,book_chapter,Plane stress and plane strain (Chapter 4),"The Finite Element Method (Zienkiewicz & Taylor), Butterworth-Heinemann",2000
+R0119,lecture_notes,Two-Dimensional Formulation (plane strain/plane stress),,
+R0120,journal_article,A sheet metal necking formability diagram for nonlinear strain paths,Proc. IMechE Part L: Journal of Materials: Design and Applications,2019
+R0121,lecture_notes,"The Plane Stress Problem (Chapter 14, Introduction to Finite Element Methods)",University of Colorado Boulder (C. Felippa IFEM course notes),
+R0122,conference_paper,Through-Thickness Stresses in Automotive Sheet Metal after Plane Strain Channel Draw,Materials Science Forum 768-769 (ECRS-9 residual stress conference),2014
+R0123,web_article,Plane Stress and Strain,Fracture Mechanics website (printed web page),
+R0124,web_article,Plane Stress vs Plane Strain: What They Are & When to Use,CAE Assistant (blog),2025
+R0126,journal_article,A plane stress anisotropic plastic flow theory for orthotropic sheet metals,International Journal of Plasticity,2006
+R0127,other,Novel Instability Framework to Predict Local Formability in 3rd Gen AHSS B-Pillar Technology Demonstrator,"Great Designs in Steel (GDIS) 2022 presentation, University of Waterloo",2022
+R0128,lecture_notes,Mechanical Performance: States of Stress (Unit 4),"Course slides (Weishaupt, adapted from Univ. of Idaho)",
+R0129,web_article,What Is the Difference Between Plane Stress and Plane Strain?,COMSOL Blog,2021
+R0130,lecture_notes,Unit 6: Plane Stress and Plane Strain (16.20 Structural Mechanics),MIT,2002
+R0131,thesis,Micromechanical Modeling of the Deformation of HCP Metals,"TU Berlin dissertation, published as GKSS report 2008/1",2008
+R0132,video_transcript,"Mechanics of Sheet Metal Forming, Week 3 Lecture 6: Sheet Deformation in Plane Stress",NPTEL / IIT Guwahati,
+R0133,lecture_notes,Fundamentals of Metal Forming,,
+R0134,other,"Book review: Plane-Strain Slip-Line Fields for Metal-Deformation Processes (Johnson, Sowerby, Venter)",Journal book review section (reviewed by S. Kobayashi),1982
+R0135,book_chapter,Plane-Strain Slip-Line Fields For Metal-Deformation Processes: A Source Book and Bibliography (preview),Pergamon Press,1982
+R0136,journal_article,The theory of plane plastic strain for anisotropic metals,Proceedings of the Royal Society of London A,1949
+R0137,journal_article,Deformation Behavior of a Double Soaked Medium Manganese Steel with Varied Martensite Strength,Metals (MDPI),2019
+R0138,book,Practical Guidelines for the Fabrication of Austenitic Stainless Steels (2nd ed.),International Molybdenum Association (IMOA),2020
+R0139,book_chapter,Chapter 17: Cold Forming Metal Sheet (Modern Metalworking),Goodheart-Willcox,
+R0140,journal_article,Analysis of the risk of galling in sheet metal stamping dies with drawbeads,"Proceedings of the Institution of Mechanical Engineers, Part B: Journal of Engineering Manufacture",2020
+R0141,manual_catalog,Metalforming Design Handbook: Cost Effective Design Principles,Dayton Rogers Manufacturing,2007
+R0142,manual_catalog,Digital Sheet Metal Forming (Figur overview slides),"Desktop Metal, Inc.",2022
+R0143,manual_catalog,Stamping and Forming Process Monitoring - For reliable tool protection,Balluff,
+R0144,lecture_notes,Sheet Metal Working (Metal Forming Unit 4.1),,
+R0145,technical_report,"Large Scale Metal Additive Manufacturing for Stamping Dies (ORNL/TM-2022/2583, CRADA final report)",Oak Ridge National Laboratory,2022
+R0146,technical_report,Rapid Freeform Sheet Metal Forming Technology (RAFFT),U.S. DOE Advanced Manufacturing Office,
+R0147,thesis,Topology Optimization of a Stamping Die,"Lund University, Division of Solid Mechanics",2006
+R0148,technical_report,Lightweight Metal Stamping Optimization Enabled by Artificial Intelligence (ORNL/SPR-2024/3746),Oak Ridge National Laboratory / USCAR (USAMP),2025
+R0149,technical_report,The Importance of Metal Stamping in Today's World,Manor Tool & Manufacturing,
+R0150,lecture_notes,Metal stamping (Lecture 2),,
+R0151,lecture_notes,Sheet Metal Forming (2.810 lecture 6),MIT (2.810 Manufacturing Processes and Systems),2015
+R0152,lecture_notes,"ME-215 Engineering Materials and Processes, Chapter 17: Sheet-Forming Processes",ME-215 course (V. Samardzic),
+R0153,journal_article,Die shape design optimization of sheet metal stamping process using meshfree method,International Journal for Numerical Methods in Engineering,2001
+R0154,technical_report,TriparTech: Progressive Dies & Progressive Die Stamping,Tripar Inc.,2018
+R0155,conference_paper,Virtual Die Tryout of Miniature Stamping Parts,4th European LS-DYNA Users Conference,2003
+R0156,manual_catalog,"12"" Slip Roll Instructions (Item #14041)",Eastwood Company,
+R0157,manual_catalog,English Wheel Instructions (Part #14156),Eastwood Company,
+R0159,manual_catalog,English Wheel Forming Band Instructions (Part #20637),Eastwood Company,2016
+R0160,manual_catalog,Bead Roller Drive System Instructions (Item #21111),Eastwood Company,
+R0161,manual_catalog,Deep Jaw Shrinker Stretcher Stand Instructions (Item #21491),Eastwood Company,
+R0162,manual_catalog,"36"" Motorized Bead Roller Instructions (Item #22965)",Eastwood Company,
+R0163,manual_catalog,Instructions and Maintenance for 22B Wheeling Machine,Metal Ace,
+R0164,manual_catalog,Eastwood English Wheel Assembly Instructions (Part #28116EW),Eastwood Company,2008
+R0165,manual_catalog,Eastwood Bead Roller Instructions (Item #28187),Eastwood Company,
+R0166,manual_catalog,Operating Instructions and Parts Manual: 45-inch English Wheel Model WH-45T (Rev C),JET Tools,2017
+R0168,manual_catalog,Installation Instructions for 81516 English Wheel with 6 Anvil Dies,JEGS,
+R0169,manual_catalog,"Heavy Duty 50"" Slip Roller with Base Instructions (Item #59752)",Eastwood Company,
+R0170,manual_catalog,Elite Large Frame English Wheel Assembly and Operating Instructions (Item #64646),Eastwood Company,
+R0171,manual_catalog,English Wheel Item 68385 Instructions and Precautions,Harbor Freight Tools,2011
+R0172,manual_catalog,Metal Shrinker/Stretchers Owner's Manual & Safety Instructions (Item 68897),Harbor Freight Tools,2022
+R0173,web_article,An Engineers' Guide to Sheet Metal Bending,,
+R0174,web_article,"Automotive Bodywork: How to Form, Fit and Smooth Sheetmetal",musclecardiy.com (excerpt from CarTech book Automotive Bodywork & Rust Repair),
+R0175,web_article,Automotive Welding: Sheetmetal Guide,CarTech Books blog (excerpt from Weld Like a Pro),
+R0176,manual_catalog,Operator's Manual: Electric Slip Roll Model SR-5016E,Baileigh Industrial,2021
+R0177,video_transcript,Bead rolling: Tips and Tricks,YouTube (Hot Rod Workshop),
+R0178,manual_catalog,CEW2 English Wheel Assembly & Operating Instructions,Clarke International,
+R0180,web_article,Design Tips for Sheet Metal Bending: Best Techniques and Practices,Xometry,
+R0182,manual_catalog,Eastwood Bead Roller Offset Dies,Eastwood Company,
+R0185,manual_catalog,Eastwood Elite Deep Jaw Metal Shrinker Stretcher,Eastwood Company,
+R0186,manual_catalog,Eastwood Elite Mini English Wheel,Eastwood Company,
+R0187,manual_catalog,Eastwood Metal Bead Roller with Dies,Eastwood Company,
+R0188,video_transcript,English Wheel - How To Make a Fender Flare & Techniques,YouTube (Eastwood),
+R0189,web_article,English Wheel Build,,
+R0190,video_transcript,English Wheel Techniques,YouTube (Ron Covell),
+R0191,video_transcript,English Wheel for beginners,YouTube (Pro Shaper Workshop),
+R0192,book_chapter,Chapter 4: Aircraft Metal Structural Repair (Aviation Maintenance Technician Handbook - Airframe),Federal Aviation Administration (FAA-H-8083-31),
+R0193,web_article,"Metal Shaping Taught by a World Renowned Master: Fay Butler (Beeper, Issue 7)","Classic Car Club of America, Indiana Region newsletter",2009
+R0196,web_article,Guide to Sheet Metal Safety Precautions,,2021
+R0197,web_article,How Does an English Wheel Work?,Eastwood - The Garage blog,2025
+R0198,web_article,How does a Slip Roller Work?,,
+R0200,video_transcript,How to English Wheel a complex panel PART1,YouTube,
+R0201,web_article,How to Use Slip Rollers,,
+R0203,video_transcript,How to use a Slip Roller and Roll Sheet Metal,YouTube,
+R0207,video_transcript,Lazze Metal Shaping: Basic English Wheel Technique,YouTube (Lazze Metal Shaping),
+R0208,video_transcript,"Lazze Metal Shaping: Maintaining Smooth Surfaces on the English Wheel, Part 2",YouTube (Lazze Metal Shaping),
+R0209,video_transcript,Lazze Metal Shaping: Making a Large Reverse Curve Part 1 & 2,YouTube (Lazze Metal Shaping),
+R0210,video_transcript,Let's Review and Use A Harbor Freight Shrinker/Stretcher,YouTube (At The 509),
+R0212,thesis,Work Hardening of Ultra-High-Strength Steels and Influence of Temperature on Their Strain Hardening Behaviour (S960MC and S1100),LUT University (Lappeenranta-Lahti University of Technology),2023
+R0213,web_article,Metal Bending 101: A Guide To Precision Sheet Bending,,
+R0214,web_article,Metal Shaping Fundamentals,Web article (excerpt from Eddie Paul's Paint & Bodywork Handbook),
+R0215,video_transcript,Metal Shaping for Beginners: English Wheel Basics (Part 2),YouTube (Pro Shaper Workshop),
+R0216,video_transcript,Metal Shaping for Beginners: English Wheel Basics,YouTube (Pro Shaper Workshop),
+R0217,video_transcript,Metal Shaping for Beginners: Shrinking Sheet Metal,Pro Shaper Workshop (YouTube),
+R0219,manual_catalog,Pexto 390/391/392 Forming Machines (Slip Roll Former) Manual,Roper Whitney,
+R0220,manual_catalog,English Wheel EWHD-80 (S2254) Operation Manual,Metalmaster / Machineryhouse,2021
+R0222,web_article,Safety Tips for Fabricating Sheet Metal,,
+R0223,video_transcript,Shaping Metal w/ Gene Winfield - How To Use An English Wheel,"Eastwood (YouTube, tactiq transcript)",
+R0224,book_chapter,Shaping Sheet Metal with Shrinker/Stretchers and Hammerforms,"Ed Barr, Professional Sheet Metal Fabrication (Motorbooks) - web excerpt",2013
+R0225,web_article,"Sheet Metal Bending: Definition, Purpose, How It Works, Advantages, and Examples",Xometry,2023
+R0226,web_article,"Sheet Metal Fabrication: Process, Hazards, and Safe Work Practices",,
+R0227,web_article,Sheet Metal Forming Explained: An Introduction To The Basics,Eagle Metalcraft,2025
+R0228,web_article,Sheet Metal Forming: Process & Application,Prolean,
+R0229,web_article,"Sheet Metal Gauge Chart (Complete Thickness Guide for Steel, Stainless & Aluminum)",Huaxiao Metal,
+R0230,web_article,Sheet Metal Gauge Chart,Metal Man Knows blog,2018
+R0231,web_article,"Sheet Metal Gauge Chart: Complete Steel, Stainless & Aluminum Guide",,2026
+R0232,web_article,"Sheet Metal Gauge Chart: Complete Thickness Reference for Steel, Aluminum & Stainless",Rucheng,2026
+R0233,web_article,"Sheet Metal Gauge Table | Steel, Aluminum, Copper, and Brass",,
+R0236,web_article,Sheet Metal Thickness Gauge Charts: A No-Nonsense Guide for Engineers,,2025
+R0237,web_article,Sheet Metal Thickness Standards & Gauge Charts,,
+R0238,web_article,Sheet Metal Worker Safety,OSHA safety toolbox talk blog,
+R0239,web_article,"Sheet Metalworking Process, Risks, and Safety Practices",,
+R0240,technical_report,Job Safety Analysis: Operating a Sheet Metal Slip Roller,"UC Berkeley, Department of Mechanical Engineering",
+R0241,book_chapter,"Construction Health and Safety Manual, Chapter 39: Sheet Metal",IHSA (Ontario) Construction Health and Safety Manual,
+R0243,video_transcript,Slip Roll Former Basics,YouTube,
+R0244,web_article,Start Out Shaping Metal!,Make It Kustom blog,2021
+R0245,video_transcript,The English Wheel,YouTube,
+R0246,web_article,The Various Types of Shrinker/Stretcher Tools Provided by Woodward Fab,,
+R0247,video_transcript,Tipping Curved Flanges - Hammer Forming VS Bead Roller,Make It Kustom (YouTube),
+R0248,web_article,Ultimate Guide to Metal Bending Tools: DIY and Commercial Options,,
+R0249,web_article,Understanding the English Wheel Design,,
+R0250,video_transcript,Using the Slip Roll Former,YouTube,
+R0251,video_transcript,Using the Slip Roll,BM metal shop video (YouTube),
+R0252,video_transcript,Vevor Metal Roller Review (slip roller),YouTube,
+R0253,web_article,What Is Sheet Metal Gauge?,,
+R0254,web_article,What is a Metal Slip Roller?,,
+R0255,video_transcript,You Need This Tool - Episode 109 | Eastwood Sheet Metal Shrinker Stretcher,YouTube,
+R0256,web_article,Steel Gauge Thickness Explained: From 7 to 20 Gauge,Qualitest,2025
+R0258,web_article,Machines for sheet metal fab (forum thread),Forum (General Tool Discussion),2013
+R0259,manual_catalog,Model T26472Z/G4011Z/T26751Z 3-in-1 Sheet Metal Machine Owner's Manual,Grizzly Industrial,2014
+R0260,technical_report,Shop Safety Procedure: Metal Roller,Yale Environmental Health & Safety,
+R0261,manual_catalog,Elite Mini English Wheel Instructions (Item #54830),Eastwood,
+R0262,book_chapter,Sheet Metal (safety and health chapter),,
+R0263,manual_catalog,Model T25101 Benchtop English Wheel Owner's Manual,Grizzly Industrial,2019
+R0264,manual_catalog,"Model T25688 24"" Slip Roll Owner's Manual",Grizzly Industrial,2013
+R0265,conference_paper,Automated parameterization of local support at every toolpath point in robot-based incremental sheet forming,SHEMET 2019 (Procedia Manufacturing 29),2019
+R0266,journal_article,A generalisable tool path planning strategy for free-form sheet metal stamping through deep reinforcement and supervised learning,Journal of Intelligent Manufacturing,2024
+R0267,conference_paper,Robot-based incremental sheet forming - the tool path planning,CoSME'20 (IOP Conf. Ser.: Mater. Sci. Eng. 1009),2021
+R0268,journal_article,Robotized Incremental Sheet Forming trajectory control using deep neural network for force/torque compensator and task-space error tracking controller,Mechatronics,2025
+R0269,journal_article,Novel Incremental Sheet Forming System with Tool-Path Calculation Approach,Acta Polytechnica Hungarica,2014
+R0270,conference_paper,Forming Strategies for Robotic Incremental Sheet Forming,CAADRIA 2022,2022
+R0272,conference_paper,Tool path planning for hole-flanging process using single point incremental forming,STAAAR-2023 (MATEC Web of Conferences 393),2024
+R0273,preprint,Form-Free Metal Shaping Using Additive Sheet Forming (ASF): Experimental Curvature Analysis and Surrogate Models for Thin Steel Sheets,SSRN,
+R0274,journal_article,Tool path planning of consecutive free-form sheet metal stamping with deep learning,Imperial College London authors (author manuscript; journal not stated in PDF),
+R0275,journal_article,Strain path dependence of flow curves,CIRP Annals,1991
+R0276,journal_article,On the Path-Dependence of the J-Integral Near a Stationary Crack in an Elastic-Plastic Material,Journal of Applied Mechanics (ASME),2011
+R0277,conference_paper,Parameter Identification and Modeling of Hardening to Preserve Identical Predictions under Monotonic Loading,ESAFORM 2022 (Key Engineering Materials 926),2022
+R0278,conference_paper,Innovative experimental setup for the investigation of material models with regard to strain hardening behavior,IDDRG 2023 (IOP Conf. Ser.: Mater. Sci. Eng. 1284),2023
+R0279,conference_paper,The strain path dependence of plastic deformation response of AA5754: Experiment and modeling,NUMISHEET 2014 (AIP Conference Proceedings 1567),2013
+R0280,technical_report,Numerical Aspects of the Path-Dependence of the J-Integral in Incremental Plasticity,GKSS-Forschungszentrum Geesthacht (Technical Note GKSS/WMS/01/08),2001
+R0281,journal_article,On the Structure of Stress-Strain Relations for Time-Dependent Plastic Deformation in Metals,Journal of Applied Mechanics,1970
+R0282,journal_article,Elucidating the deformation behaviour of DX54 steel under a continuous strain path change,Journal of Materials Research and Technology,2025
+R0283,journal_article,Multi-strain path deformation behavior of AA6016-T4: Experiments and crystal plasticity modeling,International Journal of Solids and Structures,2022
+R0284,preprint,Predicting the effect of strain path on the strain aging behaviour of Ultra-low carbon steel,arXiv,2022
+R0285,journal_article,Plastic Instability of Sheet Metals under Simple and Complex Strain Paths,Transactions ISIJ,1984
+R0286,journal_article,Differential Hardening in Sheet Metal Under Biaxial Loading: A Theoretical Framework,Journal of Applied Mechanics,1992
+R0287,other,Strain path dependency in metal plasticity,Eindhoven University of Technology (Mate Poster Award 2002),2002
+R0288,journal_article,Investigation of advanced strain-path dependent material models for sheet metal forming simulations,International Journal of Plasticity,2007
+R0289,journal_article,Deformation mode and strain path dependence of martensite phase transformation in a medium manganese TRIP steel,Materials Science & Engineering A,2018
+R0290,journal_article,Effect of continuous and discontinuous non-proportional loadings on formability of DX54 sheet material,Journal of Manufacturing Processes,2024
+R0291,journal_article,Crystal plasticity analysis of constitutive behavior of 5754 aluminum sheet deformed along bi-linear strain paths,International Journal of Solids and Structures,2012
+R0292,conference_paper,Numerical assessment of residual formability in sheet metal products: Towards design for sustainability,NUMISHEET 2016 (Journal of Physics: Conference Series 734),2016
+R0293,conference_paper,Determination of Forming Limit Curves - Strain Path and Failure Analysis,ESAFORM 2022 (Key Engineering Materials 926),2022
+R0294,journal_article,Strain-path dependent hardening models with rigorously identical predictions under monotonic loading,Mechanics Research Communications,2021
+R0295,conference_paper,Hardening behavior and texture evolution of TWIP steel during strain path change,IOP Conf. Ser.: Mater. Sci. Eng. 82,2015
+R0296,thesis,Investigation of a stress based failure criterion for sheet metal,University of New Hampshire (Master's thesis),2008
+R0297,technical_report,"Nonlinear Strain Paths (A/SP 061, Project LM064)",US DOE Annual Merit Review / Auto/Steel Partnership (General Motors),2012
+R0298,conference_paper,Comparison of nonlinear strain path correction models for the FLD characterization,IDDRG 2025 (MATEC Web of Conferences 408),2025
+R0299,journal_article,Deep learning predicts path-dependent plasticity,PNAS,2019
+R0300,conference_paper,Path-dependent plasticity and 3D discrete forming,COMPLAS VIII (CIMNE),2005
+R0301,journal_article,Modeling of the Stress Path-Dependent Strain Ratcheting Behaviour of 304L Stainless Steel Through Crystal Plasticity Frameworks,Metals and Materials International,2025
+R0302,thesis,Strain path dependency in sheet metal: Experiments and models,University of Twente (PhD),2009
+R0303,journal_article,Path independent forming limits in strain and stress spaces,International Journal of Solids and Structures,2012
+R0304,journal_article,A Review on Residual Stresses in Field of Design and Its Role in Failure Criteria,International Journal of Advanced Research in Science and Engineering (IJARSE),2018
+R0305,conference_paper,"Effects of Residual Stresses Upon Design, Fabrication and Field Service",Proceedings of a symposium on nondestructive evaluation (likely SwRI NDE Symposium),1974
+R0306,book_chapter,Introduction to Residual Stress,Advances in Surface Treatments Vol. 4: International Guidebook on Residual Stresses (Pergamon),1987
+R0307,conference_paper,Measurement of Residual Stresses Using Fracture Mechanics Weight Functions,"INIS record FR0200540 (conference paper, Bettis Atomic Power Laboratory)",2000
+R0308,conference_paper,Analyses of Residual Stresses on Stamped Valves by X-Ray Diffraction and Finite Elements Method,International Compressor Engineering Conference at Purdue,2006
+R0309,lecture_notes,Analysis of residual stresses,,2012
+R0310,technical_report,Types of Residual Stresses (Stresstech Bulletin 13),Stresstech,
+R0311,journal_article,Residual stress and its role in failure,Reports on Progress in Physics,2007
+R0312,technical_report,The Importance of Residual Stresses (Stresstech Bulletin 7),Stresstech,
+R0313,technical_report,A Review of Residual Stress Measurement Methods - A Guide to Technique Selection,National Physical Laboratory (NPL Report MATC(A)04),2001
+R0314,journal_article,Measuring Inaccessible Residual Stresses Using Multiple Methods and Superposition,Experimental Mechanics,2011
+R0315,conference_paper,Understanding the Effect of Residual Stresses on Surface Integrity and How to Measure Them by a Non-Destructive Method,ASEE Annual Conference (AC 2008-66),2008
+R0316,conference_paper,Wrinkling of Curved Thin Sheet Metal,"Plastic Instability, Considere Memorial Symposium (Presses Ponts et Chaussees)",1985
+R0317,book,Applied Metal Forming: Including FEM Analysis,Cambridge University Press,2010
+R0318,journal_article,Determination of flow stress for sheet metal forming using the viscous pressure bulge (VPB) test,Journal of Materials Processing Technology,2004
+R0319,technical_report,"On the Application of Flow Forming to the Fabrication of Type B Radioactive Material Package Containment Vessels, Rev. 1",Lawrence Livermore National Laboratory (LLNL-TR-442131),2010
+R0320,technical_report,Forming Limit Diagram (FLD) for sheet metal forming applications,Sente Software / JMatPro (Z. Guo),2021
+R0321,lecture_notes,Introduction to Sheet Metal Forming Processes,SimTech Simulation et Technologie,2001
+R0322,book_chapter,Sheet Metal Forming Processes: Constitutive Modelling and Numerical Simulation (front matter and part of Chapter 1),Springer,2010
+R0323,journal_article,Comparison between incremental deformation theory and flow rule to simulate sheet-metal forming processes,Journal of Materials Processing Technology,2012
+R0324,journal_article,Stress Update Algorithm for Non-Associated Flow Metal Plasticity,Sustainable Construction and Design (Ghent University),2012
+R0325,lecture_notes,Metal forming processes (lecture slides),IIT Guwahati (R. Ganesh Narayanan),
+R0326,technical_report,The Application of Flow Stress Model to Sheet Metal Forming Simulation,China Steel Technical Report No. 23,2010
+R0327,book_chapter,Mechanical Metallurgy of Flat-Rolled Metal Products (Chapter 1) in Handbook of Metalforming Processes,Marcel Dekker (ed. H.E. Theis),1999
+R0328,manual_catalog,TO 34-1-10 Technical Manual: Machining Equipment and Fundamentals,U.S. Air Force,2025
+R0329,manual_catalog,GRD204 Series Imprinter Operating Instructions,"BAND-IT-IDEX, Inc.",2008
+R0330,journal_article,Localized necking in thin sheets,Journal of the Mechanics and Physics of Solids,1975
+R0331,journal_article,Plastic flow instability at the necking stage in zirconium alloys,Journal of Applied Mechanics and Technical Physics,2006
+R0332,thesis,Plastic Instability and Fracture in Sheets Stretched over Rigid Punches,Massachusetts Institute of Technology (ScD),1961
+R0333,conference_paper,Survey of Some Recent Work on the Mechanics of Necking,Proceedings of the Eighth U.S. National Congress of Applied Mechanics,1979
+R0334,technical_report,Necking and Fracture during Tensile Testing,Plastometrex,2020
+R0335,conference_paper,Condition for transition to an unstable state (necking) of a specimen in tension,Journal of Physics: Conference Series 991,2018
+R0336,journal_article,Analysis of necking based on a one-dimensional model,Journal of the Mechanics and Physics of Solids,2016
+R0337,journal_article,Investigation and comparative analysis of plastic instability criteria: Application to forming limit diagrams,International Journal of Advanced Manufacturing Technology,2014
+R0338,journal_article,An analysis of microstructural and thermal softening effects in dynamic necking inception,Mechanics of Materials,2015
+R0339,thesis,The Effect of Degree of Saturation of Terminal Solid Solutions on Susceptibility to Plastic Instability in Pure Shear,The Ohio State University (MS),1971
+R0340,journal_article,Plasticity and Deformation Mechanisms of Ultrafine-Grained Ti in Necking Region Revealed by Digital Image Correlation Technique,Nanomaterials,2021
+R0341,journal_article,The effect of tension-compression asymmetry on the formation of dynamic necking instabilities under plane strain stretching,International Journal of Plasticity,2020
+R0342,journal_article,Damage in sheet metal forming: prediction of necking phenomenon,Revue Europeenne des Elements Finis,2001
+R0343,manual_catalog,Necking of an Elastoplastic Metal Bar (Nonlinear Structural Materials Module Application Library),COMSOL Multiphysics 6.2,2023
+R0344,journal_article,Basis for the Bauschinger Effect in Copper Single Crystals: Changes in the Long-Range Internal Stress with Reverse Deformation,,2020
+R0345,journal_article,Effect of Strain and Strain Rate on the Bauschinger Effect Response of Three Different Steels,Metallurgical and Materials Transactions A,2005
+R0347,journal_article,Mechanical and microstructural single-crystal Bauschinger effects: Observation of reversible plasticity in copper during bending,Acta Materialia,2010
+R0348,thesis,Residual Stresses and the Bauschinger Effect,Brigham Young University (M.S. thesis),1965
+R0349,thesis,Study of Bauschinger Effect in Various Spring Steels,University of Toronto (M.A.Sc. thesis),1998
+R0350,conference_paper,Study of the dynamic Bauschinger effect in Ti6Al4V by torsion experiments,EPJ Web of Conferences 26 (DYMAT 2012),2012
+R0351,journal_article,Optimizing Blank Geometry for Die-less Hydroforming of Spherical Parts,EUREKA: Physics and Engineering,2025
+R0352,journal_article,Understanding and Controlling End-Flare Error in Rollforming,International Journal for Multidisciplinary Research (IJFMR),2025
+R0353,journal_article,Simulation of metal forming - Visualization of invisible phenomena in the digital era,CIRP Annals - Manufacturing Technology,2022
+R0354,conference_paper,Research on Springback Simulation in Rubber Diaphragm Forming of Aircraft U-Shaped Parts Based on Autoform,"NUMISHEET 2025, Journal of Physics: Conference Series 3104",2025
+R0355,conference_paper,Dynamic Phenomena and Quality Defects in Laser Cutting,MAS 2011 (International Conference on Modeling and Applied Simulation),2011
+R0356,journal_article,"Post-forming, electro-plastic effect internal stress reduction in AA5754 aluminium alloy",Materials Science & Engineering A,2022
+R0357,technical_report,Prediction of the influence of strain magnitude and strain path on the resulting microstructure and post-forming mechanical behavior of RA containing high formability steels,Oak Ridge National Laboratory (ORNL/SPR-2023/2925),2023
+R0358,journal_article,Recent Developments and Trends in Sheet Metal Forming,Metals (MDPI),2020
+R0359,journal_article,Optimizing Formability in the Production of 304 Stainless Steel Parts: A Comprehensive Study Using SIMULIA ABAQUS and Taguchi Method,Tuijin Jishu/Journal of Propulsion Technology,2023
+R0360,journal_article,Finite Element Analysis of Sheet Metal Forming Process,European Journal of Scientific Research,2009
+R0361,journal_article,Microstructure and mechanical properties stability of pre-hardening treatment in Al-Cu alloys for pre-hardening forming process,"International Journal of Minerals, Metallurgy and Materials",2024
+R0362,conference_paper,First Results of SRF Cavity Fabrication by Electro-Hydraulic Forming at CERN,"Proceedings of SRF2015, Whistler, Canada (JACoW)",2015
+R0363,preprint,"High Voltage, High Hopes: A Cautionary Tale of Through-Thickness Electroplastic for Springback Reduction",Research Square,2025
+R0364,technical_report,Tensile and Fatigue Testing and Material Hardening Model Development for 508 LAS Base Metal and 316 SS Similar Metal Weld under In-air and PWR Primary Loop Water Conditions,Argonne National Laboratory (ANL/LWRS-15/02),2015
+R0365,journal_article,The influence of strain hardening and surface flank angles on asperity flattening under subsurface deformation at low normal pressures,Tribology International,2022
+R0366,preprint,"At extreme strain rates, pure metals thermally harden while alloys thermally soften",arXiv (2503.02000),2025
+R0367,technical_report,Strain Hardening Exponent for 17-4 PH Stainless Steel (BDX-613-577),U.S. Atomic Energy Commission / Bendix Kansas City,1971
+R0368,lecture_notes,Concept of Strain Hardening and Effects of Mechanical Working,VTU e-notes (Visvesvaraya Technological University),
+R0369,lecture_notes,"Determination of Strain-hardening Exponent, n-value (Practical 5)",,
+R0370,lecture_notes,Ductility in Metals,2016 Summer Engineering Seminar (Dr. Robert A. Marks),2016
+R0371,journal_article,Strain Hardening in Aerospace Alloys,"Frontiers in Aerospace Engineering, Vol. 4 No. 1",2015
+R0372,journal_article,Strain Hardening Behavior of Ultrafine-Grained Cu by Analyzing the Tensile Stress-Strain Curve,Advanced Engineering Materials,2008
+R0373,thesis,Phase Transformation and Strain Hardening Mechanisms in Advanced Engineering Steels,University of Texas at El Paso (PhD dissertation),2021
+R0374,journal_article,High strain rate properties of metals and alloys,International Materials Reviews,2008
+R0375,other,Deformation Twinning and High Strain Rate Deformation of HCP Metals - Paper Reviews,,
+R0376,lecture_notes,MMSM 1 - Handout: Plasticity and Hardening,Ulm University,
+R0377,lecture_notes,Strain Hardening (Plasticity course notes),Harvard University / iMechanica (Z. Suo),2014
+R0378,web_article,Strain Hardening & Strength (Technical Tidbits Issue No. 17),Brush Wellman Inc.,2010
+R0379,journal_article,An Analysis of Draw-Wall Wrinkling in a Stamping Die Design,International Journal of Advanced Manufacturing Technology,2002
+R0380,conference_paper,Wrinkling defect prediction and formability improvement in cylindrical deep drawing of Al-Li alloy using FEM,"14e Congres de Mecanique, Rabat, Morocco",2019
+R0381,journal_article,An Analysis of Wrinkling in the Swift Cup Test,Journal of Engineering Materials and Technology (ASME),1980
+R0382,conference_paper,Finite Element Analysis of the Wrinkling Behavior in the Elliptical Cup Deep Drawing Process,European Congress on Computational Methods in Applied Sciences and Engineering (ECCOMAS),2000
+R0383,journal_article,Effect of Various Parameters on the Wrinkling In Deep Drawing Cylindrical Cups,International Journal of Engineering Trends and Technology,2012
+R0384,journal_article,Parametric Study of Dynamic Wrinkling in a Thin Sheet on Elastic Foundation,International Journal of Modern Nonlinear Theory and Application,2012
+R0385,conference_paper,Analysis of Side-Wall Wrinkling in Deep Drawing Processes,Key Engineering Materials 926 (ESAFORM 2022),2022
+R0386,thesis,Determination of the Wrinkling Limit Curve in Sheet Metal,"Instituto Superior Tecnico, Universidade de Lisboa (MSc extended abstract)",2023
+R0387,journal_article,Investigation of wrinkling failure mechanics in metal spinning by Box-Behnken design of experiments using finite element method,International Journal of Advanced Manufacturing Technology,2015
+R0388,thesis,Analytical model for the prediction of wrinkling of rear pressure bulkheads,Universita di Bologna (Laurea Magistrale thesis),2014
+R0389,thesis,Analysis of Wrinkling in Deep Drawing Processes,Middle East Technical University (M.S. thesis),2019
+R0390,journal_article,Plastic Wrinkling Investigation of Sheet Metal Product Made by Deep Forming Process: A FEM Study,International Journal of Engineering Research & Technology (IJERT),2014
+R0391,journal_article,A Closed Form Solution for Predicting Springback in Bending of Beams Including Hardening Effect,Advanced Steel Construction,2009
+R0392,journal_article,Analytical Method for Elastic Recovery Prediction of Air Bending Sheet,Journal of Applied Engineering Science,2023
+R0393,journal_article,Factors Affecting on Springback in Sheet Metal Bending: A Review,International Journal of Engineering and Advanced Technology (IJEAT),2014
+R0394,technical_report,Numerical Prediction of the Spring-Back Behavior of Stamped Metal Sheets,"R&D Review of Toyota CRDL, Vol. 39 No. 2",2004
+R0395,journal_article,Optimization of the Spring-Back in Roll Forming Process with Finite Element Simulation,International Journal of Mechanical Engineering and Robotics Research,2016
+R0396,conference_paper,Refinement of a material model for springback after press forming,IOP Conference Series: Materials Science and Engineering 461,2018
+R0397,thesis,Springback Analysis in Bending Through Finite Element Method Based Artificial Neural Networks,Middle East Technical University (M.S. thesis),2013
+R0398,conference_paper,Springback in High Strength Anisotropic Steel,6th International LS-DYNA Users Conference (likely),2000
+R0399,journal_article,Springback Analysis in Sheet Metal Forming Using Modified Ludwik Stress-Strain Relation,ISRN Mechanical Engineering (Hindawi),2013
+R0400,journal_article,Time-Dependent Springback of Various Sheet Metals: An Experimental Study,Materials Transactions (JIM),2020
+R0401,technical_report,Work-hardening Behavior and Springback Simulation of Lean Duplex Stainless Steel (NSSC 2120),Nippon Steel Technical Report No. 126,2021
+R0402,book,"AI Applications in Sheet Metal Forming (eds. S. Kumar, H.M.A. Hussein)","Springer, Topics in Mining, Metallurgy and Materials Engineering; ISBN 978-981-10-2250-0",2017
+R0403,book,Metal Forming Processes: Fundamentals (Z. Huda),"Springer, Mechanical Engineering Series; ISBN 978-3-031-56759-9",2024
+R0404,journal_article,"Experimental and numerical study of process limits for deep drawing of dome-structured sheet metals (C.G. Dengiz, K. Yildizli)",Int J Adv Manuf Technol 92 (2017); doi:10.1007/s00170-017-0450-7,2017
+R0405,book,Handbook of Flexible and Smart Sheet Forming Techniques (ed. Ajay et al.),Wiley; ISBN 9781119986409,2023
+R0406,book,"Metal Forming: Process, Tools, Design (ed. M. Kazeminezhad)",InTech; ISBN 978-953-51-0804-7,2012
+R0407,book,Multiscale Modelling in Sheet Metal Forming (ed. D. Banabic),"Springer, ESAFORM Bookseries on Material Forming; ISBN 978-3-319-44068-2",2016
+R0408,journal_article,The prediction of deformation length in cold roll-forming,Journal of Mechanical Working Technology 9:181-191,1984
+R0409,journal_article,Plastic anisotropy and the role of non-basal slip in magnesium alloy AZ31B,International Journal of Plasticity 21(6):1161-1193,2005
+R0410,book_chapter,"Principles of Shearing, Blanking, and Piercing (ASM Handbook Vol. 14B, Metalworking: Sheet Forming)","ASM Handbook Vol. 14B, ASM International, pp. 28-38",2006
+R0411,journal_article,A review of the mechanics of metal spinning,Journal of Materials Processing Technology 210(1):3-23,2010
+R0412,video_transcript,"Mechanics of Sheet Metal Forming (NPTEL course playlist, NOC)",YouTube channel: NPTEL IIT Guwahati,2024
+R0413,journal_article,Microstructural control of aluminum sheet used in automotive applications,Materials Characterization 35(1):23-39,1995
+R0414,journal_article,Recent development in aluminium alloys for the automotive industry,Materials Science and Engineering: A 280(1):37-49,2000
+R0415,book_chapter,Forming of Nickel and Cobalt Sheet Alloys,"ASM Handbook Vol. 14B, Metalworking: Sheet Forming (ed. S.L. Semiatin), ASM International, pp. 640-651",2006
+R0416,journal_article,Superior light metals by texture engineering: Optimized aluminum and magnesium alloys for automotive applications,Acta Materialia 61(3):818-843,2013
+R0417,journal_article,Yield-Point Phenomenon and Plastic Bands in Ferrite–Pearlite Steels,Materials 16(1):195,2022
+R0418,journal_article,Influence of strain-rate sensitivity on necking under uniaxial tension,Acta Metallurgica 25:839-846,1977
+R0419,journal_article,Mechanical behavior and hardening characteristics of a superplastic Ti-6Al-4V alloy,Metallurgical Transactions A 10:699-706,1979
+R0420,journal_article,Hyperplasticity: Increased forming limits at high workpiece velocity,Scripta Metallurgica et Materialia 30(4):515-520,1994
+R0421,journal_article,Sheet metal forming of magnesium wrought alloys: formability and process technology,Journal of Materials Processing Technology 115(1):14-19,2001
+R0422,journal_article,Applications and capabilities of explosive forming,Journal of Materials Processing Technology 125-126:1-25,2002
+R0423,journal_article,Tensile deformation behavior of aluminum alloys at warm forming temperatures,Materials Science and Engineering: A 352(1-2):279-286,2003
+R0424,journal_article,Deformation mechanisms in superplastic AA5083 materials,Metallurgical and Materials Transactions A 36(5):1249-1261,2005
+R0425,book_chapter,Forming of Magnesium Alloys,"ASM Handbook Vol. 14B, Metalworking: Sheet Forming (ed. S.L. Semiatin), ASM International, pp. 625-639",2006
+R0426,book_chapter,Forming of Titanium and Titanium Alloys,"ASM Handbook Vol. 14B, Metalworking: Sheet Forming (ed. S.L. Semiatin), ASM International, pp. 656-669",2006
+R0427,journal_article,Investigation of the thermo-mechanical properties of hot stamping steels,Journal of Materials Processing Technology 177:452-455,2006
+R0428,book_chapter,High-Velocity Metal Forming,"ASM Handbook Vol. 14B, Metalworking: Sheet Forming (ed. S.L. Semiatin), ASM International, pp. 405-418",2006
+R0429,journal_article,Superplastic Forming 40 Years and Still Growing,Journal of Materials Engineering and Performance 16:440-454,2007
+R0430,journal_article,Review of warm forming of aluminum-magnesium alloys,Journal of Materials Processing Technology 207:1-12,2008
+R0431,journal_article,A review on hot stamping,Journal of Materials Processing Technology 210(15):2103-2118,2010
+R0432,journal_article,Electromagnetic forming: A review,Journal of Materials Processing Technology 211(5):787-829,2011
+R0433,journal_article,Experimental characterization of sheet metal deformation during electro-hydraulic forming,Journal of Materials Processing Technology 211(11):1824-1833,2011
+R0434,journal_article,State-of-the-Knowledge on Coating Systems for Hot Stamped Parts,steel research international 83:412-433,2012
+R0435,journal_article,Investigation of deformation and failure features in hot stamping of AA6082: Experimentation and modelling,International Journal of Machine Tools and Manufacture 53(1):27-38,2012
+R0436,journal_article,Hot stamping of boron steel sheets with tailored properties: A review,Journal of Materials Processing Technology 228:11-24,2016
+R0437,journal_article,Hot stamping of ultra-high strength steel parts,CIRP Annals 66(2):755-777,2017
+R0438,journal_article,A review on forming techniques for manufacturing lightweight complex-shaped aluminium panel components,International Journal of Lightweight Materials and Manufacture 1(2):55-80,2018
+R0439,video_transcript,Episode 14 - Forming and Hot Stamping - presentations from FAU Erlangen and Imperial College,YouTube channel: Gleeble Thermal Mechanical Simulators,2021
+R0440,journal_article,A data-informed review of scientific and technological developments and future trends in hot stamping,International Journal of Lightweight Materials and Manufacture 7(2):327-343,2024
+R0441,web_article,PHS Production Methods (AHSS Guidelines / AHSS Insights),"AHSS Insights, WorldAutoSteel (World Steel Association)",
+R0442,web_article,Coatings for PHS (AHSS Guidelines / AHSS Insights),"AHSS Insights, WorldAutoSteel (World Steel Association)",
+R0443,conference_paper,Formability and Damage in Electromagnetically Formed AA5754 and AA6111,"1st International Conference on High Speed Forming (ICHSF 2004), Dortmund",2004
+R0444,journal_article,Formability of steel sheet in high velocity impact,Journal of Materials Processing Technology 168(3):390-400,2005
+R0445,journal_article,Revisiting the fundamentals of single point incremental forming by means of membrane analysis,International Journal of Machine Tools and Manufacture 48(1):73-83,2008
+R0446,journal_article,"Microstructures, Forming Limit and Failure Analyses of Inconel 718 Sheets for Fabrication of Aerospace Components",Journal of Materials Engineering and Performance 26(4):1513-1530,2017
+R0447,journal_article,Single point incremental forming: state-of-the-art and prospects,International Journal of Material Forming 11:743-773,2018
+R0448,web_article,Global vs Local Formability (AHSS Application Guidelines),"WorldAutoSteel / worldsteel, AHSS Application Guidelines (ahssinsights.org)",2021
+R0449,web_article,Shear Affected Zone (AHSS Application Guidelines),"WorldAutoSteel / worldsteel, AHSS Application Guidelines (ahssinsights.org)",2021
+R0450,journal_article,Experimental studies of necking and fracture limits of boron steel sheet under hot stamping conditions,Journal of Materials Processing Technology 302:117481,2022
+R0451,journal_article,Springback prediction and validation in hot forming of a double-curved component in alloy 718,International Journal of Material Forming 14(6):1355-1373,2021
+R0452,web_article,Springback (AHSS Application Guidelines),"WorldAutoSteel / worldsteel, AHSS Application Guidelines (ahssinsights.org)",2021
+R0453,web_article,Coating Friction (AHSS Application Guidelines),AHSS Insights / WorldAutoSteel (worldsteel),
+R0454,web_article,Tooling and Die Wear (AHSS Application Guidelines),AHSS Insights / WorldAutoSteel (worldsteel),
+R0456,book_chapter,Drawbead Forces in Sheet Metal Forming,"Mechanics of Sheet Metal Forming (Springer US), pp. 179-211",1978
+R0457,journal_article,Application of the bending-under-tension friction test to coated sheet steels,Journal of Materials Engineering and Performance 1(5):685-693,1992
+R0458,journal_article,Direct Observation of Contact Behaviour to Interpret the Pressure Dependence of the Coefficient of Friction in Sheet Metal Forming,CIRP Annals 44(1):209-212,1995
+R0459,thesis,Tribology of flat contacts and its application in deep drawing,"PhD thesis, University of Twente",1997
+R0460,journal_article,Bending Under Tension Test with Direct Friction Measurement,"Proceedings of the IMechE, Part B: Journal of Engineering Manufacture 220:73-80",2006
+R0461,journal_article,Surface modification to improve friction and galling properties of forming tools,Journal of Materials Processing Technology 174(1-3):334-341,2006
+R0462,journal_article,Investigation of galling in forming galvanized advanced high strength steels (AHSSs) using the twist compression test (TCT),Journal of Materials Processing Technology 205(1-3):459-468,2008
+R0463,journal_article,Contact pressure evolution and its relation to wear in sheet metal forming,Wear 265(11-12):1687-1699,2008
+R0464,journal_article,Evaluation of stamping lubricants in forming advanced high strength steels (AHSS) using deep drawing and ironing tests,Journal of Materials Processing Technology 209(8):4122-4133,2009
+R0465,journal_article,Wear Mechanisms in Galling: Cold Work Tool Materials Sliding Against High-strength Carbon Steel Sheets,Tribology Letters 33(1):45-53,2009
+R0466,journal_article,Effects of die surface patterning on lubrication in strip drawing,Journal of Materials Processing Technology 209(3):1175-1180,2009
+R0467,journal_article,Evaluation of coefficients of friction in hot stamping by hot flat drawing test,CIRP Annals 58(1):247-250,2009
+R0468,journal_article,Environmentally benign tribo-systems for metal forming,CIRP Annals 59(2):760-780,2010
+R0469,journal_article,Tribology in metal forming at elevated temperatures,Friction 3(1):1-27,2015
+R0470,journal_article,Multi-scale friction modeling for sheet metal forming: The mixed lubrication regime,Tribology International 85:10-25,2015
+R0471,conference_paper,"Friction and lubrication modelling in sheet metal forming: Influence of lubrication amount, tool roughness and sheet coating on product quality",Journal of Physics: Conference Series 896:012026 (NUMISHEET 2016),2017
+R0472,journal_article,Friction and wear mechanisms during hot stamping of AlSi coated press hardening steel,Wear 380-381:137-145,2017
+R0473,journal_article,Recent Developments and Trends in the Friction Testing for Conventional Sheet Metal Forming and Incremental Sheet Forming,Metals 10(1):47,2020
+R0474,journal_article,Galling phenomena in metal forming,Friction 9(4):665-685,2021
+R0475,journal_article,Tribological investigations on aluminum alloys at different contact conditions for simulation of deep drawing processes,Journal of Manufacturing Processes 68(A):546-557,2021
+R0476,web_article,Lubrication (AHSS Application Guidelines),AHSS Insights / WorldAutoSteel (worldsteel),2021
+R0477,journal_article,Effects of temperature on friction and degradation of dry film lubricants during sliding against aluminum alloy sheets,Tribology International 180:108205,2023
+R0478,book_chapter,"Stretch Forming (ASM Handbook Vol. 14B, Metalworking: Sheet Forming)","ASM Handbook Vol. 14B, ASM International (ed. S.L. Semiatin), pp. 337-344",2006
+R0479,book_chapter,"Rubber-Pad Forming and Hydroforming (ASM Handbook Vol. 14B, Metalworking: Sheet Forming)","ASM Handbook Vol. 14B, ASM International, pp. 375-385",2006
+R0480,book_chapter,"Fine-Edge Blanking (ASM Handbook Vol. 14B, Metalworking: Sheet Forming)","ASM Handbook Vol. 14B, ASM International (ed. S.L. Semiatin), pp. 177-190",2006
+R0481,book_chapter,"Contour Roll Forming (ASM Handbook Vol. 14B, Metalworking: Sheet Forming)","ASM Handbook Vol. 14B, ASM International, pp. 394-404",2006
+R0482,journal_article,Mechanical servo press technology for metal forming,CIRP Annals 60:651-672,2011
+R0483,web_article,Press Tonnage Predictions (AHSS Application Guidelines),"WorldAutoSteel / worldsteel, AHSS Application Guidelines (ahssinsights.org)",2021
+R0484,journal_article,A Data-Based Tool Failure Prevention Approach in Progressive Die Stamping,Journal of Manufacturing and Materials Processing 7(3):92,2023
+R0485,lecture_notes,"2.008 (S25) Lecture 20: Metal Deforming: Forging, Extrusion, Sheet Metal: Processes and Equipment","MIT OpenCourseWare, 2.008 Design and Manufacturing II, Spring 2025",2025
+R0486,technical_report,Aluminium Automotive Manual - Manufacturing: 3 Forming,"European Aluminium (EAA), Aluminium Automotive Manual",2002
+R0487,journal_article,"A review of spinning, shear forming and flow forming processes",International Journal of Machine Tools and Manufacture 43(14):1419-1435,2003
+R0488,journal_article,Hydroforming highlights: sheet hydroforming and tube hydroforming,Journal of Materials Processing Technology 151(1-3):165-177,2004
+R0491,book,Roll Forming Handbook,CRC Press (Taylor & Francis),2005
+R0492,journal_article,Asymmetric Single Point Incremental Forming of Sheet Metal,CIRP Annals 54(2):88-114,2005
+R0493,video_transcript,Mod-1 Lec-7 Sheet Metal Operations (Manufacturing Processes I),YouTube channel: nptelhrd,2009
+R0494,journal_article,The technology of Incremental Sheet Forming: A brief review of the history,Journal of Materials Processing Technology 210(8):981-997,2010
+R0495,journal_article,Process design for multi-stage stretch forming of aluminium alloy aircraft skin,Transactions of Nonferrous Metals Society of China 20(6):1053-1058,2010
+R0496,journal_article,A review of process advancement of novel metal spinning,International Journal of Machine Tools and Manufacture 85:100-121,2014
+R0497,journal_article,Single point incremental forming: An assessment of the progress and technology trends from 2005 to 2015,Journal of Manufacturing Processes 27:37-62,2017
+R0498,conference_paper,Application of Electrohydraulic Forming for low volume and prototype parts,"8th International Conference on High Speed Forming (ICHSF 2018), TU Dortmund",2018
+R0499,journal_article,"A state of the art review of hydroforming technology: Its applications, research areas, history, and future in manufacturing",International Journal of Material Forming 13(5):789-828,2020
+R0500,journal_article,Prediction of six or eight ears in a drawn cup based on a new anisotropic yield function,International Journal of Plasticity 22(1):174-193,2006
+R0501,journal_article,An experimental study on the comparative assessment of hydraulic bulge test analysis methods,Materials & Design 32(1):272-281,2011
+R0502,journal_article,"Thermo-mechanical sheet metal forming of aero engine components in Ti-6Al-4V, Part 1: Material characterisation",International Journal of Material Forming 6(3):391-402,2013
+R0503,conference_paper,Time Dependent FLC Determination — Comparison of Different Algorithms to Detect the Onset of Unstable Necking before Fracture,Key Engineering Materials 549:397-404,2013
+R0504,standard,ISO 6892-1:2019 Metallic materials — Tensile testing — Part 1: Method of test at room temperature,International Organization for Standardization,2019
+R0505,standard,ISO 10113:2020 Metallic materials — Sheet and strip — Determination of plastic strain ratio,International Organization for Standardization,2020
+R0506,standard,VDA 238-100: Plate Bending Test for Metallic Materials (Plättchen-Biegeversuch für metallische Werkstoffe),VDA,2020
+R0507,journal_article,Comparative Investigation of the Experimental Determination of AA5086 FLCs under Different Necking Criteria,Materials 14(13):3685,2021
+R0508,journal_article,Characterization and Prediction of Plane Strain Bendability in Advanced High-Strength Steels,Metals 13(10):1711,2023
+R0509,journal_article,Uncertainty quantification for conical hole expansion test of DP800 sheet metal,International Journal of Material Forming 18(1):5,2024
+R0510,web_article,Hole Expansion Testing (AHSS Guidelines),AHSS Insights (WorldAutoSteel),2026
+R0511,journal_article,"An experimental study for the effect of different clearances on burr, smooth-sheared and blanking force on aluminium sheet metal",Materials & Design 27(10):1134-1138,2006
+R0512,journal_article,A robust prediction method of surface deflection using stoning simulation and curvature analysis,Steel Research International 86(8):886-893,2015
+R0513,journal_article,The effect of process and geometric parameters on longitudinal edge strain and product defects in cold roll forming,International Journal of Advanced Manufacturing Technology 92:743-754,2017
+R0514,conference_paper,Criteria for Predicting Skid Line by Simulation,SAE Technical Paper 2017-01-0300 (WCX 17),2017
+R0515,journal_article,"Analysis of the Influence of Blanking Clearance on the Wear of the Punch, the Change of the Burr Size and the Geometry of the Hook Blanked in the Hardened Steel Sheet",Materials (MDPI) 12(8):1261,2019
+R0516,journal_article,Review of Shearing Processes of High Strength Steel Sheets,Journal of Manufacturing and Materials Processing 4(2):54,2020
+R0517,journal_article,A review on plastic deformation induced surface/interface roughening of sheet metallic materials,Journal of Materials Research and Technology 15:6574-6607,2021
+R0518,conference_paper,Prediction and assessment of skid line formation during deep drawing of sheet metal components by using FEM simulation,ESAFORM 2021 (24th International Conference on Material Forming),2021
+R0519,journal_article,Area of interest algorithm for surface deflection areas,Journal of Intelligent Manufacturing 36(6):3869-3885,2024
+R0520,web_article,"Cutting, Blanking, Shearing & Trimming (AHSS Guidelines)","AHSS Insights (WorldAutoSteel, World Steel Association)",2026
+R0521,conference_paper,Predicting Sheet-Metal Part Form Deviation Using Discrete Inspection Points,Procedia CIRP 145:129-134 (19th CIRP Conference on Computer-Aided Tolerancing),2026
+R0522,technical_report,Current Intelligence Bulletin 49: Injuries and Amputations Resulting from Work with Mechanical Power Presses,"NIOSH, DHHS (NIOSH) Publication No. 87-107",1987
+R0523,technical_report,Guidelines for Point of Operation Guarding of Power Press Brakes (OSHA Instruction CPL 02-01-025),OSHA Enforcement Directive,1997
+R0524,technical_report,Safeguarding Equipment and Protecting Employees from Amputations (OSHA 3170-02R),OSHA Small Business Safety and Health Management Series,2007
+R0525,standard,ANSI B11.3-2012 (R2020) Safety Requirements for Power Press Brakes,ANSI / B11 Standards Inc.,2012
+R0526,standard,"Safe use of power presses: Provision and Use of Work Equipment Regulations 1998 (as applied to power presses). Approved Code of Practice and guidance (L112, 2nd ed.)","HSE Books, ISBN 978 0 7176 6620 1",2014
+R0527,standard,29 CFR 1910.217 - Mechanical power presses,"OSHA, Code of Federal Regulations Title 29 Part 1910 Subpart O",2024
+R0528,standard,29 CFR 1910.147 - The control of hazardous energy (lockout/tagout),"OSHA, Code of Federal Regulations Title 29 Part 1910 Subpart J",2024
+R0529,conference_paper,Economic Analysis of Hydro-Mechanical Sheet Metal Forming,SAE Technical Paper 1999-01-3207 (International Body Engineering Conference),1999
+R0530,journal_article,Stamping strip layout for optimal raw material utilization,Journal of Manufacturing Systems 19(4):239-248,2000
+R0531,thesis,Analysis of aluminum in auto body designs and its strategic implications for the aluminum industry,"S.M. thesis, Technology and Policy Program, Massachusetts Institute of Technology",2001
+R0532,lecture_notes,"Creating a Process-based Cost Model (3.080 Economic & Environmental Issues in Materials Selection, lecture slides)","MIT OpenCourseWare, Massachusetts Institute of Technology",2005
+R0533,book_chapter,Manufacturing Cost Estimating (ASM Handbook Vol. 22B: Metals Process Simulation),"ASM Handbook, Vol. 22B, ASM International, pp. 640-646",2010
+R0534,journal_article,Sustainability issues in sheet metal forming processes: an overview,Journal of Cleaner Production 19(4):337-347,2011
+R0535,journal_article,"Assessing the potential of yield improvements, through process scrap reduction, for energy and CO2 abatement in the steel and aluminium sectors","Resources, Conservation and Recycling 55(12):1185-1195",2011
+R0536,journal_article,A sustainability point of view on sheet metal forming operations: material wasting and energy consumption in incremental forming and stamping processes,Journal of Cleaner Production 29-30:255-268,2012
+R0537,journal_article,Exergy analysis of incremental sheet forming,Production Engineering 6(2):169-177,2012
+R0538,journal_article,Mapping the Global Flow of Aluminum: From Liquid Aluminum to End-Use Goods,Environmental Science & Technology 47(7):3057-3064,2013
+R0539,journal_article,Analytical energy dissipation in large and medium-sized hydraulic press,Journal of Cleaner Production 103:908-915,2015
+R0540,journal_article,Yield improvement opportunities for manufacturing automotive sheet metal components,Journal of Materials Processing Technology 249:78-88,2017
+R0541,journal_article,The energy requirements and environmental impacts of sheet metal forming: An analysis of five forming processes,Journal of Materials Processing Technology 244:116-135,2017
+R0542,journal_article,An Environmental and Cost Analysis of Stamping Sheet Metal Parts,Journal of Manufacturing Science and Engineering 139(4):041012,2017
+R0543,journal_article,"Scrap, carbon and cost savings from the adoption of flexible nested blanking",International Journal of Advanced Manufacturing Technology 104(1-4):1171-1181,2019
+R0544,journal_article,An Analytical Cost Estimation Approach for Generic Sheet Metal 3D Models,Computer-Aided Design and Applications 16(5):936-950,2019
+R0545,journal_article,"Prospective Environmental Analyses of Emerging Technology: A Critique, a Proposed Methodology, and a Case Study on Incremental Sheet Forming",Journal of Industrial Ecology 24(1):38-51,2020
+R0546,journal_article,Ecological and Economic Feasibility of Inductive Heating for Sustainable Press Hardening Processes,"Journal of Sustainable Development of Energy, Water and Environment Systems 11(3):1110450",2023
+R0547,conference_paper,Environmental impact assessment and comparative analysis of hot stamping and cold stamping processes: a cradle-to-gate lifecycle assessment study,"Materials Research Proceedings 44 (Metal Forming 2024), pp. 261-270",2024
+R0548,video_transcript,Lec 18 : Sheet metal forming: Stock Layout-Nesting,YouTube channel: IIT Roorkee July 2018 (NPTEL course: Material Processing (Metallurgical Aspects): Fundamental and Practical),2025
+R0549,journal_article,Quantifying Life Cycle Environmental Impact of Emerging Aluminum High-Pressure Die Cast (HPDC) Mega-Castings Replacing Stamped Steel Solutions,"SAE International Journal of Sustainable Transportation, Energy, Environment, & Policy 7(1)",2026
+R0550,book,Tube and Sheet Metal Forming Processes and Applications (ed. G. Centeno),MDPI (reprint of a Special Issue); ISBN 978-3-0365-4334-5,2022
+R0551,book_chapter,"Chapter 6: auxiliary equations contact friction and incompressibility - in Metal Forming Analysis (R.H. Wagoner, J.-L. Chenot)",Cambridge University Press,2001
+R0552,book_chapter,"Chapter 5: classification of finiteelement formulations - in Metal Forming Analysis (R.H. Wagoner, J.-L. Chenot)",Cambridge University Press,2001
+R0553,book_chapter,"Chapter 3: finite elements for large deformation - in Metal Forming Analysis (R.H. Wagoner, J.-L. Chenot)",Cambridge University Press,2001
+R0554,book_chapter,"Chapter 2: introduction to the finiteelement method - in Metal Forming Analysis (R.H. Wagoner, J.-L. Chenot)",Cambridge University Press,2001
+R0555,book_chapter,"Chapter 1: mathematical background - in Metal Forming Analysis (R.H. Wagoner, J.-L. Chenot)",Cambridge University Press,2001
+R0556,book_chapter,"1 Material properties - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0557,book_chapter,"10 Combined bending and tension of she - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0558,book_chapter,"11 Hydroforming - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0559,book_chapter,"2 Sheet deformation processes - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0560,book_chapter,"3 Deformation of sheet in plane stres - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0561,book_chapter,"4 Simplified stamping analysis - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0562,book_chapter,"5 Load instability and tearing - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0563,book_chapter,"6 Bending of sheet - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0564,book_chapter,"7 Simplified analysis of circular shel - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0565,book_chapter,"8 Cylindrical deep drawing - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0566,book_chapter,"9 Stretching circular shells - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0567,book_chapter,"Appendix A1 Yielding in three dimensional s - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0568,book_chapter,"Appendix A2 Large strains  an alternative  - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0573,book_chapter,"Introduction - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0576,book_chapter,"Solutions to exercises - in Mechanics of Sheet Metal Forming, 2nd ed. (Z. Marciniak, J.L. Duncan, S.J. Hu)",Butterworth-Heinemann (Elsevier),2002
+R0577,book_chapter,"Chapter 12: recent research topics - in Metal Forming Analysis (R.H. Wagoner, J.-L. Chenot)",Cambridge University Press,2001
+R0578,book_chapter,"Chapter 11: sheetforming analysis - in Metal Forming Analysis (R.H. Wagoner, J.-L. Chenot)",Cambridge University Press,2001
+R0579,book_chapter,"Chapter 8: sheetmetal formability tests - in Metal Forming Analysis (R.H. Wagoner, J.-L. Chenot)",Cambridge University Press,2001
+R0580,book_chapter,"Chapter 9: steadystate forming problems - in Metal Forming Analysis (R.H. Wagoner, J.-L. Chenot)",Cambridge University Press,2001
+R0581,book_chapter,"Chapter 7: thermomechanical principles - in Metal Forming Analysis (R.H. Wagoner, J.-L. Chenot)",Cambridge University Press,2001
+R0582,book_chapter,"Chapter 4: typical finite elements - in Metal Forming Analysis (R.H. Wagoner, J.-L. Chenot)",Cambridge University Press,2001
