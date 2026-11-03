@@ -20,10 +20,10 @@ Zahra Sadeghi and Ping Guo, Northwestern University (under review).
 | L4 | open-ended: explain a mechanism (583) or evaluate a process choice (573) | 1,156 | coverage of 4 `key_points` |
 | L1o | open variant of L1 (stem without options) | 592 | judged against `reference_answer` |
 
-Topic categories (core 2,700 items, L3b excluded): process design & simulation 533, plasticity 325, formability &
-failure 306, hardening & microstructure 268, testing & characterisation 241, tribology 191, springback & residual
-stress 189, tooling & equipment 182, rate & temperature effects 134, quality & defects 123, economics &
-sustainability 111, safety 97.
+Topic categories (all 2,839 items, one per item): process design & simulation 549, plasticity 345, formability &
+failure 324, hardening & microstructure 279, testing & characterisation 257, tribology 204, springback & residual
+stress 203, tooling & equipment 190, rate & temperature effects 144, quality & defects 126, economics &
+sustainability 119, safety 99.
 
 Processes (all 2,839 items; an item can name more than one): deep drawing & stamping 817, bending 352, cutting 210,
 hot & warm forming 181, hand & craft forming 175, stretch forming 136, incremental forming 102, high-velocity forming 64,
