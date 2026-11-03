@@ -25,6 +25,11 @@ failure 306, hardening & microstructure 268, testing & characterisation 241, tri
 stress 189, tooling & equipment 182, rate & temperature effects 134, quality & defects 123, economics &
 sustainability 111, safety 97.
 
+Processes (all 2,839 items; an item can name more than one): deep drawing & stamping 817, bending 352, cutting 210,
+hot & warm forming 181, hand & craft forming 175, stretch forming 136, incremental forming 102, high-velocity forming 64,
+hydroforming & rubber-pad forming 63, roll forming 45, spinning & flow forming 37; 1,026 items are general (not tied to
+one process). The values are in the `process` field.
+
 ## Files
 
 | File | Content |
