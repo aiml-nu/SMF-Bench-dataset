@@ -6,8 +6,11 @@ SMF-Bench v1.0 contains **2,839 questions** on sheet metal forming, written from
 conference papers, books, theses, technical reports, lecture notes, manuals). Every question carries a page-cited
 evidence quote from its source.
 
+The paper's corpus has 582 documents; 546 of them yielded questions and are listed in `data/sources.csv`. The other
+36 (front matter, product pages and very short files) are part of the knowledge base used for RAG and OKF only.
+
 Paper: *SMF-Bench: Shaping General Foundation Models into Sheet Metal Forming Experts*,
-Zahra Sadeghi and Ping Guo, Northwestern University (under review).
+Zahra Sadeghi, Naichen Shi and Ping Guo, Northwestern University (under review).
 
 ## Levels
 
