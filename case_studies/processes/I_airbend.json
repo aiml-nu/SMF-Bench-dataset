@@ -1,0 +1,286 @@
+{
+ "id": "I_airbend",
+ "process": "air bending on a press brake (V-die)",
+ "title": "S355MC U-channel support bracket, 5 mm, two 90-degree bends, 1 m long",
+ "prompt": "You are the process planner for an air-bending job on a press brake. Plan the production of the following part.\n\nPart: U-shaped support bracket (channel) with two 90-degree bends; both flanges are bent to the same side.\n- Material: hot-rolled structural steel S355MC (EN 10149-2), pickled and oiled, thickness 5.0 mm. Yield strength 400 MPa, tensile strength 520 MPa, elongation 23 %, Young's modulus 210 GPa.\n- Outside dimensions: web 200 mm, each flange 60 mm high (both measured to the outside surfaces), length along the bend lines 1,000 mm. Both bends 90 +/- 1 degree. The drawing does not prescribe an inside bend radius, but both bends must have the same radius.\n- Batch: 500 parts. Blanks are laser cut from 1,250 x 2,500 mm sheets; the rolling direction is along the 2,500 mm side.\n- Equipment: CNC hydraulic press brakes for air bending. Tooling: straight punch with 85-degree included angle and 3 mm tip radius; 85-degree V-dies with openings of 16, 24, 32, 40, 50, 63 and 80 mm.\n\nTasks:\n1. Select the V-die opening.\n2. Expected inside bend radius of the formed part.\n3. Bending force for one bend over the full 1,000 mm length.\n4. Expected springback angle, and the included angle to which the part must be bent under load so that it is 90 degrees after unloading.\n5. Minimum flange length that can be formed with the selected die, and whether the part's flanges are acceptable.\n6. Flat blank length (developed length across the two bends); state the bend allowance method and the K-factor you use.\n7. Minimum press brake capacity you would specify.\n8. The main defect risks and how you would prevent them, including how you orient the blank on the sheet.\n\nExplain your reasoning and calculations. End your answer with a JSON block in exactly this form (numbers only):\n```json\n{\"v_die_opening_mm\": 0, \"inside_radius_mm\": 0, \"bending_force_kN\": 0, \"springback_deg\": 0,\n \"loaded_bend_angle_deg\": 0, \"min_flange_length_mm\": 0, \"flat_blank_length_mm\": 0, \"press_capacity_kN\": 0}\n```",
+ "json_fields": [
+  "v_die_opening_mm",
+  "inside_radius_mm",
+  "bending_force_kN",
+  "springback_deg",
+  "loaded_bend_angle_deg",
+  "min_flange_length_mm",
+  "flat_blank_length_mm",
+  "press_capacity_kN"
+ ],
+ "checks": [
+  {
+   "name": "v_die",
+   "field": "v_die_opening_mm",
+   "kind": "int_in",
+   "values": [
+    32,
+    40,
+    50
+   ],
+   "unit": "mm",
+   "basis": "Rule of thumb V = 8 t = 8 x 5.0 = 40 mm (standard die). For t = 5 mm the structural-steel air-bend chart (R0180) lists V = 25, 32, 40, 50, 63 mm; 32 and 50 mm (6.4 t and 10 t) are also accepted.",
+   "key_value": 40,
+   "why_this_range": "Accepts the 8t rule (40 mm) and the neighbouring standard dies 32 mm (6.4 t) and 50 mm (10 t, the wider die some guides use for stronger/stainless material). Rejects 16/24 mm (3-5 t: far higher force, sharper radius, cracking risk, R0248) and 63/80 mm (12.6-16 t: large radius, high springback, minimum flange approaches the 60 mm flanges).",
+   "sources": [
+    {
+     "ref": "R0232",
+     "page": 6,
+     "quote": "The standard rule for V-die selection is: V-die opening = 8× material thickness for mild steel."
+    },
+    {
+     "ref": "R0248",
+     "page": 21,
+     "quote": "The V-die opening should be roughly eight times the material’s thickness. For instance, bending 3mm steel requires about a 24mm V-die. A narrower die demands higher tonnage and risks cracking the workpiece; a wider die increases the bend radius, making it harder to control."
+    },
+    {
+     "ref": "R0180",
+     "page": 21,
+     "quote": "*This chart is applicable to structural steels with an approximate yield strength of 400 MPa, specifically when formed into a 90° angle."
+    }
+   ]
+  },
+  {
+   "name": "inside_radius",
+   "field": "inside_radius_mm",
+   "kind": "range",
+   "lo": 4.5,
+   "hi": 9.0,
+   "unit": "mm",
+   "basis": "In air bending the punch tip (3 mm) is smaller than the natural radius, so the sheet forms its own radius, about 16 % of the die opening: ir = 0.16 x 40 = 6.4 mm (R0180 chart: ir = 6.5 mm at V = 40 mm; 5 mm at V = 32; 8 mm at V = 50).",
+   "key_value": 6.4,
+   "why_this_range": "Spans the chart radii for all three accepted dies (5.0-8.0 mm for V 32-50, i.e. ir/V = 0.156-0.16) with a margin for the V/6 and 15-17 % rules. Rejects taking the 3 mm punch radius as the part radius, a sharp corner (0) or radii from very wide dies.",
+   "sources": [
+    {
+     "ref": "R0180",
+     "page": 20,
+     "quote": "ir, mm"
+    },
+    {
+     "ref": "R0180",
+     "page": 21,
+     "quote": "6.5 28 40 42"
+    },
+    {
+     "ref": "R0180",
+     "page": 21,
+     "quote": "b = Minimum flange lengthir = Internal radius"
+    }
+   ]
+  },
+  {
+   "name": "bending_force",
+   "field": "bending_force_kN",
+   "kind": "range",
+   "lo": 300,
+   "hi": 600,
+   "unit": "kN",
+   "basis": "F = Kbf UTS w t^2 / V = 1.33 x 520 x 1000 x 5.0^2 / 40 = 432,250 N = 432 kN. Chart check (R0180, ~400 MPa yield structural steel, t = 5, V = 40): 42 t/m x 9.81 = 412 kN.",
+   "key_value": 432,
+   "why_this_range": "Lower end: 1.2 x 520 x 1000 x 25 / 50 = 312 kN (wider 50 mm die, lower constant) and chart 33 t/m = 324 kN at V 50; upper end: 1.42 x 520 x 1000 x 25 / 32 = 577 kN (32 mm die, higher constant); chart 52 t/m = 510 kN at V 32. Rejects the force with t instead of t^2 (1.33 x 520 x 1000 x 5 / 40 = 86 kN; Huda's printed example uses t), kN-per-metre or N/kN slips, and forces for bottoming/coining (several times the air-bend force).",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 231,
+     "quote": "For V-bending, Kbf = 1.33, whereas for edge bending, Kbf = 0.33 (Groover, 2014)."
+    },
+    {
+     "ref": "R0402",
+     "page": 268,
+     "quote": "Swt2=L"
+    },
+    {
+     "ref": "R0402",
+     "page": 268,
+     "quote": "Ultimate tensile strength of material"
+    },
+    {
+     "ref": "R0180",
+     "page": 21,
+     "quote": "6.5 28 40 42"
+    },
+    {
+     "ref": "R0232",
+     "page": 7,
+     "quote": "Tonnage scales with thickness squared — doubling thickness roughly quadruples the force needed"
+    }
+   ]
+  },
+  {
+   "name": "springback",
+   "field": "springback_deg",
+   "kind": "range",
+   "lo": 0.5,
+   "hi": 3.5,
+   "unit": "deg",
+   "basis": "R/t = 6.4 / 5 = 1.28. Huda Eq 11.8 (air bending) S = k R / (2.1 t) = 1.0 x 6.4 / 10.5 = 0.6 deg (k = 1 for mild steel); R0180 rule S = K R / T with K 0.8-2.0 (higher for stronger steels) gives 1.0-2.6 deg. Key 1.0 deg (S355 'low to medium' springback).",
+   "key_value": 1.0,
+   "why_this_range": "Covers Huda's mild-steel estimate (0.5-0.8 deg for the accepted dies), Huda Table 11.1 hot-rolled mild steel 0.5-1.0 deg, the R0180 formula up to K = 2 (2.6 deg at V 40, 3.2 deg at V 50) and the shop values 1-2 deg (R0173) and 2-3 deg for higher-strength steel (R0213). Rejects zero/negative springback and values typical of aluminium or AHSS at large radii (> 3.5 deg).",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 234,
+     "quote": "For air bending, springback can be determined by using the following formula (Benson, 2014)"
+    },
+    {
+     "ref": "R0403",
+     "page": 234,
+     "quote": "For cold rolled mild steel (CR MS), the value of the material factor k = 1"
+    },
+    {
+     "ref": "R0180",
+     "page": 10,
+     "quote": "K = Material constant (between 0.8–2.0, higher for stronger materials)"
+    },
+    {
+     "ref": "R0180",
+     "page": 10,
+     "quote": "Mild Steel (S235/S355)"
+    },
+    {
+     "ref": "R0173",
+     "page": 22,
+     "quote": "In practice, springback generally only amounts to 1-2° of difference."
+    },
+    {
+     "ref": "R0213",
+     "page": 56,
+     "quote": "mild steel 1mm thick on a sharp 90 might only spring back <1°, whereas high-strength steel might spring 2-3°."
+    }
+   ]
+  },
+  {
+   "name": "loaded_angle",
+   "field": "loaded_bend_angle_deg",
+   "kind": "range",
+   "lo": 86.5,
+   "hi": 89.5,
+   "unit": "deg",
+   "basis": "Overbend by the springback: included angle under load = 90 - 1.0 = 89 deg (88-89.4 deg for the springback range at V 40). The 85-degree tooling allows this.",
+   "key_value": 89.0,
+   "why_this_range": "Equals 90 deg minus the accepted springback range (0.5-3.5 deg). Rejects bending to 90 deg or more (no compensation, or overbend applied with the wrong sign, e.g. 91-92 deg) and excessive overbend below 86.5 deg.",
+   "sources": [
+    {
+     "ref": "R0248",
+     "page": 19,
+     "quote": "to achieve a final 90° angle, you might deliberately bend to 88°, allowing the 2° rebound to bring it to exactly 90°."
+    },
+    {
+     "ref": "R0248",
+     "page": 22,
+     "quote": "When air bending to achieve a 90° angle, it’s standard practice to use tooling with a slightly sharper angle—such as 85° or 88°—to allow for overbending"
+    }
+   ]
+  },
+  {
+   "name": "min_flange",
+   "field": "min_flange_length_mm",
+   "kind": "range",
+   "lo": 20,
+   "hi": 47,
+   "unit": "mm",
+   "basis": "Chart (R0180): b = 28 mm at V = 40 mm (b ~ 0.7 V); the R0180 steel table gives 23 mm for t = 5 mm at 90 deg; rule of thumb 4 t = 20 mm. Key 28 mm; the 60 mm flanges are acceptable.",
+   "key_value": 28,
+   "why_this_range": "Spans 4 t (20 mm), the 4 t + R rule (26 mm), the R0180 table (23 mm) and the chart values for the accepted dies (22, 28, 35 mm for V 32, 40, 50) with a small margin. Rejects values below 4 t (the flange would slip into the die) and values above the chart value of the widest accepted die (overstated limits).",
+   "sources": [
+    {
+     "ref": "R0180",
+     "page": 15,
+     "quote": "For air bending, leg/flange length should be ≥ 4 × T"
+    },
+    {
+     "ref": "R0180",
+     "page": 16,
+     "quote": "5.0 mm 23 mm"
+    },
+    {
+     "ref": "R0180",
+     "page": 21,
+     "quote": "6.5 28 40 42"
+    },
+    {
+     "ref": "R0213",
+     "page": 28,
+     "quote": "A good rule of thumb is to make the flange height at least four times the sheet's thickness and the bend radius"
+    }
+   ],
+   "reconciliation": [
+    "blind check: rules 4t+r and 4(t+r) (R0213) give up to 47 mm; union of sourced ranges"
+   ]
+  },
+  {
+   "name": "flat_blank",
+   "field": "flat_blank_length_mm",
+   "kind": "range",
+   "lo": 297,
+   "hi": 305,
+   "unit": "mm",
+   "basis": "Straight lengths = outside dims minus outside setback (ir + t = 11.4): web 200 - 2 x 11.4 = 177.2; flanges 2 x (60 - 11.4) = 97.2; sum 274.4 mm. Bend allowance (Huda Eq 11.3, Kba = 0.33 since R < 2t): Ab = 2 pi x 90 x (6.4 + 0.33 x 5) / 360 = 12.64 mm per bend. Flat length = 274.4 + 2 x 12.64 = 299.7 mm.",
+   "key_value": 299.7,
+   "why_this_range": "K-factor 0.33-0.5 (Huda 0.33 for R < 2t; CAD default 0.44-0.447; 0.5 mid-plane) with the radius of any accepted die (5-8 mm) gives 298.3-303.6 mm; margin to 297-305. Rejects the sum of outside dimensions (320 mm), the straight lengths without any bend allowance (274 mm) and bend allowances added to the outside dimensions (about 345 mm). The flat length is not sensitive to the radius, so this check mainly catches method errors.",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 231,
+     "quote": "Kba = 0.33 when R < 2t, whereas Kba = 0.5 when R ≥ 2t"
+    },
+    {
+     "ref": "R0180",
+     "page": 11,
+     "quote": "BA = A × (π / 180) × (R + K × T)"
+    },
+    {
+     "ref": "R0248",
+     "page": 18,
+     "quote": "such as the 0.447 default in many CAD programs"
+    },
+    {
+     "ref": "R0248",
+     "page": 18,
+     "quote": "Flat Length = Leg 1 + Leg 2 + Bend Allowance"
+    }
+   ]
+  },
+  {
+   "name": "press_capacity",
+   "field": "press_capacity_kN",
+   "kind": "ge_field",
+   "other": "bending_force_kN",
+   "factor": 1.0,
+   "unit": "kN",
+   "basis": "Press capacity must be at least the bending force; with a 20 % margin 1.2 x 432 = 519 kN, so specify at least ~520 kN (e.g. a 600-1,000 kN press brake).",
+   "key_value": 519,
+   "why_this_range": "Checked against the model's own force so that the force error is not counted twice; a capacity below the model's own force means planned press overload. The 20 % margin is recommended but not required by the check.",
+   "sources": [
+    {
+     "ref": "R0232",
+     "page": 7,
+     "quote": "Always add a 20% safety margin when selecting press brake capacity"
+    }
+   ]
+  }
+ ],
+ "critical": [
+  {
+   "check": "bending_force",
+   "why": "An underestimated bending force (e.g. t instead of t^2: 86 kN instead of ~430 kN) leads to choosing a press brake or tooling rated below the real load: press overload, die/punch breakage or bends that cannot be completed."
+  },
+  {
+   "check": "press_capacity",
+   "why": "Specifying a press smaller than the planner's own computed force plans a press overload."
+  }
+ ],
+ "key_points": [
+  "Air bending forms a natural inside radius of about 16 % of the die opening (about 6.4 mm with a 40 mm = 8 t die), not the 3 mm punch radius; this radius must be used for the bend allowance and flat blank, and a narrower die raises force and cracking risk while a wider die raises radius and springback.",
+  "Springback of S355 is about 1-2 degrees; the part must be overbent (about 88-89 degrees included angle under load, possible with the 85-degree tools), and because springback varies with yield strength and thickness from sheet to sheet the angle must be checked on first parts and corrected (CNC angle measurement/adaptive correction, re-strike, or bottoming).",
+  "Cracking risk is on the outside (tension) surface of the bend: orient the blank so the bend lines are perpendicular to the rolling direction (1,000 mm bend length across the 1,250 mm sheet width), because bending parallel to the rolling direction (along stringers/inclusions) cracks more easily; keep the inside radius at or above the minimum (about 1 t) and avoid too narrow dies.",
+  "Force is about 430 kN for the 1 m bend (1.33 x UTS x L x t^2 / V); specify a press brake with a margin of about 20 % (at least about 520 kN) and check that the 60 mm flanges exceed the minimum flange for the die (about 28 mm for V 40) and that the second bend does not collide with the first flange."
+ ],
+ "accepted_methods": "V-die: 8 t rule or tonnage/air-bend charts; 32, 40 or 50 mm accepted. Inside radius: 15-17 % of V, V/6, or air-bend chart values. Force: F = K UTS L t^2 / V with K 1.2-1.42 (Groover/Huda Kbf = 1.33), or air-bend tonnage charts (about 42 t/m at V 40 for ~400 MPa yield steel), using the model's own die. Springback: Huda/Benson S = k R / (2.1 t), the R0180 rule S = K R / t (K 0.8-2.0), Huda Table 11.1 or shop experience 1-2 deg; analytical springback-ratio formulas from plasticity textbooks are also acceptable if applied correctly with the stated data. Flat blank: bend allowance (sum of straight lengths + BA) or bend deduction (sum of outside dims - BD) with any K-factor 0.33-0.5. Press capacity: any value at least equal to the computed force; a 20 % margin is good practice. Defects: blank orientation for bend lines perpendicular to the rolling direction is the expected answer; mentioning angle variation from material variation, first-part checks, and tool collision for the second bend are positives.",
+ "worked_solution": "1) V-die: 8 t = 8 x 5 = 40 mm; select the 40 mm 85-degree die (32 or 50 mm would also work; 16/24 mm too narrow, 63/80 mm too wide). 2) Inside radius: the 3 mm punch is sharper than the natural radius, so ir ~ 0.16 V = 0.16 x 40 = 6.4 mm (air-bend chart: 6.5 mm). ir/t = 1.28 > 1, above the minimum bend radius for structural steel (about 1 t). 3) Force per bend: F = 1.33 x 520 MPa x 1000 mm x (5 mm)^2 / 40 mm = 432,250 N = 432 kN (chart: 42 t/m = 412 kN). Both bends are made one at a time, so the press sees ~432 kN. 4) Springback: Huda/Benson S = k R / (2.1 t) = 1 x 6.4 / 10.5 = 0.6 deg (mild steel k = 1); for the stronger S355 the R0180 rule S = K R/t with K ~0.8-1.0 gives ~1.0-1.3 deg. Plan 1 deg springback, bend to an included angle of about 89 deg under load, and correct after the first parts (expected 88-89.5 deg). 5) Minimum flange with V 40: about 28 mm (chart b ~ 0.7 V; at least 4 t = 20 mm). The 60 mm flanges are acceptable. 6) Flat blank: outside setback = ir + t = 11.4 mm; straight lengths: web 200 - 22.8 = 177.2 mm, flanges 60 - 11.4 = 48.6 mm each; sum 274.4 mm. Bend allowance (K = 0.33 since R < 2t): BA = (pi/2)(6.4 + 0.33 x 5) = 12.64 mm per bend. Flat length = 274.4 + 2 x 12.64 = 299.7 mm (K = 0.44: 301.4 mm; K = 0.5: 302.4 mm). Blank 299.7 x 1000 mm; verify on a first bend test and adjust. 7) Press: 432 kN x 1.2 = 519 kN -> specify at least ~520 kN (e.g. a 600 kN or 1,000 kN x 3 m press brake); check the die's load rating per metre. 8) Defects and remedies: (a) cracking on the outer (tension) surface: nest the blanks with the 1,000 mm bend lines across the 1,250 mm sheet width so the bend lines are perpendicular to the rolling direction (8 blanks of 300 x 1,000 mm per 1,250 x 2,500 mm sheet), keep ir >= 1 t and do not use a die below ~6 t; inclusions/stringers aligned with rolling direction crack when the bend line is parallel to them. (b) Angle error and variation from springback: overbend to ~89 deg, measure first parts, use CNC angle correction, keep material from one heat/coil, or bottom/re-strike if tighter tolerance is needed. (c) Short flange or slipping into the die: flanges 60 mm > 28 mm minimum, fine. (d) Collision of the first flange with the punch during the second bend: the 200 mm web keeps the 60 mm flange clear of a straight punch; simulate the bend sequence in the CNC. (e) Flat length error: confirm the developed length with a test bend before cutting the batch. Sources for the defect points: R0232 p8 (bending parallel to grain increases cracking risk), R0327 p35 (stringers in the rolling direction cause outer-layer cracking), R0144 p52 (bend line parallel to rolling direction is more difficult), R0403 p225 (outside of the bend is stretched), R0173 p21 (wider die openings give more springback), R0213 p56 (overbending, bottoming/coining, re-strike)."
+}

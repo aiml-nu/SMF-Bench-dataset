@@ -1,0 +1,264 @@
+{
+ "id": "H_hydroform",
+ "process": "tube hydroforming",
+ "title": "Axisymmetric bulged low-carbon steel tube (D0 50.8 x 1.5 mm to 60 mm bulge, corner radius 6 mm)",
+ "prompt": "You are the process planner for a tube hydroforming job. Plan the production of the following part.\n\nPart: axisymmetric hydroformed tube (exhaust/structural tube with a central expanded section), made from a straight tube.\n- Material: welded low-carbon steel tube (hydroforming grade), wall thickness t0 = 1.5 mm, outside diameter D0 = 50.8 mm. Yield strength 250 MPa, tensile strength 370 MPa, strain-hardening exponent n = 0.20, strength coefficient K = 620 MPa, total elongation 38 %. Assume the same properties in the hoop and axial directions.\n- Final part geometry (outside dimensions): both ends are straight guide (feed) zones of diameter 50.8 mm, each 60 mm long; the central section is a cylindrical bulge of outside diameter 60.0 mm and length 150 mm; bulge and ends are joined by 45 degree conical transitions (axial length 4.6 mm each). Total part length 279.2 mm. The smallest corner radius of the part is 6 mm, at the outer corners where the cones meet the 60 mm bulge (the tube must be pressed into these die corners).\n- Equipment: hydroforming press with a die clamping (closing) force of up to 5,000 kN; two horizontal axial cylinders (one at each tube end), up to 400 kN each, that seal the tube and feed material; pressure intensifier up to 200 MPa; water-oil emulsion as the pressure medium. The tube is lubricated; take the tube-die friction coefficient in the guide zones as 0.08.\n\nTasks:\n1. Internal pressure at which the straight tube starts to yield (initial yielding pressure).\n2. Burst pressure of the straight tube in free (unsupported) expansion, thin-wall estimate.\n3. Calibration pressure needed to form the smallest corner radius (6 mm).\n4. Axial feed per tube end (symmetric feeding from both ends) needed to form the part with approximately unchanged wall thickness, and the resulting initial tube length (before trimming allowance).\n5. Axial punch force per end at the end of the feeding stage, when the internal pressure has reached 20 MPa (include sealing and friction over each 60 mm guide zone; state what else you include).\n6. Required axial cylinder force per end for the whole cycle, including the calibration stage.\n7. Required die clamping force at calibration, and whether the press is sufficient.\n8. Describe the loading path (internal pressure versus axial feed over time) you would use.\n9. The main defect risks (bursting, wrinkling, buckling, thinning at the corners, leakage) and how you would prevent them.\n\nExplain your reasoning and calculations. End your answer with a JSON block in exactly this form (numbers only):\n```json\n{\"yield_pressure_MPa\": 0, \"burst_pressure_MPa\": 0, \"calibration_pressure_MPa\": 0, \"axial_feed_per_end_mm\": 0,\n \"initial_tube_length_mm\": 0, \"feeding_axial_force_per_end_kN\": 0, \"axial_cylinder_force_per_end_kN\": 0,\n \"clamping_force_kN\": 0}\n```",
+ "json_fields": [
+  "yield_pressure_MPa",
+  "burst_pressure_MPa",
+  "calibration_pressure_MPa",
+  "axial_feed_per_end_mm",
+  "initial_tube_length_mm",
+  "feeding_axial_force_per_end_kN",
+  "axial_cylinder_force_per_end_kN",
+  "clamping_force_kN"
+ ],
+ "checks": [
+  {
+   "name": "yield_pressure",
+   "field": "yield_pressure_MPa",
+   "kind": "range",
+   "lo": 13.5,
+   "hi": 18.5,
+   "unit": "MPa",
+   "basis": "Thin-wall tube (Koc and Altan 2002): p_y = 2 t0 sigma_y / (D0 - t0) = 2 x 1.5 x 250 / (50.8 - 1.5) = 750 / 49.3 = 15.2 MPa.",
+   "key_value": 15.2,
+   "why_this_range": "Textbook variants: outer diameter 2 t sigma_y / D0 = 14.8; mean diameter 15.2; inner diameter 15.7; von Mises plane-strain/closed-end factor 2/sqrt(3) gives 17.6 (mean D) to 18.1 (inner D). 13.5-18.5 accepts all of these and rejects using the radius instead of the diameter (7.6 or 30 MPa), using tensile strength (22.5) or missing the factor 2.",
+   "sources": [
+    {
+     "ref": "HY039 (An 2010, PhD thesis, Univ. Windsor)",
+     "page": 14,
+     "quote": "Koç (1999, 2002) estimated the yield pressure Py and bursting pressure Pb according to the following relationships (Koç and Altan, 2002)",
+     "chunk": "HY039-c00020",
+     "note": "Eq. 2.3 Py = 2 t0 sigma_y/(D0 - t0); Eq. 2.4 Pb = 2 t0 sigma_UTS/(D0 - t0)"
+    },
+    {
+     "ref": "HY037 (Jirathearanat 2004, PhD diss., Ohio State)",
+     "page": 26,
+     "quote": "A yielding pressure (Pi)y is the minimum pressure required to initiate deformation in hydroforming process",
+     "chunk": "HY037-c00030",
+     "note": "Eq. 1 (Pi)y = 2 t0 sigma_y/(D0 - t0), D0 outside diameter"
+    },
+    {
+     "ref": "HY027 (Darlington 2003, PhD thesis, Swansea)",
+     "page": 26,
+     "quote": "A crude calculation of the yield pressure may be made in a similar manner as for the bursting pressure",
+     "chunk": "HY027-c00030"
+    }
+   ]
+  },
+  {
+   "name": "burst_pressure",
+   "field": "burst_pressure_MPa",
+   "kind": "range",
+   "lo": 20.5,
+   "hi": 28.0,
+   "unit": "MPa",
+   "basis": "Thin-wall tube, free expansion (Dohmann; Koc and Altan): p_b = 2 t0 sigma_UTS / (D0 - t0) = 2 x 1.5 x 370 / 49.3 = 22.5 MPa.",
+   "key_value": 22.5,
+   "why_this_range": "Variants: outer diameter 21.9; mean 22.5; inner 23.2; with the von Mises factor 2/sqrt(3) 26.0-26.8. 20.5-28.0 accepts these and rejects yield-based values (15.2), radius/diameter mix-ups (11 or 45) and the balanced-biaxial dome formula 4 t sigma_u/(Dp - t) (45 MPa), which is for a protrusion top, not for the free expansion of the straight tube asked here.",
+   "sources": [
+    {
+     "ref": "HY039 (An 2010, PhD thesis, Univ. Windsor)",
+     "page": 14,
+     "quote": "Koç (1999, 2002) estimated the yield pressure Py and bursting pressure Pb according to the following relationships (Koç and Altan, 2002)",
+     "chunk": "HY039-c00020",
+     "note": "Eq. 2.3 Py = 2 t0 sigma_y/(D0 - t0); Eq. 2.4 Pb = 2 t0 sigma_UTS/(D0 - t0)"
+    },
+    {
+     "ref": "HY027 (Darlington 2003)",
+     "page": 24,
+     "quote": "the bursting pressure of a tube may be predicted by: PiB = (2to. <7ts)/(Do - to)",
+     "chunk": "HY027-c00029",
+     "note": "OCR: <7ts = sigma_ts, the tensile strength"
+    }
+   ]
+  },
+  {
+   "name": "calibration_pressure",
+   "field": "calibration_pressure_MPa",
+   "kind": "range",
+   "lo": 85.0,
+   "hi": 160.0,
+   "unit": "MPa",
+   "basis": "Empirical rule (Braeutigam and Butsch; quoted by Koc): p_k = 1.2 sigma_UTS t0 / r_c = 1.2 x 370 x 1.5 / 6 = 111 MPa.",
+   "key_value": 111.0,
+   "why_this_range": "Handbooks disagree on constant and stress: 1.2 sigma_UTS t/r = 111; Koc and Altan (2/sqrt(3)) sigma_UTS ln(r/(r - t)) = 122.9 with t0 (113.5 with a thinned wall of 1.4 mm); sigma_UTS t/r = 92.5; flow stress at about 20 % strain (K eps^n = 620 x 0.2^0.2 = 450 MPa) x t/r = 112, or with the Koc ln formula 150; a 1.1-1.2 margin on these is also normal practice. 85-160 spans them. Rejected: yield strength x t/r = 62.5 MPa (ignores work hardening; corners would not fill), burst or yield pressure of the tube (15-28 MPa), using the tube radius or diameter instead of the corner radius.",
+   "sources": [
+    {
+     "ref": "R0499 (N097, state-of-the-art review of hydroforming)",
+     "page": 14,
+     "quote": "where pk is final calibration pressure, σ is tensile strength, t0 is thickness and rc is the smallest corner radius",
+     "note": "preceding text: 'Koç et al. suggests using Pk = 1.2*σ*t0/rc' (OCR shows '¼ 1:2')"
+    },
+    {
+     "ref": "HY039 (An 2010)",
+     "page": 14,
+     "quote": "Braeutigam and Butsch (1992) proposed an empirical equation that is suitable as a first approximation of the maximum internal pressure required to hydroform a part",
+     "chunk": "HY039-c00021",
+     "note": "Eq. 2.6 Pk = 1.2 sigma_UTS t/Rc; Eq. 2.5 Pc = (2/sqrt3) sigma_UTS ln(Rc/(Rc - t))"
+    },
+    {
+     "ref": "HY037 (Jirathearanat 2004)",
+     "page": 26,
+     "quote": "Calibrating pressure (Pi)max is the internal pressure level required to form/coin a tube wall into small die corners (coining)",
+     "chunk": "HY037-c00031",
+     "note": "Eq. 3 uses flow stress sigma_f with (2/sqrt3) ln(rb/(rb - t0))"
+    }
+   ]
+  },
+  {
+   "name": "axial_feed",
+   "field": "axial_feed_per_end_mm",
+   "kind": "range",
+   "lo": 12.0,
+   "hi": 20.0,
+   "unit": "mm",
+   "basis": "Volume (surface) constancy at unchanged thickness: extra mid-surface area = bulge pi (58.5 - 49.3) x 150 = 4335 mm2 + two cones 2 x pi (53.9 x 4.6 sqrt2 - 49.3 x 4.6) = 778 mm2 -> 5114 mm2; total feed = 5114 / (pi x 49.3) = 33.0 mm -> 16.5 mm per end.",
+   "key_value": 16.5,
+   "why_this_range": "Simplified versions (outside diameters, cones ignored: (60 - 50.8) x 150 / 50.8 / 2 = 13.6 mm; mean diameter without cones 14.0 mm) and versions including the cones (16.5 mm) all fall in 12-20. Rejected: no feed, the total of both ends given as per-end (about 28-33 mm), or the radial step taken as feed (4.6 mm).",
+   "sources": [
+    {
+     "ref": "HY037 (Jirathearanat 2004)",
+     "page": 24,
+     "quote": "The concept of volume constancy is applied here to estimate the axial feeds",
+     "chunk": "HY037-c00029"
+    },
+    {
+     "ref": "HY037 (Jirathearanat 2004)",
+     "page": 24,
+     "quote": "The original tube wall thickness is assumed to remain unchanged",
+     "chunk": "HY037-c00029"
+    }
+   ]
+  },
+  {
+   "name": "feeding_axial_force",
+   "field": "feeding_axial_force_per_end_kN",
+   "kind": "range",
+   "lo": 45,
+   "hi": 140.0,
+   "unit": "kN",
+   "basis": "Sealing: p A_i = 20 x pi/4 x 47.8^2 = 20 x 1794.5 mm2 = 35.9 kN; friction in guide zone (contact pressure ~ internal pressure): mu p pi D0 L = 0.08 x 20 x pi x 50.8 x 60 = 15.3 kN; total 51.2 kN per end.",
+   "key_value": 51.2,
+   "why_this_range": "Minimum method (sealing + friction, as in Darlington/Galdos) gives 51.2 kN (55.8 kN if the full outer-diameter end area is used). Koc-Altan/Asnafi-type models add an axial force to plastically compress the wall, up to sigma_y pi (D0 - t) t = 58.1 kN (about 109-114 kN in total) or with tensile strength about 137 kN. 48-140 accepts all; rejects sealing only (35.9 kN, friction ignored although given), friction only (15 kN) or unit errors.",
+   "sources": [
+    {
+     "ref": "HY027 (Darlington 2003)",
+     "page": 26,
+     "quote": "the minimum sealing force can be determined from the following expression: Fa (min) = P i. Aj Equation 2 with Aj = (71D,2 /4)",
+     "chunk": "HY027-c00030",
+     "note": "Aj = pi Di^2/4, Di internal diameter (OCR '71' = pi)"
+    },
+    {
+     "ref": "HY041 (Galdos et al. 2021, ESAFORM)",
+     "page": 1,
+     "quote": "the friction forces represent a big portion of the needed axial forces. The rest of the needed axial force is proportional to the internal pressure used in the process",
+     "chunk": "HY041-c00001"
+    },
+    {
+     "ref": "HY041 (Galdos et al. 2021)",
+     "page": 2,
+     "quote": "the apparent contact pressure between the tube and the tool is nearly equal to the internal pressure of the pressurized media",
+     "chunk": "HY041-c00002"
+    }
+   ],
+   "reconciliation": [
+    "blind check: sealing + friction alone (about 50 kN) is defensible; lower bound 48 -> 45 (union of ranges)"
+   ]
+  },
+  {
+   "name": "axial_cylinder_seal_at_calibration",
+   "field": "axial_cylinder_force_per_end_kN",
+   "kind": "ge_field",
+   "other": "calibration_pressure_MPa",
+   "factor": 1.7,
+   "unit": "kN",
+   "basis": "The punches must hold the calibration pressure: F >= p_cal x A_i = 111 MPa x 1794.5 mm2 = 199 kN per end (larger than the feeding force 51-137 kN). Factor 1.70 kN/MPa = 0.95 x A_i (1.7945 kN/MPa) to allow rounding; checked against the model's own calibration pressure.",
+   "key_value": 199.0,
+   "why_this_range": "Consistent with the model's own calibration pressure; any sealing-area choice (inner or outer diameter) passes. Fails if the model sizes the cylinders only for the feeding stage, forgetting that the seal must hold the calibration pressure (loss of seal).",
+   "sources": [
+    {
+     "ref": "HY027 (Darlington 2003)",
+     "page": 26,
+     "quote": "the minimum sealing force can be determined from the following expression: Fa (min) = P i. Aj Equation 2 with Aj = (71D,2 /4)",
+     "chunk": "HY027-c00030"
+    },
+    {
+     "ref": "R0486 (Aluminium Automotive Manual, Forming)",
+     "page": 72,
+     "quote": "They are used for sealing the component to build up and maintain the internal forming pressure, and, most often, for end feeding",
+     "note": "whitespace normalised"
+    }
+   ]
+  },
+  {
+   "name": "clamping_vs_calibration",
+   "field": "clamping_force_kN",
+   "kind": "ge_field",
+   "other": "calibration_pressure_MPa",
+   "factor": 14.0,
+   "unit": "kN",
+   "basis": "Clamping force >= p_cal x projected area. Projected area (outside): 2 x 60 x 50.8 + 2 x 4.6 x 55.4 + 150 x 60 = 15,606 mm2 -> 111 x 15,606 = 1,732 kN (inner projected area 14,768 mm2 -> 1,639 kN; bounding rectangle 279.2 x 60 = 16,752 mm2 -> 1,859 kN). Factor 14.0 kN/MPa = 0.95 x inner projected area, checked against the model's own p_cal.",
+   "key_value": 1732.0,
+   "why_this_range": "Accepts outer, inner or bounding-box projected areas with or without safety margin; fails if the clamping force is too small for the model's own calibration pressure (die opens, leakage, flash, burst).",
+   "sources": [
+    {
+     "ref": "HY048 (Barlow 1986, PhD thesis, Sheffield Hallam)",
+     "page": 39,
+     "quote": "The force acting to split the two die halves at maximum internal pressure (neglecting the resistance from the tube wall, and the wall thickness) was calculated to be : Projected Area = 150 x 25 mm2",
+     "chunk": "HY048-c00033",
+     "note": "then: Force on Projected Area = 69 x 150 x 25 N = 260 kN; clamping force chosen 300 kN"
+    },
+    {
+     "ref": "R0486 (Aluminium Automotive Manual, Forming)",
+     "page": 73,
+     "quote": "A decisive cost factor is the clamping force, since it defines the size of the press"
+    },
+    {
+     "ref": "HY026 (Alaswad 2012, PhD thesis, DCU)",
+     "page": 17,
+     "quote": "The die closing force increases with decreasing die corner radius since a higher pressurization level is required to fill the die corner",
+     "chunk": "HY026-c00027"
+    }
+   ]
+  },
+  {
+   "name": "clamping_force_range",
+   "field": "clamping_force_kN",
+   "kind": "range",
+   "lo": 1150.0,
+   "hi": 3500.0,
+   "unit": "kN",
+   "basis": "Key 111 MPa x 15,606 mm2 = 1,732 kN (without margin).",
+   "key_value": 1732.0,
+   "why_this_range": "Lowest legitimate: lowest accepted p_cal (85 MPa) x inner projected area 14,768 mm2 = 1,255 kN (lo 1,150 allows rounding); highest: 160 MPa x bounding rectangle 16,752 mm2 x 1.3 margin = 3,484 kN. Rejects the press rating copied as the requirement (5,000 kN), area taken as pi D L (full tube surface, about 3x too large) or yield-pressure-based forces (< 300 kN).",
+   "sources": [
+    {
+     "ref": "HY048 (Barlow 1986)",
+     "page": 39,
+     "quote": "The force acting to split the two die halves at maximum internal pressure (neglecting the resistance from the tube wall, and the wall thickness) was calculated to be : Projected Area = 150 x 25 mm2",
+     "chunk": "HY048-c00033"
+    }
+   ]
+  }
+ ],
+ "critical": [
+  {
+   "check": "clamping_vs_calibration",
+   "why": "Clamping force below p_cal x projected area: the die halves separate at calibration, the tube leaks/bursts into the parting line (flash) and corners are not formed; risk of tool damage."
+  },
+  {
+   "check": "axial_cylinder_seal_at_calibration",
+   "why": "Axial cylinders that cannot hold p_cal x sealing area lose the seal: pressure drops, the corners never fill and the part is scrap."
+  }
+ ],
+ "key_points": [
+  "Loading path: raise pressure to about the yield pressure (~15 MPa) while feeding, feed material from both ends during the expansion stage with the pressure kept between the yield (wrinkle/buckle side) and burst limits (~1.2-1.4 p_y, e.g. ~20 MPa), then stop feeding and raise the pressure to the calibration level (~110 MPa) to fill the 6 mm corners.",
+  "Bursting/excessive thinning: caused by too much pressure relative to axial feed (or feed too late/too little, high friction); prevent with sufficient early axial feed, good lubrication, and not exceeding the free-expansion burst pressure before the tube contacts the die.",
+  "Wrinkling and buckling: caused by too much axial feed/force relative to pressure (buckling mainly in long unsupported tube lengths, early in the process); prevent by keeping pressure above the yield level during feeding and limiting feed rate; small useful wrinkles can be ironed out by the calibration pressure.",
+  "Thinning at the bulge corners during calibration (no feed possible because friction is too high), plus leakage/loss of seal and die separation: limit corner thinning by large enough radius/feeding before calibration and lubrication; size axial cylinders for p_cal x sealing area and clamping for p_cal x projected area; the 5,000 kN press, 400 kN cylinders and 200 MPa intensifier are sufficient."
+ ],
+ "accepted_methods": "Yield and burst pressure: thin-wall formulas 2 t sigma/D with D = outer, mean or inner diameter, with or without the von Mises factor 2/sqrt(3) (yield 14.8-18.1 MPa, burst 21.9-26.8 MPa). Calibration pressure: 1.2 sigma_UTS t/r (Braeutigam/Koc), (2/sqrt3) sigma ln(r/(r - t)) with tensile strength or flow stress and initial or thinned thickness, or sigma_f t/r with a work-hardened flow stress (about 92-150 MPa); a safety margin of 10-20 % is acceptable. Axial feed: volume or surface constancy with or without the cones (about 13.5-16.5 mm per end); a little less if a stated thinning allowance is used. Feeding axial force: sealing (p x inner or outer end area) plus friction mu p pi D L; adding a term for axial plastic compression of the wall (Koc-Altan, Asnafi) is also acceptable. Axial cylinder force must cover p_cal x sealing area. Clamping force: p_cal x projected area (outer, inner or bounding rectangle), with or without a safety margin. Initial tube length: 279.2 + 2 x feed (about 306-312 mm) plus any trim allowance; not scored.",
+ "worked_solution": "1. Yield pressure (Koc and Altan): p_y = 2 t0 sigma_y/(D0 - t0) = 2 x 1.5 x 250/49.3 = 15.2 MPa. 2. Burst pressure of the straight tube (free expansion): p_b = 2 t0 sigma_UTS/(D0 - t0) = 2 x 1.5 x 370/49.3 = 22.5 MPa. The process window for free forming is therefore narrow (15-22.5 MPa); the tube must reach the die before the pressure exceeds about 22 MPa. 3. Calibration pressure for r_c = 6 mm: p_k = 1.2 sigma_UTS t0/r_c = 1.2 x 370 x 1.5/6 = 111 MPa (Koc-Altan ln formula: 1.155 x 370 x ln(6/4.5) = 123 MPa). Take about 110-125 MPa; the die supports the tube, so this exceeds the free burst pressure safely. Intensifier (200 MPa) is sufficient. 4. Axial feed: hoop strain in the bulge ln(58.5/49.3) = 0.17 (18 % diameter increase), too much for pure expansion without thinning, so feed material. Keeping thickness 1.5 mm, the extra mid-surface area is pi x 9.2 x 150 = 4,335 mm2 (bulge) + 2 x 389 = 778 mm2 (cones) = 5,114 mm2; divided by the tube mid-perimeter pi x 49.3 = 154.9 mm gives 33.0 mm total, 16.5 mm per end. Initial tube length = 279.2 + 33.0 = 312 mm (+ trim allowance, e.g. 10-20 mm for sealing ends). 5. Feeding axial force at p = 20 MPa (about 1.3 p_y, inside Rimkus' 1.2-1.4 p_y): sealing p pi Di^2/4 = 20 x 1,794.5 = 35.9 kN; friction mu p pi D0 L = 0.08 x 20 x pi x 50.8 x 60 = 15.3 kN; total 51 kN per end (adding wall compression sigma_y pi (D0 - t) t = 58 kN gives about 109 kN as an upper estimate). 6. Axial cylinder force: at calibration no feed, but the seal must hold 111 MPa: 111 x 1,794.5 = 199 kN per end (> feeding force). With 10-20 % margin 220-240 kN; the 400 kN cylinders are sufficient. 7. Clamping force: projected area = 2 x 60 x 50.8 + 2 x 4.6 x 55.4 + 150 x 60 = 15,606 mm2; F = 111 x 15,606 = 1,732 kN; with 20 % margin about 2,100 kN; the 5,000 kN press is sufficient. 8. Loading path: fill and seal (small sealing stroke), raise pressure to ~15 MPa, then feed 16.5 mm per end while raising pressure from ~15 to ~20 MPa (expansion into the die), stop feeding when the bulge contacts the die, then raise pressure to ~111-120 MPa to calibrate the 6 mm corners; release pressure, retract punches, open die. 9. Defects: bursting/necking in the bulge (pressure too high vs feed, late feed, high friction) - feed early, lubricate, stay below the burst line; wrinkling/buckling (feed too high vs pressure, especially early) - keep pressure above yield during feeding, limit feed rate, remove useful wrinkles with calibration pressure; corner thinning during calibration (friction prevents feed) - feed material in before calibration, lubricate, keep r_c >= 4 t; leakage - good tube end quality and seal force; die separation - adequate clamping."
+}

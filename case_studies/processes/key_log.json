@@ -1,0 +1,64 @@
+[
+ {
+  "case": "I_airbend",
+  "check": "min_flange",
+  "old": {
+   "hi": 40
+  },
+  "new": {
+   "hi": 47
+  },
+  "note": "blind check: rules 4t+r and 4(t+r) (R0213) give up to 47 mm; union of sourced ranges",
+  "time": "2026-12-04T11:47:18",
+  "stage": "blind-check reconciliation, before any model run"
+ },
+ {
+  "case": "H_hydroform",
+  "check": "feeding_axial_force",
+  "old": {
+   "lo": 48.0
+  },
+  "new": {
+   "lo": 45
+  },
+  "note": "blind check: sealing + friction alone (about 50 kN) is defensible; lower bound 48 -> 45 (union of ranges)",
+  "time": "2026-12-04T11:49:10",
+  "stage": "blind-check reconciliation, before any model run"
+ },
+ {
+  "case": "F_flowform",
+  "check": "all",
+  "old": null,
+  "new": null,
+  "note": "blind check agreed on every key value (84 %, backward, 1002.3 mm, 22.5 deg, 1.60 mm); passes: checker {2,3,4}, writer 2-8 kept (union; SP008 practice 20-40 %/pass, crack risk only below about 18 %/pass)",
+  "time": "2026-12-04T11:49:21",
+  "stage": "blind-check reconciliation, before any model run"
+ },
+ {
+  "case": "G_stretch",
+  "check": "all",
+  "old": null,
+  "new": null,
+  "note": "blind check agreed on every key value (0.0425 %, 3 %, 1 operation, 1,990 kN, block 1,810 mm); every checker range lies inside the writer range, so no change",
+  "time": "2026-12-04T11:49:26",
+  "stage": "blind-check reconciliation, before any model run"
+ },
+ {
+  "case": "J_blanking",
+  "check": "all",
+  "old": null,
+  "new": null,
+  "note": "blind check agreed on every key value (0.18 mm, 100.00/99.64/40.00/40.36 mm, 224.3/89.7/314.0 kN); every checker range lies inside the writer range, so no change",
+  "time": "2026-12-04T11:51:37",
+  "stage": "blind-check reconciliation, before any model run"
+ },
+ {
+  "case": "E_rollform",
+  "check": "all",
+  "old": null,
+  "new": null,
+  "note": "blind check agreed (strip 229.7 mm, 10 passes, shaft 48.6 mm); checker ranges inside writer ranges (passes 8-12 vs 4-16, overbend 1.5-6 vs 1-15, edge strain 0.24-0.31 vs 0.23-0.33), so no change",
+  "time": "2026-12-04T11:54:30",
+  "stage": "blind-check reconciliation, before any model run"
+ }
+]

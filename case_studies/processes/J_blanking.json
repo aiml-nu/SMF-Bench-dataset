@@ -1,0 +1,355 @@
+{
+ "id": "J_blanking",
+ "process": "blanking and piercing (conventional shearing in a compound die)",
+ "title": "Flat round washer OD 100 / ID 40 mm, DC01 3.0 mm, compound die",
+ "prompt": "You are the process planner for a blanking and piercing job. Plan the production of the following part.\n\nPart: flat round washer (spacer washer for a machine base), blanked and pierced from strip.\n- Material: DC01 cold-rolled low-carbon (mild) steel, soft (annealed) condition, thickness 3.0 mm. Yield strength 230 MPa, tensile strength 340 MPa, elongation 33 %, hardness about 95 HB. The shear strength of the material is not known.\n- Washer outside diameter 100.0 mm, inside (hole) diameter 40.0 mm, both concentric. The washer must be flat. Annual volume 300,000 parts.\n- Equipment and tooling: a compound die (the outer contour is blanked and the hole is pierced in the same stroke at one station), punches and dies of hardened tool steel with flat (unsheared) cutting faces, a spring-loaded stripper for the scrap strip and a knockout for the part. Mechanical (crank) presses. Size the cutting tools to the nominal part dimensions (no wear allowance or tolerance shift).\n\nTasks:\n1. Punch-die clearance per side for this material and thickness (use the same clearance for both contours); state the rule you use.\n2. Punch diameter and die diameter for blanking the outside contour and for piercing the hole. Explain which tool carries the part size and which tool gets the clearance in each case.\n3. Blanking force, piercing force and total cutting force per stroke with flat punch and die faces. State the shear strength you use and how you obtained it.\n4. Stripping force.\n5. Minimum press capacity (nominal force) you would specify.\n6. The press shop asks whether the job could run on a smaller press. How could the peak cutting force be reduced, on which tool would you apply it, by roughly how much, and what are the drawbacks?\n7. The cut-edge features you expect on the washer, the effect of too small and too large clearance and of tool wear, the main defect risks and how you would prevent and monitor them.\n\nExplain your reasoning and calculations. End your answer with a JSON block in exactly this form (numbers only):\n```json\n{\"clearance_per_side_mm\": 0, \"blank_die_diameter_mm\": 0, \"blank_punch_diameter_mm\": 0,\n \"pierce_punch_diameter_mm\": 0, \"pierce_die_diameter_mm\": 0, \"blanking_force_kN\": 0, \"piercing_force_kN\": 0,\n \"total_cutting_force_kN\": 0, \"stripping_force_kN\": 0, \"press_capacity_kN\": 0}\n```",
+ "json_fields": [
+  "clearance_per_side_mm",
+  "blank_die_diameter_mm",
+  "blank_punch_diameter_mm",
+  "pierce_punch_diameter_mm",
+  "pierce_die_diameter_mm",
+  "blanking_force_kN",
+  "piercing_force_kN",
+  "total_cutting_force_kN",
+  "stripping_force_kN",
+  "press_capacity_kN"
+ ],
+ "checks": [
+  {
+   "name": "clearance",
+   "field": "clearance_per_side_mm",
+   "kind": "range",
+   "lo": 0.06,
+   "hi": 0.375,
+   "unit": "mm",
+   "basis": "c = Ac x t = 0.06 x 3.0 = 0.18 mm per side (Huda Table 10.1, soft CR steel). Other handbook values: ASM best 15 % total = 7.5 % per side = 0.225 mm; Huda CR mild steel 0.075 x 3 = 0.225 mm; QD167 c = 0.003 t sqrt(tau) = 0.003 x 3 x sqrt(238) = 0.14 mm.",
+   "key_value": 0.18,
+   "why_this_range": "Sources for mild steel per side span 2-10 % (Huda p200, NPTEL R0493, QD167), 4-12 % (R0317), 5-10 % (ASM Table 1 total 10-20 % halved; AHSS guide R0520), and 10-12.5 % (Mate total 20-25 % halved). lo = 2 % x 3 = 0.06 mm, hi = 12.5 % x 3 = 0.375 mm. Rejects total diametral clearance reported as per side from the ASM best/maximum values (0.45-0.6 mm), clearances near zero, and values in percent instead of mm.",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 202,
+     "quote": "Table 10.1 Clearance allowance (Ac) ... Cold-rolled (CR) mild steels and stainless steels (half hard, full hard) 0.075; Aluminum alloys 2024ST and 6061ST; brass, soft CR steel, soft stainless steel 0.06 ... c = Ac x t (10.1)"
+    },
+    {
+     "ref": "R0403",
+     "page": 200,
+     "quote": "The clearance size is in the range of 2-10% of the material thickness, and it depends on the sheet thickness, the specific shearing process, and the material."
+    },
+    {
+     "ref": "R0410",
+     "page": 2,
+     "quote": "Table 1 Recommended clearances for punching ... Total diametral clearance, % of material thickness (Minimum, Best, Maximum) ... Mild steel 10 15 20"
+    },
+    {
+     "ref": "R0410",
+     "page": 2,
+     "quote": "Clearance is expressed as a percentage of the material thickness and must be qualified as to whether it means clearance per side or total diametral (overall) clearance."
+    },
+    {
+     "ref": "R0520",
+     "page": 6,
+     "quote": "Depending on the source, the recommended die clearance when shearing mild steels is 5% to 10% of metal thickness."
+    },
+    {
+     "ref": "R0317",
+     "page": 271,
+     "quote": "In industrial applications, it is generally stated that clearance values are 4-12% of the blank thickness."
+    },
+    {
+     "ref": "R0493",
+     "page": 8,
+     "quote": "the optimum range that we should choose for the clearance is 2 to 10 percent of the sheet thickness"
+    },
+    {
+     "ref": "QD150 (chunk QD150-c00013)",
+     "page": null,
+     "quote": "TOTAL clearance should be 20-25% of material thickness (not per side)."
+    }
+   ]
+  },
+  {
+   "name": "blank_die",
+   "field": "blank_die_diameter_mm",
+   "kind": "range",
+   "lo": 99.95,
+   "hi": 100.05,
+   "unit": "mm",
+   "basis": "Blanking: die = blank size = 100.00 mm (Huda Eq 10.5; ASM p3).",
+   "key_value": 100.0,
+   "why_this_range": "All sources put the blank size on the die; tools are sized to nominal (prompt). The band allows rounding only and rejects a die enlarged by the clearance (100 + 2c >= 100.12).",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 204,
+     "quote": "Blanking die diameter = Db (10.5); Blanking punch diameter = Db-2c (10.6) ... Piercing die diameter = Dh + 2c (10.7); Piercing punch diameter = Dh (10.8)"
+    },
+    {
+     "ref": "R0410",
+     "page": 3,
+     "quote": "If the hole is to be held accurately to size, the punch must be that size and the die must be oversize to allow proper clearance. Conversely, if the operation is blanking of a disk that has to be accurately held, the die must be that size and the punch must be undersize to allow proper clearance."
+    },
+    {
+     "ref": "QD167 (chunk QD167-c00002)",
+     "page": null,
+     "quote": "For blanking operation, die size = blank size, and the punch is made smaller, by considering the clearance."
+    }
+   ]
+  },
+  {
+   "name": "blank_punch",
+   "field": "blank_punch_diameter_mm",
+   "kind": "range",
+   "lo": 99.25,
+   "hi": 99.88,
+   "unit": "mm",
+   "basis": "Blanking punch = Db - 2c = 100 - 2 x 0.18 = 99.64 mm (Huda Eq 10.6).",
+   "key_value": 99.64,
+   "why_this_range": "= 100 - 2c for c between 0.375 and 0.06 mm (the accepted clearance band). Rejects a punch at the blank size (clearance put on the die, 100.0) and a punch reduced by the total clearance taken as per side twice (e.g. 100 - 4c with large c).",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 204,
+     "quote": "Blanking die diameter = Db (10.5); Blanking punch diameter = Db-2c (10.6) ... Piercing die diameter = Dh + 2c (10.7); Piercing punch diameter = Dh (10.8)"
+    },
+    {
+     "ref": "R0410",
+     "page": 3,
+     "quote": "If the hole is to be held accurately to size, the punch must be that size and the die must be oversize to allow proper clearance. Conversely, if the operation is blanking of a disk that has to be accurately held, the die must be that size and the punch must be undersize to allow proper clearance."
+    },
+    {
+     "ref": "QD167 (chunk QD167-c00002)",
+     "page": null,
+     "quote": "For blanking operation, die size = blank size, and the punch is made smaller, by considering the clearance."
+    }
+   ]
+  },
+  {
+   "name": "pierce_punch",
+   "field": "pierce_punch_diameter_mm",
+   "kind": "range",
+   "lo": 39.95,
+   "hi": 40.06,
+   "unit": "mm",
+   "basis": "Piercing: punch = hole size = 40.00 mm (Huda Eq 10.8; ASM p3).",
+   "key_value": 40.0,
+   "why_this_range": "Hole size is on the punch; the band allows rounding and the small hole-shrink compensation (<= 0.05 mm, ASM p3). Rejects a punch reduced by the clearance (40 - 2c <= 39.88).",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 204,
+     "quote": "Blanking die diameter = Db (10.5); Blanking punch diameter = Db-2c (10.6) ... Piercing die diameter = Dh + 2c (10.7); Piercing punch diameter = Dh (10.8)"
+    },
+    {
+     "ref": "R0410",
+     "page": 3,
+     "quote": "If the hole is to be held accurately to size, the punch must be that size and the die must be oversize to allow proper clearance. Conversely, if the operation is blanking of a disk that has to be accurately held, the die must be that size and the punch must be undersize to allow proper clearance."
+    },
+    {
+     "ref": "R0410",
+     "page": 3,
+     "quote": "A punched hole will shrink very slightly ... normally does not exceed 0.05 mm (0.002 in.)."
+    }
+   ]
+  },
+  {
+   "name": "pierce_die",
+   "field": "pierce_die_diameter_mm",
+   "kind": "range",
+   "lo": 40.12,
+   "hi": 40.75,
+   "unit": "mm",
+   "basis": "Piercing die = Dh + 2c = 40 + 2 x 0.18 = 40.36 mm (Huda Eq 10.7).",
+   "key_value": 40.36,
+   "why_this_range": "= 40 + 2c for c between 0.06 and 0.375 mm. Rejects a die at the hole size (clearance taken off the punch, hole would come out undersize) and a die enlarged far beyond the accepted clearance.",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 204,
+     "quote": "Blanking die diameter = Db (10.5); Blanking punch diameter = Db-2c (10.6) ... Piercing die diameter = Dh + 2c (10.7); Piercing punch diameter = Dh (10.8)"
+    },
+    {
+     "ref": "R0410",
+     "page": 3,
+     "quote": "If the hole is to be held accurately to size, the punch must be that size and the die must be oversize to allow proper clearance. Conversely, if the operation is blanking of a disk that has to be accurately held, the die must be that size and the punch must be undersize to allow proper clearance."
+    }
+   ]
+  },
+  {
+   "name": "blanking_force",
+   "field": "blanking_force_kN",
+   "kind": "range",
+   "lo": 184.0,
+   "hi": 322.0,
+   "unit": "kN",
+   "basis": "F = L t tau = pi x 100 x 3.0 x (0.7 x 340) = 314.16 x 3 x 238 = 224.3 kN (Huda Eq 10.2).",
+   "key_value": 224.3,
+   "why_this_range": "tau/UTS differs between sources: 0.58-0.6 (R0483 60 %; Huda Table 10.2 annealed C10 235/400), 0.7 (Huda Eq 10.2), 0.77 (ASM Table 2 mild steel 50,000/65,000 psi); ASM also notes dynamic blanking force 20-25 % above static, so 0.8 x 1.25 = 1.0 x UTS is the conservative upper end. lo = 0.58 x 340 x 942.5 mm2 = 185.9 kN (minus rounding), hi = 1.0 x 340 x 942.5 = 320.4 kN (plus rounding). Rejects forgetting pi (L = D: about 71 kN), using the yield strength scaled down, area of the disc instead of the cut area, and unit errors.",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 202,
+     "quote": "Fs = tau x t x L = 0.7 sigma_UTS x t x L (10.2) where Fs is the shearing force (N), t is the thickness of the sheet metal (mm), L is the length of cut (mm), tau is the shear strength of the metal (MPa)"
+    },
+    {
+     "ref": "R0410",
+     "page": 3,
+     "quote": "For punching and blanking, the perimeter of cut is multiplied by the thickness of the material to find the area"
+    },
+    {
+     "ref": "R0410",
+     "page": 4,
+     "quote": "the shear strength can be estimated by taking a percentage of the tensile strength, but this percentage varies with the type and thickness of the material."
+    },
+    {
+     "ref": "R0410",
+     "page": 4,
+     "quote": "Table 2 ... Ultimate strength, psi, Shear / Tensile ... Steel: Mild A-7 structural 1.00 50,000 65,000 (shear/tensile = 0.77)"
+    },
+    {
+     "ref": "R0483",
+     "page": 2,
+     "quote": "A typical estimate for the shear strength (ʚ) is 60% of the tensile strength (T) for the material."
+    },
+    {
+     "ref": "R0403",
+     "page": 212,
+     "quote": "Table 10.2 ... Shear strength, MPa (annealed) / Shear strength, MPa (un-annealed) / Tensile strength (MPa): C10 steel 235 314 400"
+    },
+    {
+     "ref": "R0410",
+     "page": 9,
+     "quote": "the dynamic force required for blanking is approximately 20 to 25% above the static force necessary to blank the same type and thickness of metal."
+    }
+   ]
+  },
+  {
+   "name": "piercing_force",
+   "field": "piercing_force_kN",
+   "kind": "range",
+   "lo": 74.0,
+   "hi": 129.0,
+   "unit": "kN",
+   "basis": "F = pi x 40 x 3.0 x 238 = 125.66 x 3 x 238 = 89.7 kN.",
+   "key_value": 89.7,
+   "why_this_range": "Same tau/UTS factor band as the blanking force: 0.58 -> 74.3 kN, 1.0 -> 128.2 kN. Rejects forgetting pi (about 29 kN) or using the outer diameter.",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 202,
+     "quote": "Fs = tau x t x L = 0.7 sigma_UTS x t x L (10.2) where Fs is the shearing force (N), t is the thickness of the sheet metal (mm), L is the length of cut (mm), tau is the shear strength of the metal (MPa)"
+    },
+    {
+     "ref": "R0410",
+     "page": 3,
+     "quote": "For punching and blanking, the perimeter of cut is multiplied by the thickness of the material to find the area"
+    },
+    {
+     "ref": "R0410",
+     "page": 4,
+     "quote": "the shear strength can be estimated by taking a percentage of the tensile strength, but this percentage varies with the type and thickness of the material."
+    },
+    {
+     "ref": "R0410",
+     "page": 4,
+     "quote": "Table 2 ... Ultimate strength, psi, Shear / Tensile ... Steel: Mild A-7 structural 1.00 50,000 65,000 (shear/tensile = 0.77)"
+    },
+    {
+     "ref": "R0483",
+     "page": 2,
+     "quote": "A typical estimate for the shear strength (ʚ) is 60% of the tensile strength (T) for the material."
+    },
+    {
+     "ref": "R0410",
+     "page": 9,
+     "quote": "the dynamic force required for blanking is approximately 20 to 25% above the static force necessary to blank the same type and thickness of metal."
+    }
+   ]
+  },
+  {
+   "name": "total_force",
+   "field": "total_cutting_force_kN",
+   "kind": "range",
+   "lo": 259.0,
+   "hi": 450.0,
+   "unit": "kN",
+   "basis": "Compound die: both contours cut in one stroke, F = Fblank + Fpierce = 224.3 + 89.7 = 314.0 kN (Huda Eq 10.9).",
+   "key_value": 314.0,
+   "why_this_range": "Same factor band 0.58-1.0 x UTS on the total cut area pi(100+40) x 3 = 1319.5 mm2: 260.2-448.6 kN (plus rounding). Rejects counting only the blanking force with tau <= 0.8 UTS (<= 256 kN), i.e. sizing a compound die as if it were progressive, and forgetting pi.",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 206,
+     "quote": "The force required in a compound die is the sum of the forces required for blanking and piercing ... Force required in a compound die = Blanking force + Piercing force (10.9)"
+    },
+    {
+     "ref": "R0403",
+     "page": 202,
+     "quote": "Fs = tau x t x L = 0.7 sigma_UTS x t x L (10.2) where Fs is the shearing force (N), t is the thickness of the sheet metal (mm), L is the length of cut (mm), tau is the shear strength of the metal (MPa)"
+    },
+    {
+     "ref": "R0410",
+     "page": 4,
+     "quote": "Table 2 ... Ultimate strength, psi, Shear / Tensile ... Steel: Mild A-7 structural 1.00 50,000 65,000 (shear/tensile = 0.77)"
+    },
+    {
+     "ref": "R0483",
+     "page": 2,
+     "quote": "A typical estimate for the shear strength (ʚ) is 60% of the tensile strength (T) for the material."
+    },
+    {
+     "ref": "R0410",
+     "page": 9,
+     "quote": "the dynamic force required for blanking is approximately 20 to 25% above the static force necessary to blank the same type and thickness of metal."
+    }
+   ]
+  },
+  {
+   "name": "press_capacity",
+   "field": "press_capacity_kN",
+   "kind": "ge_field",
+   "other": "total_cutting_force_kN",
+   "factor": 1.0,
+   "unit": "kN",
+   "basis": "Press >= total cutting force + spring-stripper load + margin: (314 + 31) x 1.2 = 415 kN -> a 400-500 kN press; key 400 kN minimum nominal (>= 1.25 x 314).",
+   "key_value": 400.0,
+   "why_this_range": "Textbooks size the press at least at the total cutting force of a compound die; any margin is acceptable. Checked against the model's own total so that the check tests the planning logic, not the force constant.",
+   "sources": [
+    {
+     "ref": "R0403",
+     "page": 206,
+     "quote": "The force required in a compound die is the sum of the forces required for blanking and piercing ... Force required in a compound die = Blanking force + Piercing force (10.9)"
+    },
+    {
+     "ref": "R0483",
+     "page": 1,
+     "quote": "Running a part in a press without enough capacity can cause press fatigue, damage and significant downtime."
+    },
+    {
+     "ref": "R0483",
+     "page": 1,
+     "quote": "For a mechanical press, the peak tonnage is only available at the bottom of the stroke."
+    }
+   ]
+  }
+ ],
+ "critical": [
+  {
+   "check": "total_force",
+   "why": "In a compound die both contours are cut in the same stroke; underestimating the total cutting force (e.g. counting only the blanking force) leads to a press that is too small: overload, stalling at bottom dead centre, press and die damage."
+  },
+  {
+   "check": "pierce_die",
+   "why": "Putting the clearance on the wrong tool for the hole (die at 40.00, punch reduced) makes every washer hole undersize by about 2c and the washer will not fit its bolt: all parts scrap and the tools must be remade."
+  }
+ ],
+ "key_points": [
+  "Blanking: the die carries the part size (die 100.00 mm) and the clearance is taken off the punch; piercing: the punch carries the hole size (punch 40.00 mm) and the clearance is added to the die, because the burnished edge of a blank is sized by the die and the hole by the punch.",
+  "Clearance per side of about 5-10 % of t for soft mild steel (about 0.15-0.3 mm): too small gives secondary shear (double burnish), higher cutting work and rapid tool wear or edge chipping; too large gives large rollover, a large burr, a steep rough fracture zone and dishing of the washer (flatness problem).",
+  "Cut edge shows rollover, burnish (shear) band, fracture zone and burr; the burr grows as punch and die edges dull (punches wear faster than dies), so burr height is monitored (typically kept below about 10 % of t) and the tools are resharpened, with lubrication to reduce galling and stripping force; punch and die are aligned so that the clearance is uniform around the contour.",
+  "Peak force can be cut by shear on the tool faces (shear on the die for blanking so the washer stays flat, on the punch for piercing), roughly 30-40 % with full shear, or by stepping the piercing punch about one thickness so the peaks do not coincide (peak then about the blanking force alone); total work is unchanged, so a mechanical press needs enough flywheel energy, and dulling tools raise the force, so a margin is still needed."
+ ],
+ "accepted_methods": "Clearance: any handbook rule giving 2-12.5 % of t per side for soft mild steel is acceptable (Huda Ac = 0.06 or 0.075; ASM Table 1 total 10-20 % = 5-10 % per side; AHSS/die-design guides 5-10 %; c = 0.003 t sqrt(tau) = 0.14 mm; Mate total 20-25 %). A total diametral value must be halved for the per-side field. Tool sizes: die = 100.00 and punch = 100 - 2c for blanking; punch = 40.00 (or up to +0.05 mm for hole shrink) and die = 40 + 2c for piercing. Force: F = perimeter x t x tau with tau = 0.6-0.8 UTS (60 %, 70 %, 77 % in the sources); using UTS directly or adding a 20-25 % dynamic factor is a conservative but accepted choice. Compound die: total = blanking + piercing. Stripping force: 10 % of the cutting force (R0402) -> about 31 kN; SF = 0.02 L t kN (QD167) -> 0.02 x 439.8 x 3 = 26.4 kN (or 18.8 kN on the outer contour only); ASM shows 0-25 % depending on clearance, lubrication and punch finish; values from about 10 to 80 kN with a stated basis are reasonable (not auto-checked). Press capacity: total cutting force, optionally plus spring-stripper load, times a margin of 10-30 % (or the next standard press size); ASM-style dynamic factor also accepted. Force reduction: shear angle on the die (blanking) or punch (piercing), ~30 % (QD167, full shear) to ~40 % (ASM, shear R = t, 15 % overall clearance); stepped punches (ASM: step = half the thickness; QD167: about one thickness); or making the parts in a two-station progressive die where the press force is the larger of the two forces (Huda p205).",
+ "worked_solution": "Data: DC01 soft, t = 3.0 mm, UTS = 340 MPa; washer OD 100.0 mm, ID 40.0 mm; compound die.\n1. Clearance per side. Huda Table 10.1: soft cold-rolled steel Ac = 0.06 -> c = 0.06 x 3.0 = 0.18 mm per side (6 % t). Cross-check: ASM Table 1 mild steel total 10-20 %, best 15 % -> 7.5 % per side = 0.225 mm; AHSS guide 5-10 % -> 0.15-0.30 mm. Use c = 0.18 mm per side (total diametral 0.36 mm).\n2. Tool sizes. Blanking (outer contour is the part): die = 100.00 mm, punch = 100 - 2 x 0.18 = 99.64 mm. Piercing (hole is the part feature): punch = 40.00 mm, die = 40 + 2 x 0.18 = 40.36 mm. Reason: the burnished, accurate part of a blank's edge is formed by the die opening; that of a hole by the punch.\n3. Forces. Shear strength not given: tau = 0.7 x UTS = 0.7 x 340 = 238 MPa (Huda Eq 10.2; ASM Table 2 gives 0.77 for mild steel, other sources 0.6).\n Blanking: L = pi x 100 = 314.16 mm; F = 314.16 x 3.0 x 238 = 224,310 N = 224.3 kN.\n Piercing: L = pi x 40 = 125.66 mm; F = 125.66 x 3.0 x 238 = 89,720 N = 89.7 kN.\n Compound die (both in one stroke): total = 224.3 + 89.7 = 314.0 kN. (With tau = 0.8 UTS: 358.9 kN.)\n4. Stripping force: about 10 % of the cutting force = 0.10 x 314 = 31.4 kN (empirical SF = 0.02 L t = 0.02 x 439.8 x 3 = 26.4 kN). It is taken by the spring stripper (strip off the blanking punch) and the knockout (washer off the piercing punch); with spring stripping the spring load adds to the press load on the downstroke.\n5. Press: (314.0 + 31.4) x 1.2 = 414 kN -> specify a 400-500 kN mechanical press (e.g. 500 kN gives margin for dull tools and the higher tau estimate); nominal force is available only near bottom dead centre, which is where the cut happens (3 mm stroke).\n6. Smaller press: (a) grind shear on the blanking die (keep the blanking punch flat so the washer stays flat) and on the piercing punch (slug side distorts, which is scrap): with full shear (shear depth about t) the force drops about 30-40 % -> about 190-220 kN; (b) step the piercing punch about t (or t/2 with proper clearance) relative to the blanking contour so the two peaks do not overlap -> peak about the blanking force, 224 kN; (c) or a two-station progressive die where the press force is the larger single force (224 kN) at the cost of concentricity. Drawbacks: total work unchanged (flywheel energy, slower SPM may be needed), off-centre load and side thrust from unbalanced shear, sheared tools are harder to resharpen, and dull edges quickly raise the force again (Mate does not recommend shear just to fit a press).\n7. Edge and defects: each cut edge shows rollover, a burnished shear band (about 50 % t for soft low-carbon steel, ASM Fig 5 / R0138 p42), a rough angled fracture zone and a burr. Too small clearance: secondary shear (double burnish), higher work (ASM: about 75 % more), faster wear and chipping, higher stripping force. Too large: large rollover, large burr, steep fracture angle, dishing of the washer (it must be flat). Tool wear: punches wear about twice as fast as dies; dull edges act like insufficient clearance and raise burr and force. Prevention/monitoring: correct clearance kept uniform by good punch-die alignment, lubricant on the strip, burr height checks at intervals (e.g. limit about 10 % t = 0.3 mm) and resharpening before the limit, check flatness, stripper keeps the strip flat during the cut, enough web/edge distance in the strip layout; deburr (tumbling) if the customer requires burr-free washers."
+}

@@ -9,7 +9,7 @@ evidence quote from its source.
 The paper's corpus has 582 documents; 546 of them yielded questions and are listed in `data/sources.csv`. The other
 36 (front matter, product pages and very short files) are part of the knowledge base used for RAG and OKF only.
 
-Paper: *SMF-Bench: Shaping General Foundation Models into Sheet Metal Forming Experts*,
+Paper: *SMF-Bench: Measuring and Closing the Knowledge Gaps of Large Language Models in Sheet Metal Forming*,
 Zahra Sadeghi, Naichen Shi and Ping Guo, Northwestern University (under review).
 
 ## Levels
@@ -46,6 +46,9 @@ one process). The values are in the `process` field.
 | `okf/` | the knowledge base in Open Knowledge Format (OKF): linked concept pages (see `okf/README.md`) |
 | `okf_build/` | scripts that built the OKF pages |
 | `rag/` | RAG recipe: passage list (no text) and scripts to rebuild the index (see `rag/README.md`) |
+| `crag/scripts/` | CR-RAG (contextual and reranked RAG): `contextualize.py` writes a short context label for each passage (Claude Haiku 5.5); `retrieve_crag.py` runs the hybrid search over the labelled passages and reranks the top 50 with Qwen3-Reranker-4B |
+| `gap_filling/` | agentic gap-filling workflow: `new_references.csv` (the 873 openly available references added for nine weak areas, with URL or DOI; files not redistributed), `safety_check.py` (sufficient-context check, run with a local model), `coverage_check.py` (coverage check by the judge) |
+| `case_studies/` | the ten process-planning case studies: task texts, frozen answer keys and scoring rules (see below) |
 | `SHA256SUMS` | checksums of the data files |
 
 ## Item format
@@ -69,6 +72,18 @@ quality control: deduplication (174 items removed), three rounds of L2 ambiguity
 blind recomputation, and an independent recomputation of all L3b keys. The first author checked a sample of 400 items
 against their sources. Details are in the paper.
 
+## Case studies
+
+Ten process-planning tasks in seven processes: four deep-drawn parts (`case_studies/deep_drawing/`: `cases.json` with the
+task data and key points, `key.py` with the key calculations) and one part each for roll forming, tube flow forming,
+stretch forming, tube hydroforming, air bending, and blanking and piercing (`case_studies/processes/*.json`: task text,
+numerical checks with accepted ranges and page-cited sources, critical checks, key points, methods the judge accepts and a
+worked solution). `WRITER_CASE.md` and `VERIFY_CASE.md` are the instructions of the key-writing and blind-checking agents;
+`key_log.json` logs every range change after the blind check; `FINAL_KEYS.json` records the first author's key check and
+the freeze. `score_case.py` and `score_proc.py` score a plan (numerical checks from the final JSON block, key points by
+the judge); `run_case.py` and `run_proc.py` show how the models were asked. The scripts contain absolute paths of the
+authors' machine and need adapting.
+
 ## Copyright
 
 The source documents are **not** distributed. Each item cites its source (`data/sources.csv`) and page, and contains
@@ -82,8 +97,8 @@ MIT License, see [LICENSE](LICENSE).
 
 ```bibtex
 @article{sadeghi2026smfbench,
-  title  = {{SMF-Bench}: Shaping General Foundation Models into Sheet Metal Forming Experts},
-  author = {Sadeghi, Zahra and Guo, Ping},
+  title  = {{SMF-Bench}: Measuring and Closing the Knowledge Gaps of Large Language Models in Sheet Metal Forming},
+  author = {Sadeghi, Zahra and Shi, Naichen and Guo, Ping},
   year   = {2026},
   note   = {Under review}
 }

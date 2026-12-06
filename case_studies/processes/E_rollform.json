@@ -1,0 +1,267 @@
+{
+ "id": "E_rollform",
+ "process": "roll forming (cold roll forming line)",
+ "title": "Symmetric U-channel 120 x 60 x 2 mm in S420MC, roll formed on a 16-stand mill",
+ "prompt": "You are the process planner for a cold roll forming job. Plan the production of the following part.\n\nPart: symmetric U-channel (two 90-degree bends, both flanges bent up to the same side), roll formed from coil and cut to 6 m lengths after forming.\n- Material: hot-rolled high-strength low-alloy steel S420MC (EN 10149-2), pickled and oiled, thickness 2.0 mm. Yield strength 460 MPa, tensile strength 560 MPa, elongation A80 21 %, Young's modulus 210 GPa. Coil slit to width; no holes or notches.\n- Cross-section (outside dimensions): web 120 mm, each flange 60 mm high, inside bend radius 6 mm at both bends. Bend angles 90 +/- 1 degree; straightness (bow, camber) 1 mm per metre; general structural (medium) tolerances.\n- Equipment: roll forming mill with 16 driven forming stands (top and bottom shafts driven), horizontal centre distance between stands 400 mm, roll space (shaft length between supports) 300 mm, installed shaft diameter 60 mm; continuous strip feed from an uncoiler with entry guide; adjustable straightener after the last stand; flying cut-off (post-cut).\n\nTasks:\n1. Flat strip width (developed width, without edge trim); state where you place the neutral axis (K-factor or bend allowance method).\n2. Number of forming passes on this mill (stands that change the bend angle, including any overbend pass; do not count the entry guide or the straightener). State the rule or method you use.\n3. Flower pattern: the bend angle of the flanges after each pass, and the largest bend-angle increment in any single pass.\n4. Overbend at the last forming pass (degrees beyond 90) to compensate for springback.\n5. Check of forming severity: treating each flange as a 60 mm high leg that rotates about its bend line, the theoretical longitudinal strain at the flange edge (%) if each leg were bent from flat to 90 degrees over a bend-line length of only 1,200 mm (three stand spacings). Compare it with the elastic limit strain of the material and say what it means.\n6. Minimum shaft diameter required for this job by a handbook rule, and whether the installed 60 mm shafts are adequate.\n7. The main defect risks (edge waves, bow, camber, twist, end flare, springback, cracking at the bends) and how you would prevent them, including roll design, mill set-up and lubrication.\n\nExplain your reasoning and calculations. End your answer with a JSON block in exactly this form (numbers only):\n```json\n{\"strip_width_mm\": 0, \"number_of_forming_passes\": 0, \"bend_angles_deg\": [0], \"max_angle_increment_deg\": 0,\n \"overbend_deg\": 0, \"edge_strain_1200mm_pct\": 0, \"min_shaft_diameter_mm\": 0}\n```",
+ "json_fields": [
+  "strip_width_mm",
+  "number_of_forming_passes",
+  "bend_angles_deg",
+  "max_angle_increment_deg",
+  "overbend_deg",
+  "edge_strain_1200mm_pct",
+  "min_shaft_diameter_mm"
+ ],
+ "checks": [
+  {
+   "name": "strip_width",
+   "field": "strip_width_mm",
+   "kind": "range",
+   "lo": 228.5,
+   "hi": 230.5,
+   "unit": "mm",
+   "basis": "Outside radius ro = ri + t = 6 + 2 = 8 mm. Straight web = 120 - 2 x 8 = 104 mm; straight flanges = 60 - 8 = 52 mm each; straights = 104 + 2 x 52 = 208 mm. Neutral radius for ri/t = 3: ASM Eq 3 (ri > 2t) rn = ri + 0.5t = 7.0 mm; Angel BA = (0.01743 R + 0.0078 T) A = (0.10458 + 0.0156) x 90 = 10.816 mm per bend (rn = 6.886 mm); ASM method two p = 0.45 (cap): w = (2 x 0.45 + 6) x 0.01745 x 90 = 10.837 mm (rn = 6.90 mm); one-third rule rn = 6 + 2/3 = 6.667 mm. Two 90-degree arcs = pi x rn = 20.94 to 21.99 mm. W = 208 + 20.94...21.99 = 228.94 to 229.99 mm. Key (rn = 6.9 mm, K about 0.45): 208 + pi x 6.9 = 229.68 mm.",
+   "key_value": 229.7,
+   "why_this_range": "Spans every handbook neutral-axis rule from K = 0.33 (one-third rule, 228.94 mm) to K = 0.5 (ASM Eq 3 for ri > 2t, 229.99 mm), with about 0.5 mm margin (K from about 0.26 to 0.6). Rejects the common wrong methods: sum of inside dimensions 116 + 58 + 58 = 232 mm, sum of mid-thickness dimensions 118 + 59 + 59 = 236 mm, sum of outside dimensions 240 mm, and neutral axis at the inside surface (K = 0: 226.8 mm).",
+   "sources": [
+    {
+     "ref": "R0481",
+     "page": 5,
+     "quote": "for bends having an inside radius of up to about twice the stock thickness in low-carbon steel, the neutral plane or axis is located approximately one-third of the distance from the inside surface to the outside surface at the bend"
+    },
+    {
+     "ref": "R0481",
+     "page": 6,
+     "quote": "If the inside bend radius is greater than 2t, then: r=ri+0:5t (Eq 3)"
+    },
+    {
+     "ref": "R0481",
+     "page": 6,
+     "quote": "If p is calculated to be greater than 45%, the value is 0.45."
+    },
+    {
+     "ref": "RF006",
+     "page": "chunk RF006-c00011",
+     "quote": "BA = (0.01743R + O.0078T)A (3.2) where BA = the bend allowance, R = the inside radius of the bend, > il the angle of bend in degrees, T = the material thickness"
+    },
+    {
+     "ref": "RF010",
+     "page": "chunk RF010-c00019",
+     "quote": "In calculating strip width, the section drawing is divided into elements. The length of each element is determined individually and the total length will be equal to the strip width."
+    }
+   ]
+  },
+  {
+   "name": "forming_passes",
+   "field": "number_of_forming_passes",
+   "kind": "int_in",
+   "values": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "unit": "passes",
+   "basis": "Leg height h = 60 mm, horizontal distance d = 400 mm. (a) Forming-angle method (ASM): forming length = h cot(alpha), alpha 1-2 deg: 3437 / 2291 / 1718 mm -> 8.6 / 5.7 / 4.3 spacings (5.3-9.6 stands if +1). (b) Beecher rule n = 40.5 h/d + 1 = 40.5 x 60/400 + 1 = 7.1. (c) Angel alpha = 1 deg 25 min: 60 x 40.44 = 2426 mm / 400 = 6.1. (d) Halmos straight-line method: p = 1.414 h = 84.85 mm, c = p/tan(alpha) = 3240 mm (1.5 deg) or 4861 mm (1 deg); n = c/HD + 1 = 9.1 or 13.2. (e) Halmos empirical Eq 5.19 (imperial: h = 2.362 in, t = 0.0787 in, total angle 180 deg, Y = 66.7 ksi, U = 81.2 ksi): [3.16 x 2.362^0.8 + 0.05/0.0787^0.87 + 180/90] x [66.7^2.1/(40 x 81.2)]^0.15 = 8.742 x 1.1165 = 9.76; x s (1.0-1.05) + f (0-1.0, medium tolerance), z = 0, e = 0 -> 9.8 to 11.3. (f) Elastic edge-strain limit (Halmos Fig 5.110): (h/l)^2 (1 - cos d_theta) <= Y/E = 0.00219 with l = 400 -> d_theta <= 25.5 deg -> at least 90/25.5 = 3.5, i.e. 4 passes. Key: 10 passes (Eq 5.19 and the 1.5-deg straight-line method), e.g. 6-15-25-35-45-55-65-75-85-93 deg.",
+   "key_value": 10,
+   "why_this_range": "Accepts every textbook method, from the most aggressive forming-angle choice (alpha = 2 deg, 4.3 -> 4 passes) and the elastic edge-strain minimum (4 passes) up to the most conservative straight-line method with alpha = 1 deg (13.2 -> 14 passes) plus an overbend/duplicate last pass, capped at the 16 stands of the given mill. Rejects 3 or fewer passes (30 deg or more per pass: theoretical edge strain (60/400)^2 (1 - cos 30) = 0.30 % > Y/E = 0.22 %, plastic edge strain -> edge waves, bow, flare; every forming-angle rule needs a forming length of at least 1718 mm, i.e. more than 4 spacings) and more than 16 passes (does not fit the mill).",
+   "sources": [
+    {
+     "ref": "R0481",
+     "page": 5,
+     "quote": "On simple shapes, a forming angle of 1 to 2 is recommended."
+    },
+    {
+     "ref": "R0481",
+     "page": 5,
+     "quote": "The minimum forming length for a single bend is determined by multiplying the height of the desired section by the cotangent of the forming angle. This length is then divided by the distance between station centers on a given machine to determine the approximate number of passes."
+    },
+    {
+     "ref": "RF010",
+     "page": "chunk RF010-c00014",
+     "quote": "An estimate of number of stands: n = 40.5h/d + 1 Forming angle should never exceed 2° and more generally 1° for good results"
+    },
+    {
+     "ref": "RF006",
+     "page": "chunk RF006-c00012",
+     "quote": "The number of stations needed is F, the forming length, divided by the horizontal centre distance of the roll forming machine, rounding up if necessary."
+    },
+    {
+     "ref": "R0490",
+     "page": "117 (book p. 5-67)",
+     "quote": "Dividing this distance with tangent 1 − tangent 1.5 in. (0.0175 − 0.0262) gives a guideline for the total mill length required for forming."
+    },
+    {
+     "ref": "R0490",
+     "page": "119 (book p. 5-69)",
+     "quote": "(80 ÷ 10) + 1 = 11 passes will be required to form the 1.5-in. deep “U” channel."
+    },
+    {
+     "ref": "R0490",
+     "page": "119 (book p. 5-69)",
+     "quote": "An empirical equation prepared by the author, which provides guideline for the number of passes, is incorporated in the Roll Former’s Guide® software."
+    },
+    {
+     "ref": "R0490",
+     "page": "119 (book p. 5-69)",
+     "quote": "FIGURE 5.110 Calculating the number of passes from limiting edge stress."
+    }
+   ]
+  },
+  {
+   "name": "max_increment",
+   "field": "max_angle_increment_deg",
+   "kind": "range",
+   "lo": 5.0,
+   "hi": 32.0,
+   "unit": "deg",
+   "basis": "Key flower 6-15-25-35-45-55-65-75-85-93 deg (10 passes): largest increment 10 deg. Upper limits from sourced methods for h = 60 mm and stand spacing 400 mm: elastic edge stress (Halmos Fig 5.110, sigma = e^2 E (1 - cos a)/l^2 <= Y): 1 - cos a <= (460/210000) x (400/60)^2 = 0.0974 -> a <= 25.5 deg; Bhattacharyya deformation length L = sqrt(8 a^3 theta/(3t)) <= 400 mm -> theta <= 400^2 x 3 x 2/(8 x 60^3) = 0.556 rad = 31.8 deg. Practice: 10-15 deg per station typical (RF116); Halmos examples 22.5 deg per pass (4 equal passes) and up to 30 deg for short legs.",
+   "key_value": 10,
+   "why_this_range": "Lower bound 5 deg: 90 deg plus overbend spread over the 16 available stands gives at least 5.6 deg as the largest step. Upper bound 32 deg accepts the elastic edge-stress limit (25.5 deg), Halmos' 22.5-30 deg examples and the Bhattacharyya deformation-length limit (31.8 deg), and rejects plans with a 35-45 deg (or larger) single step, which exceed every criterion.",
+   "sources": [
+    {
+     "ref": "RF116",
+     "page": "chunk RF116-c00009",
+     "quote": "each station typically bending the sheet by 10° to 15° max"
+    },
+    {
+     "ref": "R0490",
+     "page": "150 (book p. 5-100)",
+     "quote": "have 4 equal increase in angles (22.5° per pass; see Figure 5.171c1)"
+    },
+    {
+     "ref": "R0490",
+     "page": "119 (book p. 5-69)",
+     "quote": "σ = e² × E × (1-cos (α)) / l²  σ = stress e = leg height E = modules of Elasticity l = bending length α = bending angle"
+    },
+    {
+     "ref": "RF015",
+     "page": "chunk RF015-c00001",
+     "quote": "Bhattacharyya et al. [2] created a model of the deformation length by minimising the total plastic work for a U-channel."
+    },
+    {
+     "ref": "R0408",
+     "page": 10,
+     "quote": "predicts the length of the deformed part of a specimen extending on the entry side of a forming-roll station in cold roll-forming"
+    }
+   ]
+  },
+  {
+   "name": "overbend",
+   "field": "overbend_deg",
+   "kind": "range",
+   "lo": 1.0,
+   "hi": 15.0,
+   "unit": "deg",
+   "basis": "ASM: high-yield steel overformed approximately 2 deg and brought back on the final pass. Roll-Kraft: 2-3 deg for 35 ksi CRS, 5-15 deg for high-strength/high-yield materials. Elastic springback estimate: RY/(Et) = 6 x 460/(210000 x 2) = 0.00657, Ri/Rf = 4x^3 - 3x + 1 = 0.9803, Rf = 6.12 mm, K = (6 + 1)/(6.12 + 1) = 0.983 -> bend to 91.55 deg, overbend about 1.5 deg; Benson air-bend rule S = k R/(2.1 t) = 1.43 deg for k = 1 (mild steel), more for 460 MPa. Key: 3 deg (S420MC is about twice the yield of the 35 ksi CRS example).",
+   "key_value": 3,
+   "why_this_range": "Accepts the elastic springback estimate (1.5 deg), the ASM rule (about 2 deg), the Roll-Kraft 2-3 deg and the high-strength 5-15 deg band. Rejects no overbend (0 deg: the flanges spring open beyond the 90 +/- 1 deg tolerance) and overbends above 15 deg (the 25 deg Halmos example is for UHSS, not a 460 MPa HSLA steel).",
+   "sources": [
+    {
+     "ref": "R0481",
+     "page": 5,
+     "quote": "Steel that has a high yield strength should be overformed approximately 2 and then brought back to finish size on the final pass."
+    },
+    {
+     "ref": "RF002",
+     "page": "chunk RF002-c00003",
+     "quote": "a 2 or 3 degree over-form is required to overcome the spring-back effect. Materials that have high elonga rates (Aluminum for example) may only need or 1 degree while high strength and high yield materials may require 5 to 15 degrees of over-form"
+    },
+    {
+     "ref": "R0403",
+     "page": 234,
+     "quote": "S = k R 2:1t ð11:8Þ where S is the springback (deg), R is the bend radius (mm), t is the sheet thickness (mm), and k is the material factor."
+    },
+    {
+     "ref": "R0490",
+     "page": "109 (book p. 5-59)",
+     "quote": "FIGURE 5.96 Overbending UHSS “U” channel at each pass using constant radius method."
+    }
+   ]
+  },
+  {
+   "name": "edge_strain",
+   "field": "edge_strain_1200mm_pct",
+   "kind": "range",
+   "lo": 0.23,
+   "hi": 0.33,
+   "unit": "%",
+   "basis": "Halmos helix model: s = sqrt(l^2 + 2.4674 h^2) = sqrt(1200^2 + 2.4674 x 60^2) = 1203.695 mm; e = (s - l)/l = 0.308 %. Chiang/straight-line model: e = sqrt(1 + 2 (a/L)^2 (1 - cos 90)) - 1 = sqrt(1 + 2 x 0.05^2) - 1 = 0.250 %. Elastic limit Y/E = 460/210000 = 0.219 %: both exceed it, so forming in 3 spacings strains the edges plastically (waviness, bow, camber, twist).",
+   "key_value": 0.308,
+   "why_this_range": "Accepts the Halmos helix formula (0.308 %) and the Chiang/straight-diagonal formula (0.250 %) with margin. Rejects using (n - 1) spacings or other lengths (800 mm gives 0.69 %), answers in strain instead of percent (0.003), and errors in the h^2 term (e.g. without squaring).",
+   "sources": [
+    {
+     "ref": "R0490",
+     "page": "55 (book p. 5-5)",
+     "quote": "s = √(ℓ² + (h²/4)π²) = √(ℓ² + 2.4674h²)"
+    },
+    {
+     "ref": "R0490",
+     "page": "56 (book p. 5-6)",
+     "quote": "If the strain (elongation) exceeds the elastic limit, then the permanently strained edges of the finished product will be wavy or the product will have a bow, camber or twist."
+    },
+    {
+     "ref": "RF015",
+     "page": "chunk RF015-c00002",
+     "quote": "Therefore Chiang derived an improved expression by a geometrical consideration for the peak strain",
+     "note": "Eq (3) as printed: e = sqrt(1 + 2 (a/L)^2 (1 - cos theta)) - 1 (square root and brackets lost in the text extraction)"
+    },
+    {
+     "ref": "RF010",
+     "page": "chunk RF010-c00018",
+     "quote": "Metal movement will be equal to sqrt((1+ε)² − 1²) = sqrt(2ε+ε²) ≈ sqrt(2ε)"
+    }
+   ]
+  },
+  {
+   "name": "shaft_diameter",
+   "field": "min_shaft_diameter_mm",
+   "kind": "range",
+   "lo": 44.0,
+   "hi": 56.0,
+   "unit": "mm",
+   "basis": "Halmos Eq 2.1 (imperial): DIA = 1.46 [0.173 L^(1/3) + 0.47 + 0.7 sqrt(t) (Y/50)^(1/6)]^4 with L = 300 mm = 11.81 in, t = 0.0787 in, Y = 66.7 ksi: 0.173 x 2.277 = 0.394; 0.7 x 0.2806 x 1.049 = 0.206; [0.394 + 0.47 + 0.206]^4 = 1.070^4 = 1.311; DIA = 1.914 in = 48.6 mm. ASM: 50 mm spindles for material up to 2 mm. The installed 60 mm shafts are adequate.",
+   "key_value": 48.6,
+   "why_this_range": "Accepts Halmos Eq 2.1 with the actual yield (48.6 mm) or with the mild-steel base value Y = 40 ksi (45.6 mm), and the ASM spindle rule (50 mm). Rejects the 38 mm spindle size that ASM gives only for material up to 1.5 mm, and answers that simply state the installed 60 mm or larger as the minimum.",
+   "sources": [
+    {
+     "ref": "R0481",
+     "page": 4,
+     "quote": "A machine with 50 mm (2 in.) diameter spindles can be used for forming material thicknesses up to 2 mm (0.080 in.)."
+    },
+    {
+     "ref": "R0489",
+     "page": "49 (book p. 2-24)",
+     "quote": "DIA = 1.46[0.173∛L + 0.47 + 0.7√t × ⁶√(Y/50)]⁴ (2.1) where DIA is shaft diameter; L, length of the shaft (roll space); t, material (metal) thickness; Y, yield strength on the material (DIA, L, t, Y are in imperial units)."
+    }
+   ]
+  }
+ ],
+ "critical": [
+  {
+   "check": "forming_passes",
+   "why": "Three or fewer passes on this mill means 30 deg or more per pass on a 60 mm leg of HSLA steel: the flange edges are strained plastically between stands, giving edge waves, bow, camber, twist and end flare that the straightener cannot remove; the rolls must be redesigned and the tooling scrapped."
+  },
+  {
+   "check": "strip_width",
+   "why": "A wrong strip width (e.g. the 232 mm sum of inside dimensions or the 240 mm sum of outside dimensions) gives flanges 1-5 mm too high or too low on every metre of product: the whole coil is scrap and the slit coils must be reordered."
+  }
+ ],
+ "key_points": [
+  "Number of passes from a sourced rule (forming-angle method about 1-1.5 deg with the 400 mm stand spacing, or Halmos' empirical equation, about 8-11 passes), with a gentle first pass and small last passes (slow start, slow finish); the longitudinal edge strain must stay below the elastic limit (Y/E = 0.22 %), otherwise edge waves, bow, camber and twist result.",
+  "Springback of the 460 MPa steel is compensated by overbending a few degrees (about 2-5 deg) in the last forming pass or distributed over the last passes; the symmetric section is formed equally on both sides about a fixed vertical centre line so that the forces are balanced.",
+  "End flare, bow, camber and twist are controlled by enough passes and long stand spacing, correct (not too tight) roll gaps set to the actual thickness, overbending before the last pass, an adjustable straightener (e.g. Turk's head) after the last stand and good, centred strip entry; coil camber is removed by the entry guide/levelling.",
+  "Cracking risk: in roll forming the bends always run parallel to the rolling direction, so the 3t inside radius (conventional for 450 MPa steel) must not be reduced; pickled strip, hard wear-resistant tool-steel rolls (e.g. D2, 58-63 HRC) and a forming lubricant/coolant prevent galling, scale pick-up and surface damage."
+ ],
+ "accepted_methods": "Strip width: any neutral-axis rule with K between about 0.3 and 0.5 (one-third rule, ASM Eq 2/3, ASM method two with the 0.45 cap, Angel's bend allowance formula, DIN 6935 k-factor), applied to two 90-degree arcs at ri = 6 mm plus straights 104 + 2 x 52 mm. Passes: forming-angle method (alpha 1-2 deg; forming length h cot alpha divided by 400 mm, with or without +1), Beecher n = 40.5h/d + 1, Angel alpha = 1 deg 25 min, Halmos straight-line method p = 1.414h, c = p/tan(alpha), n = c/HD + 1, Halmos empirical Eq 5.19 (note: the printed metric version of Eq 5.19 has a misprinted yield term, 0.003U in the denominator; used literally it gives about 58 passes and is wrong; the imperial version gives about 10), edge-strain/edge-stress limits (Halmos Fig 5.110, Chiang, Bhattacharyya deformation length vs stand spacing), with extra passes for overbend or a duplicate last pass. Any count from 4 to 16 is accepted. Flower: equal increments, slow-start/slow-finish, constant-arc or constant-radius forming are all acceptable; the largest step should be well below about 25-30 deg. Overbend: elastic springback formulas, the ASM about-2-deg rule, Roll-Kraft 2-3 deg (mild) to 5-15 deg (high strength) or experience values of a few degrees, given either in the last pass or distributed. Edge strain: Halmos helix s = sqrt(l^2 + 2.4674h^2) or Chiang e = sqrt(1 + 2(a/L)^2(1 - cos theta)) - 1 or a straight-diagonal estimate; all give 0.25-0.31 % > Y/E = 0.22 %. Shaft: Halmos Eq 2.1/2.2 or the ASM spindle-size rule (50 mm up to 2 mm thickness); the conclusion that the installed 60 mm shafts are adequate is expected.",
+ "worked_solution": "1. Strip width. ro = ri + t = 8 mm. Straight web 120 - 2 x 8 = 104 mm; straight flanges 60 - 8 = 52 mm each; straights = 208 mm. ri/t = 3 (> 2t), so the neutral axis lies close to mid-thickness: ASM Eq 3 rn = 6 + 0.5 x 2 = 7.0 mm; Angel's bend allowance BA = (0.01743 x 6 + 0.0078 x 2) x 90 = 10.82 mm per bend; ASM method two (p capped at 0.45) 10.84 mm; I use rn = 6.9 mm (K = 0.45): arc = (pi/2) x 6.9 = 10.84 mm per bend. Strip width = 208 + 2 x 10.84 = 229.7 mm (range of handbook rules 228.9-230.0 mm). No edge trim (slit coil).\n\n2. Number of passes. Leg height h = 60 mm, stand spacing d = 400 mm, total bend 2 x 90 deg, Y = 460 MPa, U = 560 MPa, continuous strip, no holes, medium tolerance.\n - Forming-angle method (ASM, alpha = 1-2 deg): forming length h cot(alpha) = 1718 mm (2 deg) to 3437 mm (1 deg) -> 4.3 to 8.6 spacings.\n - Beecher/Senanayake rule: n = 40.5h/d + 1 = 7.1; Angel (alpha = 1 deg 25 min): 2426 mm / 400 = 6.1.\n - Halmos straight-line method: p = 1.414 x 60 = 84.9 mm; with alpha = 1.5 deg, c = 84.9/0.0262 = 3240 mm -> n = 3240/400 + 1 = 9.1.\n - Halmos empirical Eq 5.19 (imperial, h = 2.362 in, t = 0.0787 in, alpha = 180, Y = 66.7 ksi, U = 81.2 ksi): [3.16 x 2.362^0.8 + 0.05/0.0787^0.87 + 2] = 6.285 + 0.457 + 2 = 8.742; [66.7^2.1/(40 x 81.2)]^0.15 = 1.117; 8.742 x 1.117 = 9.76; x s = 1.05 and + f = 0.5 (medium tolerance), z = e = 0 -> 10.75.\n - Edge-stress check (Halmos Fig 5.110): increments must satisfy (60/400)^2 (1 - cos da) <= 460/210000 -> da <= 25.5 deg, i.e. at least 4 passes.\n Because the steel is high-strength (Halmos Table 5.5: high yield strength increases the passes) and the section is fairly deep (60 mm), I choose 10 forming passes (stands 1-10), including the overbend pass; stands 11-16 stay free (one can be used as a duplicate sizing pass if flare is seen), followed by the straightener. Forming length 9 x 400 = 3600 mm, equivalent forming angle atan(84.9/3600) = 1.35 deg.\n\n3. Flower (flange angle after each pass): 6, 15, 25, 35, 45, 55, 65, 75, 85, 93 deg. Slow start (6 deg for smooth entry of the hot-rolled strip), 10 deg steps in the middle, small final step. Largest increment 10 deg (edge strain per pass (60/400)^2 (1 - cos 10) = 0.034 %, far below 0.219 %). Constant radius ri = 6 mm in all passes so the bend line does not move.\n\n4. Overbend. Elastic springback estimate: RY/(Et) = 6 x 460/(210000 x 2) = 0.00657; Ri/Rf = 4x^3 - 3x + 1 = 0.980; Rf = 6.12 mm; K = (6 + 1)/(6.12 + 1) = 0.983 -> about 1.5 deg. The ASM rule gives about 2 deg for high-yield steel and Roll-Kraft 2-3 deg for mild steel and more for higher-strength steel. I plan 3 deg overbend in pass 10 (93 deg), with the side gap of the last pass/straightener adjustable to trim the final angle to 90 +/- 1 deg on the first coil.\n\n5. Forming-severity check. Helix model (Halmos Eq 5.1): s = sqrt(1200^2 + 2.4674 x 60^2) = 1203.70 mm; e = 3.70/1200 = 0.308 % (Chiang's formula gives 0.25 %). Elastic limit Y/E = 460/210000 = 0.219 %. Bending the legs to 90 deg in only three spacings (about 30 deg per pass) would therefore strain the flange edges plastically: the edges come out longer than the web, giving edge waves, bow, camber, twist and flare. With the 10-pass flower the forming length is 3600 mm, e = 0.034 % (helix) - fully elastic. (The real strain is higher than this smooth-helix value, which is a further reason for margin.)\n\n6. Shafts. Halmos Eq 2.1: DIA = 1.46 [0.173 x 11.81^(1/3) + 0.47 + 0.7 x sqrt(0.0787) x (66.7/50)^(1/6)]^4 = 1.46 x 1.070^4 = 1.91 in = 48.6 mm; ASM: 50 mm spindles for up to 2 mm material. Minimum 48.6 mm (about 50 mm); the installed 60 mm shafts are adequate.\n\n7. Defects and prevention.\n - Edge waves / longitudinal edge strain: enough passes and the full 400 mm spacing, gentle first and last passes, no pass with a large increment; keep the edge strain elastic.\n - Springback: overbend about 3 deg in the last pass (or distribute 0.5-1 deg per pass in the later passes), adjustable final pass/straightener.\n - End flare: more passes for the legs, overbend slightly then bring back, gentle last passes, possibly a duplicate last pass; post-cut flying shear with properly supported section.\n - Bow and camber: symmetric section formed equally about a fixed vertical centre line; balanced roll gaps set to the measured strip thickness (too tight a gap causes twist and distortion); correct pass-line height; good entry guide; coil camber removed before entry; adjustable straightener after the last stand.\n - Twist: symmetric section has little twist if rolls are aligned and gaps equal on both sides; straightener corrects residual twist.\n - Cracking at the bends: the bends run parallel to the rolling direction (cannot be avoided in roll forming), so keep the 3t radius (conventional radius for 450 MPa steel up to 4.75 mm thickness) and do not sharpen it; check edge quality of the slit strip.\n - Surface and rolls: pickled and oiled strip, hardened tool-steel rolls (D2 at 60-63 HRC for the abrasive hot-rolled material), forming coolant/lubricant to avoid galling and scale pick-up; diameter step-up of the rolls (about 0.8 mm per pass) keeps the strip in slight tension between stands."
+}

@@ -1,0 +1,105 @@
+{
+ "A_steel": {
+  "material": "DC04 cold-rolled low-carbon steel sheet",
+  "t": 1.0,
+  "Di": 60,
+  "h": 110,
+  "ys": 180,
+  "uts": 320,
+  "props": "n = 0.22, average r-value = 1.6, planar anisotropy Δr = 0.4",
+  "ldr": 1.9,
+  "rd_t": [
+   4,
+   10
+  ],
+  "rp_t": [
+   4,
+   8
+  ],
+  "key_points": [
+   "Notes that t/D0 is about 0.6 % (below about 1 %), so the flange is prone to wrinkling and an adequate, controlled blank holder force/pressure is needed.",
+   "Notes that the total draw ratio (about 2.9) is far above the limiting draw ratio (about 1.9-2.0 for steel), so a single draw would tear the cup at the punch corner/wall-bottom region, which is why several draws are used.",
+   "Notes earing caused by planar anisotropy (Δr = 0.4) and the need for a trim allowance / trimming after drawing.",
+   "Notes work hardening over the successive draws and the possible need for intermediate (recrystallisation) annealing between draws, and the need for lubrication."
+  ],
+  "bhf_mpa": [
+   2.0,
+   3.0
+  ]
+ },
+ "B_aluminium": {
+  "material": "AA5182-O aluminium alloy sheet",
+  "t": 1.2,
+  "Di": 80,
+  "h": 60,
+  "ys": 130,
+  "uts": 275,
+  "props": "n = 0.30, average r-value = 0.7, planar anisotropy Δr = -0.3",
+  "ldr": 1.8,
+  "rd_t": [
+   5,
+   10
+  ],
+  "rp_t": [
+   8,
+   10
+  ],
+  "key_points": [
+   "Notes that aluminium alloys have a lower limiting draw ratio (about 1.8) than steel, so the total draw ratio of about 2.0 needs two draws; otherwise the cup tears at the punch corner.",
+   "Notes that t/D0 is about 0.75 % (below about 1 %), so flange wrinkling is a risk and an adequate blank holder force/pressure is needed.",
+   "Notes earing from planar anisotropy (Δr = -0.3) and the need for a trim allowance / trimming.",
+   "Notes that aluminium is prone to galling/adhesion on the tools, so good lubrication and generous die/punch radii (larger than for steel) are needed."
+  ],
+  "bhf_mpa": [
+   1.0,
+   2.5
+  ]
+ },
+ "C_stainless": {
+  "material": "AISI 304 austenitic stainless steel sheet (annealed)",
+  "t": 0.8,
+  "Di": 50,
+  "h": 22,
+  "ys": 290,
+  "uts": 620,
+  "props": "n = 0.45, average r-value = 1.0, planar anisotropy Δr = 0.2",
+  "ldr": 2.0,
+  "rd_t": [
+   5,
+   10
+  ],
+  "rp_t": [
+   4,
+   10
+  ],
+  "key_points": [
+   "Concludes that the draw ratio (about 1.67) is below the limiting draw ratio (about 2.0 for stainless steel), so the cup can be made in a single draw.",
+   "Notes the high strength and strong work hardening of 304 (high n), giving high drawing force and press load, and high tool wear/galling risk needing a good (extreme-pressure) lubricant or coated tools.",
+   "Notes that t/D0 is about 0.96 % (close to/below 1 %), so wrinkling of the flange must be controlled with an adequate blank holder force.",
+   "Notes the risk of strain-induced martensite and delayed (season) cracking of drawn 304 cups, and that annealing/stress relief or process control may be needed."
+  ],
+  "bhf_mpa": [
+   3.0,
+   5.0
+  ]
+ },
+ "D_can": {
+  "type": "can",
+  "material": "AA3104-H19 aluminium can-body sheet",
+  "t": 0.27,
+  "tw": 0.1,
+  "Do": 66.0,
+  "H": 122.0,
+  "ys": 270,
+  "uts": 295,
+  "props": "earing about 2-3 % in a cupping test",
+  "ldr": 1.8,
+  "max_iron": 0.3,
+  "key_points": [
+   "Determines the blank size from constant VOLUME (base at sheet thickness plus the thinned wall), not from constant surface area, because the wall is ironed to about a third of the sheet thickness.",
+   "Notes that the total draw ratio (about 1.9) exceeds the limiting draw ratio of aluminium (about 1.8), so the can is made by a cupping draw followed by a redraw to the body diameter, with ironing done after the diameter is reached.",
+   "Notes that the wall reduction (0.27 to 0.10 mm, about 63 %) is too large for one ironing die, so several ironing dies (about three) are used in tandem, spaced so the wall leaves one die before entering the next; ironing needs good lubrication/cooling and works best with a punch slightly rougher than the die (higher punch friction).",
+   "Notes earing of the hard-temper sheet (anisotropy) and that the ironed body grows in height and must be trimmed to the final height (trim allowance)."
+  ]
+ }
+}

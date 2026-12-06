@@ -1,0 +1,243 @@
+{
+ "id": "G_stretch",
+ "process": "stretch forming (transverse stretch-draw forming over a form block)",
+ "title": "2024-T3 Alclad fuselage skin panel, single curvature R 1,880 mm",
+ "prompt": "You are the process planner for a stretch-forming job. Plan the production of the following part.\n\nPart: aircraft fuselage skin panel with single (cylindrical) curvature, to be stretch formed over a form block (transverse stretch-draw forming).\n- Material: clad aluminium alloy sheet 2024-T3 (Alclad), thickness 1.6 mm. Yield strength 345 MPa, tensile strength 483 MPa, total elongation 18 %, Young's modulus 73 GPa, Poisson's ratio 0.33. Flow curve (true stress, true strain): sigma = K * epsilon^n with K = 780 MPa and n = 0.17.\n- Finished panel: radius of the inner (form-block side) surface 1,880 mm; developed arc length 1,600 mm in the circumferential direction, which is the stretch direction; 3,000 mm long (straight) along the fuselage axis.\n- Blank: the sheet is gripped over its full 3,000 mm length along both edges that are parallel to the fuselage axis; you choose the blank length in the stretch direction.\n- Equipment: hydraulic transverse stretch press with two opposed sheet jaws (3,200 mm long, segmented, can be curved), each pulled by its own tension cylinders; the form block sits on a die table that rises into the tensioned sheet. Form block made of epoxy/zinc alloy. Forming at room temperature in the as-delivered T3 temper; lot size 40 panels.\n\nTasks:\n1. Strain at the outer fibre (%) produced by bending the sheet to the part radius alone, and whether bending alone can give a permanent set.\n2. Total stretch (elongation, %) you would apply to the sheet between the jaws, and the number of separate forming operations (stretch-forming set-ups separated by heat treatment or re-gripping) the part needs.\n3. Stretch force (tension in the sheet) needed to form the part; state your method.\n4. Minimum tension capacity required for each jaw.\n5. Springback: estimate the springback after release, and give the radius of the form block (inner, form-block side) you would use.\n6. Blank length in the stretch direction, including the allowance for gripping and trimming.\n7. The main defect risks and how you would prevent them, including surface protection.\n\nExplain your reasoning and calculations. End your answer with a JSON block in exactly this form (numbers only):\n```json\n{\"bending_strain_pct\": 0, \"stretch_pct\": 0, \"number_of_operations\": 0, \"stretch_force_kN\": 0,\n \"jaw_capacity_kN\": 0, \"form_block_radius_mm\": 0}\n```",
+ "json_fields": [
+  "bending_strain_pct",
+  "stretch_pct",
+  "number_of_operations",
+  "stretch_force_kN",
+  "jaw_capacity_kN",
+  "form_block_radius_mm"
+ ],
+ "checks": [
+  {
+   "name": "bending_strain",
+   "field": "bending_strain_pct",
+   "kind": "range",
+   "lo": 0.04,
+   "hi": 0.045,
+   "unit": "%",
+   "basis": "Outer-fibre bending strain eps_b = y/rho0 at y = t/2 (Marciniak Eq 6.3/6.4 as used in ch. 10): eps_b = t/(2R) = 1.6/(2 x 1880) = 0.000426 = 0.0426 %. With the mid-surface radius (1880.8 mm): 0.8/1880.8 = 0.0425 %. Compare yield strain YS/E = 345/73000 = 0.47 % (plane strain S/E' = 398.4/81921 = 0.49 %): bending alone is ~1/11 of the yield strain, so it is fully elastic and gives no permanent set (limiting elastic radius E t/(2 YS) = 73000 x 1.6/690 = 169 mm, plane strain E't/(2S) = 165 mm, far below 1,880 mm).",
+   "key_value": 0.0426,
+   "why_this_range": "t/(2R), t/(2R+t), mid-surface or log-strain forms all give 0.0425-0.0426 %. The range rejects answers that report the strain as a fraction in a % field (0.0004), a factor-10/100 slip (0.43 % or 4.3 %), or use t/R (0.085 %).",
+   "sources": [
+    {
+     "ref": "R0557",
+     "page": 1,
+     "quote": "If the desired curvature of a sheet is less than the limiting elastic curvature, the sheet cannot be formed to shape simply by bending over a die block or former."
+    },
+    {
+     "ref": "R0557",
+     "page": 2,
+     "quote": "As the tension is zero, the strain at some distance y from the mid-surface, from Equations 6.3 and 6.4, is"
+    },
+    {
+     "ref": "R0557",
+     "page": 1,
+     "quote": "In gently curved parts such as aircraft skin panels, the sheet is gripped on either side and pulled; it is then wrapped under tension over a former."
+    }
+   ]
+  },
+  {
+   "name": "stretch_amount",
+   "field": "stretch_pct",
+   "kind": "range",
+   "lo": 1.0,
+   "hi": 6.0,
+   "unit": "%",
+   "basis": "ASM: stretch just beyond yield, generally 2 to 4 % total elongation; key value 3 % (middle of the ASM range). Bending adds only 0.04 % (check bending_strain), so the stretch must supply the plastic strain through the whole thickness.",
+   "key_value": 3.0,
+   "why_this_range": "Lower bound 1 %: Convair's practice requires at least 1 % elongation everywhere to prevent springback (SF039), and the total must clearly exceed the yield strain of ~0.47-0.67 % (0.2 % offset included); Marciniak recommends 'a few per cent'. Upper bound 6 %: ASM says 2-4 % is sufficient and overstretching aluminium is 'a common mistake' that causes stretcher strains; Convair programmed 5 % for doubly curved dome gores, so up to ~6 % is still defensible for a single-curvature panel. Below 1 % the panel is not set (springback, poor contour, sensitive to lot-to-lot yield scatter); above 6 % the stretch wastes ductility of the T3 temper (uniform elongation ~11 % by the 60 %-of-total rule) and roughens the clad surface.",
+   "sources": [
+    {
+     "ref": "R0478",
+     "page": 1,
+     "quote": "The work metal is often stretched just beyond its yield point (generally 2 to 4% total elongation) to retain permanently the contour of the form block."
+    },
+    {
+     "ref": "R0478",
+     "page": 8,
+     "quote": "With most materials, 2 to 4% stretch is sufﬁcient to achieve the results desired in stretch forming."
+    },
+    {
+     "ref": "R0478",
+     "page": 8,
+     "quote": "simply because they are ductile is a common mistake. This leads to the appearance of stretcher strains or other surface relief effects."
+    },
+    {
+     "ref": "SF039",
+     "page": "SF039-c00039",
+     "quote": "A minimum elongation of 1% is desired in all edge or weld-land elements to prevent springback, thus ensuring a good set in these elements"
+    },
+    {
+     "ref": "SF039",
+     "page": "SF039-c00016",
+     "quote": "programmed in advance for a 5% overall gore and pocket elongation."
+    },
+    {
+     "ref": "R0557",
+     "page": 8,
+     "quote": "it is preferable to stretch a strain-hardening sheet by a few per cent so that the slope of the stress-strain curve is reduced and springback is less sensitive to strain."
+    }
+   ]
+  },
+  {
+   "name": "operations",
+   "field": "number_of_operations",
+   "kind": "int_in",
+   "values": [
+    1
+   ],
+   "unit": "-",
+   "basis": "Required stretch ~3 % (at most ~6 %) is far below the available uniform elongation of 2024-T3 (60 % of 18 % = 10.8 % by the Convair rule; Considere true uniform strain = n = 0.17). Multi-stage stretch forming with intermediate heat treatment is used only when the single-stage strain exceeds the safe limit (R0495), so one stretch-forming operation is enough.",
+   "key_value": 1,
+   "why_this_range": "Only 1 is correct for a single-curvature panel needing a few per cent stretch. 2 or more operations (with intermediate annealing/re-gripping) are unnecessary here and signal a misjudged strain level; 0 is meaningless.",
+   "sources": [
+    {
+     "ref": "R0495",
+     "page": 2,
+     "quote": "The intermediate heat treatment procedures are generally performed for recovery of material plasticity in the multi-stage stretch forming of aluminium alloy sheets."
+    },
+    {
+     "ref": "R0495",
+     "page": 4,
+     "quote": "Unfortunately, the safety criteria could not be satisfied so"
+    },
+    {
+     "ref": "SF039",
+     "page": "SF039-c00039",
+     "quote": "the available uniform elongation is normally 60% of the total elongation, based on Convair's experience."
+    }
+   ]
+  },
+  {
+   "name": "stretch_force",
+   "field": "stretch_force_kN",
+   "kind": "range",
+   "lo": 1600,
+   "hi": 3600,
+   "unit": "kN",
+   "basis": "ASM Eq 1 / Huda Eq 9.45: F = (YS + UTS)/2 x A, A = gripped length x t = 3000 x 1.6 = 4800 mm^2; F = (345 + 483)/2 x 4800 = 414 x 4800 = 1,987,200 N = 1,987 kN (key value). ASM adds 25 % for work hardening, friction and complex contours: 1.25 x 1987 = 2,484 kN. Cross-checks: yield force YS x A = 1,656 kN; Hollomon flow stress at 3 % strain 780 x 0.03^0.17 = 429.7 MPa -> 2,063 kN; plane-strain (wide sheet, Marciniak T_y = S t, S = 1.155 sigma) 2,382 kN.",
+   "key_value": 1987,
+   "why_this_range": "Handbooks differ: the lowest legitimate value is the tension just above the yield force (stretch wrapping applies 'just enough tension to exceed the yield strength'): YS x A = 1,656 kN, minus a few % if the thinned section is used -> lo 1,600 kN. The highest legitimate combination is the plane-strain UTS force 1.155 x 483 x 4800 = 2,677 kN with the ASM +25 % (3,347 kN), or the same with a capstan friction factor (exp(0.1-0.15 x 0.43 rad) = 1.04-1.07) -> hi 3,600 kN. Rejected: using the 1,600 mm arc instead of the 3,000 mm gripped length as width (414 x 2560 = 1,060 kN), forces below the yield force (sheet never yields: springback, poor contour), unit slips (kN vs N, 199 or 19,872 kN), and splitting the sheet tension between the two jaws.",
+   "sources": [
+    {
+     "ref": "R0478",
+     "page": 8,
+     "quote": "The force capacity of the machine required for stretch forming a part can be calculated by:"
+    },
+    {
+     "ref": "R0478",
+     "page": 8,
+     "quote": "the force obtained mathematically should be increased by an additional 25% for some applications."
+    },
+    {
+     "ref": "R0403",
+     "page": 184,
+     "quote": "The stretch forming force can be determined by the following formula:"
+    },
+    {
+     "ref": "R0151",
+     "page": 38,
+     "quote": "F = (YS + UTS)/2 * A"
+    },
+    {
+     "ref": "R0478",
+     "page": 3,
+     "quote": "In stretch wrapping, just enough tension is applied to one end of a workpiece to exceed the yield strength of the material"
+    },
+    {
+     "ref": "R0557",
+     "page": 2,
+     "quote": "Ty = St"
+    }
+   ]
+  },
+  {
+   "name": "jaw_capacity",
+   "field": "jaw_capacity_kN",
+   "kind": "ge_field",
+   "other": "stretch_force_kN",
+   "factor": 1.0,
+   "unit": "kN",
+   "basis": "The two jaws pull on opposite edges of the same sheet, so each jaw must carry the full sheet tension (not half of it). Key: >= 1,987 kN per jaw, with the ASM +25 % margin about 2,500 kN per jaw. Machine ratings in ASM are given per jaw (6,700 kN each for a large longitudinal machine), so the planned press is far below the largest machines.",
+   "key_value": 2484,
+   "why_this_range": "Decided against the model's own stretch force: a per-jaw capacity below the model's own sheet tension (e.g. F/2 per jaw) plans a jaw overload / slipping or a sheet that never reaches yield. Any capacity >= the model's own force passes, so different force methods are not penalised twice.",
+   "sources": [
+    {
+     "ref": "R0478",
+     "page": 6,
+     "quote": "Each individual jaw develops a 6700 kN (750 tonf) tensile force"
+    },
+    {
+     "ref": "R0478",
+     "page": 6,
+     "quote": "Selection of the appropriate machine (jaw width, distance between jaws, and force capacity are key speciﬁcations) is determined by the conﬁguration and dimensions of the workpiece."
+    }
+   ]
+  },
+  {
+   "name": "form_block_radius",
+   "field": "form_block_radius_mm",
+   "kind": "range",
+   "lo": 1600,
+   "hi": 1880,
+   "unit": "mm",
+   "basis": "Marciniak Eq 10.11-10.12: after stretching to a strain eps the stress gradient through the thickness is set by the plastic modulus d sigma/d eps = n sigma/eps, and on release the curvature changes by delta(1/rho)/(1/rho0) = -(d sigma/d eps)/E'. At 3 %: sigma = 780 x 0.03^0.17 = 429.7 MPa, slope = 0.17 x 429.7/0.03 = 2,435 MPa, ratio 2435/73000 = 0.0334 (with E' = E/(1-nu^2) = 81,921 MPa: 0.0297). With a 1,880 mm block the part would spring back to 1880/(1-0.0334) = 1,945 mm (about +3.4 %). Compensated block radius R0 = 1880 x (1 - 0.0334) = 1,817 mm (key; 1,824 mm with E').",
+   "key_value": 1817,
+   "why_this_range": "Upper bound 1,880 mm: making the block to the part radius is accepted practice when the sheet is stretched beyond yield (ASM Example 3: block made 'without allowance for springback'; Marciniak: 'negligible springback'), with residual springback trimmed by overforming. Lower bound 1,600 mm: the same Marciniak method with the stretch range accepted above gives R0 = 1,845 mm (6 %), 1,831 mm (4 %), 1,792 mm (2 %), 1,724 mm (1 % total strain) and 1,616 mm (1 % total, plastic strain 0.53 % used in n sigma/eps). Rejected: a block larger than the part (compensation in the wrong direction) and pure-bending springback formulas applied without tension (they predict that the sheet springs back almost flat, giving absurdly small block radii or no solution).",
+   "sources": [
+    {
+     "ref": "R0557",
+     "page": 7,
+     "quote": "the proportional change in curvature is"
+    },
+    {
+     "ref": "R0557",
+     "page": 8,
+     "quote": "The term dσ1/dε1 is the plastic modulus. It is much smaller than the elastic modulus, but in a material obeying a power law strain-hardening model the slope of the curve is"
+    },
+    {
+     "ref": "R0557",
+     "page": 4,
+     "quote": "In an actual forming operation, the sheet will be stretched to obtain a small plastic strain throughout; this will ensure that negligible springback occurs."
+    },
+    {
+     "ref": "R0478",
+     "page": 4,
+     "quote": "The form block was made to the required ﬁnal shape without allowance for springback because only a small amount of springback occurred."
+    },
+    {
+     "ref": "R0478",
+     "page": 1,
+     "quote": "Springback is greatly reduced. There is some springback, but it is easily controlled by overforming."
+    },
+    {
+     "ref": "R0403",
+     "page": 31,
+     "quote": "Table 2.2 The data for n and K for some formable alloys (Callister, 2007)"
+    }
+   ]
+  }
+ ],
+ "critical": [
+  {
+   "check": "stretch_amount",
+   "why": "Too little stretch (< ~1 %, i.e. hardly beyond the 0.47 % yield strain) leaves the section partly elastic: large and lot-dependent springback, poor contour and wrinkling -> panels fail the contour check; too much stretch (> ~6 %) splits the sheet at the jaws or leaves stretcher strains / orange peel on a clad outer skin -> scrapped panels."
+  },
+  {
+   "check": "stretch_force",
+   "why": "An underestimated stretch force (below the ~1,660 kN yield force, e.g. width taken as the 1,600 mm arc) means jaws/press planned too small and a sheet that never yields fully -> springback and an unusable part, or jaw slipping/overload during tryout."
+  }
+ ],
+ "key_points": [
+  "Bending to R = 1,880 mm gives only ~0.04 % outer-fibre strain, far below the ~0.47 % yield strain (limiting elastic radius ~165-170 mm), so bending alone springs back; the sheet must be stretched beyond yield through the whole thickness, typically ~2-4 % total stretch, in a single stretch-forming operation.",
+  "Stretch force from (YS+UTS)/2 x cross-section (about 2,000 kN for 3,000 x 1.6 mm), with ~25 % margin for hardening/friction; each jaw carries the full sheet tension; tension/strain should be controlled (strain or yield detection) because too little tension causes poor contour, wrinkling and springback and too much causes breakage.",
+  "Remaining springback after stretching beyond yield is small and governed by the plastic modulus (n sigma/eps relative to E, a few per cent of curvature); it is compensated by a slightly smaller form-block radius or by overforming/over-stretch, and stretching makes it insensitive to lot-to-lot yield-strength scatter.",
+  "Defects and prevention: overstretching aluminium causes stretcher strains/surface relief and orange-peel roughening (roughness grows with strain) and can split the sheet; tearing/cracking at or between jaw segments and uneven strain near the jaws (use curved/segmented jaws aligned with the die tangent, adequate run-out, blank longer than the part so jaw-damaged ends are trimmed off); protect the clad surface from scratches (clean, dust-free form block, plastic/PVC film instead of lubricant)."
+ ],
+ "accepted_methods": "Stretch force: ASM/Huda/MIT formula F = (YS+UTS)/2 x A with or without the ASM +25 %; the yield force YS x A (tension just above yield, stretch-wrap practice); Hollomon flow stress at the chosen strain x A; plane-strain flow stress (2/sqrt(3) x sigma, Marciniak T_y = S t) because the 3,000 mm wide sheet is constrained across its width; a capstan friction factor exp(mu x theta) over the form block. Area from the original or the thinned thickness. Stretch amount: any total stretch of about 1-6 % with the reasoning that the whole section must exceed yield (2-4 % ASM, >= 1 % Convair, 'a few per cent' Marciniak); stating it as stretch beyond yield (e.g. 1-3 % beyond the 0.47 % yield strain) is equivalent. Springback / form-block radius: Marciniak plastic-modulus method (n sigma/eps over E or E') at the chosen strain, with total or plastic strain; or no compensation (block = part radius) with the argument that stretching beyond yield leaves negligible springback, correcting by overforming/over-stretch after tryout. Blank length (not scored by a check): developed arc 1,600 mm plus run-out between the die tangent and each jaw and a gripping depth of roughly 75-150 mm per jaw (sources give no fixed number; ASM only says blanks are made longer so the jaw-damaged ends can be trimmed off); dividing the free length by (1 + stretch) is a refinement, not required. Jaw capacity: any value >= the planner's own sheet tension per jaw; also acceptable to quote a standard press size above it.",
+ "worked_solution": "1. Bending alone. Outer-fibre strain eps_b = (t/2)/R = 0.8/1880 = 0.00043 = 0.043 % (0.0425 % with the mid-surface radius 1880.8 mm). Yield strain YS/E = 345/73000 = 0.47 % (0.67 % at the 0.2 % proof with the offset; plane strain S/E' = 398.4/81921 = 0.49 %). Limiting elastic radius rho_e = E t/(2 YS) = 73000 x 1.6/690 = 169 mm (plane strain 165 mm). Since 1,880 mm >> 169 mm the sheet stays elastic in bending and would spring back flat: the panel must be stretch formed (Marciniak ch. 10; ASM).\n\n2. Stretch and operations. Stretch the sheet beyond yield through the whole thickness: 2-4 % total elongation (ASM), choose 3 % (Convair requires >= 1 % everywhere to prevent springback). With a free length between the jaws of about 2,000 mm, 3 % is about 60 mm of jaw travel (shared by the two jaws). Available uniform elongation of 2024-T3 is about 60 % x 18 % = 10.8 % (Convair rule; Considere n = 0.17 true strain), so 3 % uses a small part of it: ONE stretch-forming operation, no intermediate heat treatment (multi-stage forming with annealing is only needed when one stage exceeds the safe strain, R0495).\n\n3. Stretch force. A = 3000 x 1.6 = 4800 mm^2. ASM Eq 1 / Huda Eq 9.45: F = (345 + 483)/2 x 4800 = 414 x 4800 = 1,987,200 N = 1,987 kN. Checks: yield force 345 x 4800 = 1,656 kN (minimum to yield); Hollomon at 3 %: 780 x 0.03^0.17 = 429.7 MPa -> 2,063 kN; plane strain (wide sheet) 1.155 x 429.7 x 4800 = 2,382 kN. ASM recommends +25 % for work hardening, friction and contour: 1.25 x 1,987 = 2,484 kN.\n\n4. Jaw capacity. Both jaws carry the full sheet tension (the sheet tension is not split between them). Required tension capacity per jaw >= 1,987 kN; specify about 2,500 kN per jaw (ASM +25 %), e.g. a 2,700-3,000 kN (300 tonf class) per-jaw transverse stretch press.\n\n5. Springback and form block. Marciniak Eq 10.11-10.12: after stretching to eps, delta(1/rho)/(1/rho0) = -(d sigma/d eps)/E' with d sigma/d eps = n sigma/eps. At 3 %: sigma = 429.7 MPa, slope = 0.17 x 429.7/0.03 = 2,435 MPa; 2,435/73,000 = 0.033 (0.030 with E' = 81.9 GPa). A block of 1,880 mm would give a released radius of 1880/(1 - 0.0334) = 1,945 mm (about +3 %; pure bending would give nearly complete springback). Compensated block radius R0 = 1880 x (1 - 0.0334) = 1,817 mm (1,824 mm with E'). In practice the block can also be made to 1,880 mm and the residual springback removed by overforming / a final over-stretch after first-article tryout (ASM: small springback, easily controlled by overforming). Plan: form block 1,817 mm, verify on the first panel against the checking fixture.\n\n6. Blank length (stretch direction). Developed arc 1,600 mm + run-out from each die tangent to the jaw so that the jaws clear the form block and pull tangentially (about 150-250 mm each side) + gripping depth in each jaw (about 100 mm; jaws grip about 4 in deep, SF037) -> about 1,600 + 2 x 200 + 2 x 100 = 2,200 mm (about 2,150 mm if the 3 % stretch of the free length is deducted). The jaw-marked ends and transition zones are trimmed off after forming (ASM).\n\n7. Defects and prevention. (a) Splitting/necking, mostly at the jaw ends and between jaw segments where strain concentrates: limit stretch to ~3 %, curve/segment the jaws to the die contour so all of the sheet is stretched equally, align the pull with the die tangent, rounded smooth jaw edges, inspect sheet edges (no nicks). (b) Insufficient stretch: wrinkling, poor contour and springback that varies with the yield strength of each lot: stretch beyond yield using strain/yield-detection control rather than force alone. (c) Stretcher strains / surface relief and orange peel: avoid overstretching aluminium (roughness grows with strain); 2024-T3 at 3 % gives little roughening. (d) Scratches and dents on the soft Alclad layer (corrosion protection and outer aerodynamic skin): clean, dust-free and smooth form block, little or no lubricant, use a PVC/polyethylene protective film or carrier sheet between sheet and block, handle with protective covers. (e) Contour error at the ends (edge springback, 'bow'): ensure >= 1 % elongation also in edge zones, enough run-out, trim after forming. (f) Do not form 2024-T3 at too low strain margin: if more stretch were needed, use O/W temper or multi-stage forming with heat treatment; not needed here."
+}
