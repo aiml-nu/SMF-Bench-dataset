@@ -49,7 +49,9 @@ if MODEL.startswith('claude'):
     client = anthropic.Anthropic(api_key=env['ANTHROPIC_API_KEY'], default_headers={'anthropic-workspace-id': ws} if ws else None)
 
     def call(p):
-        r = client.messages.create(model=MODEL, max_tokens=16000, system=system, messages=[{'role': 'user', 'content': p}])
+        mt = MAXTOK if '--max-tokens' in a else 16000   # 2026-12-07: larger limit only for re-asking cut-off answers
+        with client.messages.stream(model=MODEL, max_tokens=mt, system=system, messages=[{'role': 'user', 'content': p}]) as st:
+            r = st.get_final_message()
         return ''.join(b.text for b in r.content if b.type == 'text'), r.stop_reason, r.model
 elif MODEL.startswith('gemini'):
     from google import genai
