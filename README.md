@@ -48,7 +48,7 @@ one process). The values are in the `process` field.
 | `rag/` | RAG recipe: passage list (no text) and scripts to rebuild the index (see `rag/README.md`) |
 | `crag/scripts/` | CR-RAG (contextual and reranked RAG): `contextualize.py` writes a short context label for each passage (Claude Haiku 5.5); `retrieve_crag.py` runs the hybrid search over the labelled passages and reranks the top 50 with Qwen3-Reranker-4B |
 | `gap_filling/` | agentic gap-filling workflow: `new_references.csv` (the 873 openly available references added for nine weak areas, with URL or DOI; files not redistributed), `safety_check.py` (sufficient-context check, run with a local model), `coverage_check.py` (coverage check by the judge) |
-| `case_studies/` | the ten process-planning case studies: task texts, frozen answer keys and scoring rules (see below) |
+| `case_studies/` | the ten process-planning case studies: task texts, final answer keys and scoring rules (see below) |
 | `SHA256SUMS` | checksums of the data files |
 
 ## Item format
@@ -80,7 +80,7 @@ stretch forming, tube hydroforming, air bending, and blanking and piercing (`cas
 numerical checks with accepted ranges and page-cited sources, critical checks, key points, methods the judge accepts and a
 worked solution). `WRITER_CASE.md` and `VERIFY_CASE.md` are the instructions of the key-writing and blind-checking agents;
 `key_log.json` logs every range change after the blind check; `FINAL_KEYS.json` records the first author's key check and
-the freeze. `score_case.py` and `score_proc.py` score a plan (numerical checks from the final JSON block, key points by
+the final key corrections (with reasons and file hashes). `score_case.py` and `score_proc.py` score a plan (numerical checks from the final JSON block, key points by
 the judge); `run_case.py` and `run_proc.py` show how the models were asked. The scripts contain absolute paths of the
 authors' machine and need adapting.
 

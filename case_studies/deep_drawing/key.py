@@ -5,7 +5,7 @@ drawing force F = pi Dp t UTS (Db/Dp - 0.7) (Eq 12.5); blank holder force Fh = 0
 (Eq 12.7, after Schey); blank Db = sqrt(Do^2 + (Do^2 - Di^2)(h - t)/t) (Eq 12.12), constant volume Eq 12.8-12.10.
 R0402 p109: LDR 1.8 Al / 1.9 steel / 2.0 stainless; die radius 4-6 t steel, 5-10 t stainless and Al; punch radius 4-8 t
 steel, 8-10 t Al; clearance at least 1.1 t. R0402 p180/185: 4-10 t radii for a first cylindrical draw (used for the
-steel die radius and the stainless punch radius). R0402 p112: first-draw clearance up to 1.4 t, blank holder pressure
+steel die radius, the stainless punch radius and, since the 2026-12-07 correction, the aluminium punch radius). R0402 p112: first-draw clearance up to 1.4 t, blank holder pressure
 from 0.2 MPa. R0325 p76: max reduction 40-45 % first draw, 30 % second, 16 % third.
 Can (case D): R0565 p10-11 aluminium cans are ironed in three dies to about a third of the wall thickness; the limit of
 30 % wall reduction per pass used to count the passes is an engineering assumption below the theoretical maximum of

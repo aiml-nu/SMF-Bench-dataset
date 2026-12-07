@@ -7,9 +7,9 @@
 Numeric checks (pass/fail, from the model's final JSON; sources in key.py):
  blank    Db within -3 % / +6 % of the key (a stated trim allowance may be included)
  draws    number_of_draws == key or key + 1 (conservative reduction schedules, R0325 p76 / R0402 p65-66)
- sequence list length == number_of_draws, last = Di +- 2 mm, first draw ratio Db/D1 <= LDR (+0.01 for rounding), each redraw ratio <= 1.43 (30 %)
+ sequence list length == number_of_draws, last = Di +- 2 mm, first draw ratio Db/D1 <= LDR (+0.01 for rounding; steel cup 2.0, Huda Eq 12.4a, key correction 2026-12-07), each redraw ratio <= 1.43 (30 %)
  force    0.6-1.4 x Huda Eq 12.5 at the model's own first-draw diameter
- bhf      from the low expert blank holder pressure (Al 1, steel 2, stainless 3 MPa) x flange area up to max(high pressure x area,
+ bhf      from a low blank holder pressure (steel 0.2 MPa, R0402 p112; Al 0.45, stainless 0.7 MPa, just below Siebel c = 0.002; 2026-12-07, was 1/2/3 MPa) x flange area up to max(high pressure x area,
           1.3 x Groover/Huda Eq 12.7), both at the model's D1 and die radius (fix 7, first-author key check 2026-12-05)
  die_r    die radius within the source range +- 1 t;  punch_r likewise;  clearance 1.05-1.45 t per side after rounding to 0.01 mm (1.1-1.4 t, R0402 p109/p112; fix 8)
  press    press capacity >= the model's own first-draw force + its blank holder force (die cushion on a single-action press)
@@ -61,7 +61,7 @@ def auto(rec):
     ch = {'blank': Db is not None and -0.03 <= (Db - kDb) / kDb <= 0.06, 'draws': n in (kn, kn + 1)}
     ok = bool(seq) and n is not None and len(seq) == n and abs(seq[-1] - c['Di']) <= 2
     if ok:
-        ok = kDb / seq[0] <= c['ldr'] + 0.01 and all(a / b <= 1.43 for a, b in zip(seq, seq[1:]))
+        ok = kDb / seq[0] <= c.get('ldr_accept', c['ldr']) + 0.01 and all(a / b <= 1.43 for a, b in zip(seq, seq[1:]))
     ch['sequence'] = ok
     D1 = seq[0] if seq else None
     ch['force'] = bool(D1 and F) and 0.6 <= F / force(c, D1) <= 1.4

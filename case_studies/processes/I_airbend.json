@@ -115,12 +115,12 @@
    "name": "springback",
    "field": "springback_deg",
    "kind": "range",
-   "lo": 0.5,
+   "lo": 0.45,
    "hi": 3.5,
    "unit": "deg",
    "basis": "R/t = 6.4 / 5 = 1.28. Huda Eq 11.8 (air bending) S = k R / (2.1 t) = 1.0 x 6.4 / 10.5 = 0.6 deg (k = 1 for mild steel); R0180 rule S = K R / T with K 0.8-2.0 (higher for stronger steels) gives 1.0-2.6 deg. Key 1.0 deg (S355 'low to medium' springback).",
    "key_value": 1.0,
-   "why_this_range": "Covers Huda's mild-steel estimate (0.5-0.8 deg for the accepted dies), Huda Table 11.1 hot-rolled mild steel 0.5-1.0 deg, the R0180 formula up to K = 2 (2.6 deg at V 40, 3.2 deg at V 50) and the shop values 1-2 deg (R0173) and 2-3 deg for higher-strength steel (R0213). Rejects zero/negative springback and values typical of aluminium or AHSS at large radii (> 3.5 deg).",
+   "why_this_range": "Covers Huda's mild-steel estimate (Eq 11.8; 0.476-0.8 deg for the accepted dies), Huda Table 11.1 hot-rolled mild steel 0.5-1.0 deg, the R0180 formula up to K = 2 (2.6 deg at V 40, 3.2 deg at V 50) and the shop values 1-2 deg (R0173) and 2-3 deg for higher-strength steel (R0213). Rejects zero/negative springback and values typical of aluminium or AHSS at large radii (> 3.5 deg).",
    "sources": [
     {
      "ref": "R0403",
@@ -152,6 +152,9 @@
      "page": 56,
      "quote": "mild steel 1mm thick on a sharp 90 might only spring back <1°, whereas high-strength steel might spring 2-3°."
     }
+   ],
+   "reconciliation": [
+    "2026-12-07 key correction (review IJ-1): lo 0.5 -> 0.45 so that Huda Eq 11.8 (S = kR/2.1t, k = 1) at the accepted 32 mm die, 0.476 deg, passes"
    ]
   },
   {
@@ -159,11 +162,11 @@
    "field": "loaded_bend_angle_deg",
    "kind": "range",
    "lo": 86.5,
-   "hi": 89.5,
+   "hi": 89.55,
    "unit": "deg",
    "basis": "Overbend by the springback: included angle under load = 90 - 1.0 = 89 deg (88-89.4 deg for the springback range at V 40). The 85-degree tooling allows this.",
    "key_value": 89.0,
-   "why_this_range": "Equals 90 deg minus the accepted springback range (0.5-3.5 deg). Rejects bending to 90 deg or more (no compensation, or overbend applied with the wrong sign, e.g. 91-92 deg) and excessive overbend below 86.5 deg.",
+   "why_this_range": "Equals 90 deg minus the accepted springback range (0.45-3.5 deg). Rejects bending to 90 deg or more (no compensation, or overbend applied with the wrong sign, e.g. 91-92 deg) and excessive overbend below 86.5 deg.",
    "sources": [
     {
      "ref": "R0248",
@@ -175,6 +178,9 @@
      "page": 22,
      "quote": "When air bending to achieve a 90° angle, it’s standard practice to use tooling with a slightly sharper angle—such as 85° or 88°—to allow for overbending"
     }
+   ],
+   "reconciliation": [
+    "2026-12-07 key correction (review IJ-1): hi 89.5 -> 89.55 = 90 - 0.45"
    ]
   },
   {

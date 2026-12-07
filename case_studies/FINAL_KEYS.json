@@ -27,19 +27,77 @@
    "case": "process cases E-J",
    "check": "all",
    "change": "none (approved as frozen 2026-12-04)"
+  },
+  {
+   "case": "B_aluminium",
+   "check": "punch_r",
+   "review": "DD-1",
+   "change": "rp_t 8-10 t -> 4-10 t",
+   "why": "R0402 p180/185: 4-10 t radii for a first cylindrical draw (already used for steel die and stainless punch); 0/90 answers passed"
+  },
+  {
+   "case": "A_steel",
+   "check": "sequence",
+   "review": "DD-2",
+   "change": "first draw ratio limit 1.9+0.01 -> 2.0+0.01 (ldr_accept)",
+   "why": "Huda R0403 Eq 12.4a DR < 2; key point 2 says 1.9-2.0; DC04 r = 1.6"
+  },
+  {
+   "case": "A/B/C",
+   "check": "bhf",
+   "review": "DD-3, E-2",
+   "change": "lower blank-holder pressure 2/1/3 MPa -> steel 0.2, aluminium 0.45, stainless 0.7 MPa",
+   "why": "no source for 1-3 MPa; steel: R0402 p112 0.20-0.25 MPa (mild-steel EDD <= 1 mm); Al and stainless: just below the Siebel estimate with c = 0.002 (0.65 and 1.02 MPa at the key D1), so Siebel answers pass (they were failed)"
+  },
+  {
+   "case": "H_hydroform",
+   "check": "feeding_axial_force",
+   "review": "H-1",
+   "change": "hi 140 -> 165 kN",
+   "why": "accepted Koc-Altan/Asnafi wall term with flow stress gives 160.3 kN"
+  },
+  {
+   "case": "H_hydroform",
+   "check": "calibration_pressure",
+   "review": "H-2",
+   "change": "hi 160 -> 180 MPa",
+   "why": "accepted 10-20 % margin on 150 MPa"
+  },
+  {
+   "case": "I_airbend",
+   "check": "springback / loaded_angle",
+   "review": "IJ-1",
+   "change": "springback lo 0.5 -> 0.45 deg; loaded angle hi 89.5 -> 89.55 deg",
+   "why": "accepted Huda Eq 11.8 gives 0.476 deg"
+  },
+  {
+   "case": "E_rollform",
+   "check": "key point 1",
+   "review": "E-1",
+   "change": "no fixed 8-11 passes / required slow start",
+   "why": "contradicted the case's accepted methods (4-16 passes, any sound schedule)"
+  },
+  {
+   "case": "H_hydroform",
+   "check": "clamping_force_range",
+   "review": "post-fix check 2026-12-07",
+   "change": "hi 3500 -> 3950 kN",
+   "why": "consistent with calibration pressure hi 180 MPa x 16,752 mm2 x 1.3"
   }
  ],
  "sha256": {
-  "deep_drawing/cases.json": "ceb71505a033f52c2df6cf3ecae98fec49c6c274c2e21a423df77b855c33d305",
-  "deep_drawing/key.py": "889743270eb2ffc66645f5ce70d61352e00334bd81dfcc87b9ca2db0641b242b",
-  "deep_drawing/score_case.py": "f7628432bc53902e2a8076b54a164f174a392cc4a2df3ed64664e27b4cec046f",
-  "processes/cases/E_rollform.json": "4c6f6146cc2a269057cc4c3fea4477cb425ee1d1874678c37a1aaf0bd1834458",
+  "deep_drawing/cases.json": "9c5b2b8263fed2e8616d4922d294bd7dd7c200f5de9884cecb30ba37b1043f9c",
+  "deep_drawing/key.py": "4ebd2d3f9d210fb20fa346ab71928344096c64a3c74b327793a8c4dd123f3e37",
+  "deep_drawing/score_case.py": "90fee330eb7a440b99292255c68f0036ee5cf971dd0138e722186c5447289b02",
+  "processes/cases/E_rollform.json": "c7e3a6f2d55a455a245bddc8c7d81d9fa93930330a33d3abb87e44b176c18f77",
   "processes/cases/F_flowform.json": "1b6ffd85957170f1bf09c550b861ff180568a5e9b58f0950d9a0fa34eaba5f45",
   "processes/cases/G_stretch.json": "c39bb4c1cf87d08e821c2308d8589b6b31ae39d61f7f96a4d5045d814966cc01",
-  "processes/cases/H_hydroform.json": "1aaf08b7a7c56ac56209f5ad453cc9f677edfa2289c9946d6cf924659699a82a",
-  "processes/cases/I_airbend.json": "108f4526ee3d420af8f8efe88bf06519f297b01e3b325f4f8d6743d54c602c01",
+  "processes/cases/H_hydroform.json": "02a6131106f704cc5b3cba63622ded268e45ef798ef7f3b4637a6d75bb5054fd",
+  "processes/cases/I_airbend.json": "f0aa6c332627dfcbe22f77bac2c0fe2500fd96adb750fd92679ab29b12487dd5",
   "processes/cases/J_blanking.json": "f8b9a680314d113dae78fb2d2876518a07a8cc2758c1403489ccaee0bd420c35",
   "processes/proc_key.py": "a5f22f70b293e731af9589eca1bd631dce390908a972b7ce0133c2e3c2ef8f18",
   "processes/score_proc.py": "f460141b7b0ea615340bb1e5a9949e960ee0264f420a5601127f588805be085c"
- }
+ },
+ "corrected": "2026-12-07",
+ "correction_note": "Independent agent review (workflow smf-paper-strict-review, 2026-12-06) re-derived all keys from their cited sources; 8 confirmed problems corrected on the user's request; all closed/CR-RAG/+Gap answers re-scored, E_rollform key points re-graded by Argon. Old files: _backup_20261207_keyfix/. Same day: 21 Qwen3.8 case answers that had old 402 (credit) error lines were graded for the first time."
 }
