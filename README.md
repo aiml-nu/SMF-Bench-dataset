@@ -10,7 +10,7 @@ The paper's corpus has 582 documents; 546 of them yielded questions and are list
 36 (front matter, product pages and very short files) are part of the knowledge base used for RAG and OKF only.
 
 Paper: *SMF-Bench: Measuring and Closing the Knowledge Gaps of Large Language Models in Sheet Metal Forming*,
-Zahra Sadeghi, Naichen Shi and Ping Guo, Northwestern University (under review).
+Zahra Sadeghi, Danish Tiro Galebotswe, Naichen Shi, Jian Cao and Ping Guo, Northwestern University (under review).
 
 ## Levels
 
@@ -98,7 +98,7 @@ MIT License, see [LICENSE](LICENSE).
 ```bibtex
 @article{sadeghi2026smfbench,
   title  = {{SMF-Bench}: Measuring and Closing the Knowledge Gaps of Large Language Models in Sheet Metal Forming},
-  author = {Sadeghi, Zahra and Shi, Naichen and Guo, Ping},
+  author = {Sadeghi, Zahra and Galebotswe, Danish Tiro and Shi, Naichen and Cao, Jian and Guo, Ping},
   year   = {2026},
   note   = {Under review}
 }
