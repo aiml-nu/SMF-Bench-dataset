@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use SMF-Bench, please cite it as below."
+title: "SMF-Bench: an LLM knowledge benchmark for sheet metal forming"
+type: dataset
+version: "1.0.0"
+authors:
+  - family-names: Sadeghi
+    given-names: Zahra
+    affiliation: Northwestern University
+  - family-names: Galebotswe
+    given-names: Danish Tiro
+    affiliation: Northwestern University
+  - family-names: Shi
+    given-names: Naichen
+    affiliation: Northwestern University
+  - family-names: Cao
+    given-names: Jian
+    affiliation: Northwestern University
+  - family-names: Guo
+    given-names: Ping
+    affiliation: Northwestern University
+    email: ping.guo@northwestern.edu
+repository-code: "https://github.com/aiml-nu/SMF-Bench-dataset"
+license: MIT
+keywords:
+  - sheet metal forming
+  - large language models
+  - benchmark
+  - retrieval-augmented generation
+  - process planning
+preferred-citation:
+  type: article
+  title: "SMF-Bench: Measuring and Closing the Knowledge Gaps of Large Language Models in Sheet Metal Forming"
+  authors:
+    - family-names: Sadeghi
+      given-names: Zahra
+    - family-names: Galebotswe
+      given-names: Danish Tiro
+    - family-names: Shi
+      given-names: Naichen
+    - family-names: Cao
+      given-names: Jian
+    - family-names: Guo
+      given-names: Ping
+  year: 2026
+  notes: "Under review"
